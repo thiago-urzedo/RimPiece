@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <!-- One picture that grows to about 15 tiles in every direction while it fades. Black with red borders, like the Haki clashes in the anime -->
+    <FleckDef>
+        <defName>RimPieceConquerorShockwave</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0.03</fadeInTime>
+        <solidTime>0.35</solidTime>
+        <fadeOutTime>0.50</fadeOutTime>
+        <growthRate>34</growthRate>
+        <graphicData>
+            <graphicClass>Graphic_Fleck</graphicClass>
+            <shaderType>Mote</shaderType>
+            <texPath>Effects/ConquerorShockwave</texPath>
+        </graphicData>
+    </FleckDef>
+
+    <!-- Two infused Conquerors striking at each other. The code sets the size -->
+    <FleckDef>
+        <defName>RimPieceConquerorClash</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0.02</fadeInTime>
+        <solidTime>0.40</solidTime>
+        <fadeOutTime>0.5</fadeOutTime>
+        <growthRate>0.8</growthRate>
+        <randomGraphics>
+            <li>
+                <graphicClass>Graphic_Fleck</graphicClass>
+                <shaderType>Mote</shaderType>
+                <texPath>Effects/ConquerorClash/ConquerorClashA</texPath>
+            </li>
+            <li>
+                <graphicClass>Graphic_Fleck</graphicClass>
+                <shaderType>Mote</shaderType>
+                <texPath>Effects/ConquerorClash/ConquerorClashB</texPath>
+            </li>
+            <li>
+                <graphicClass>Graphic_Fleck</graphicClass>
+                <shaderType>Mote</shaderType>
+                <texPath>Effects/ConquerorClash/ConquerorClashC</texPath>
+            </li>
+            <li>
+                <graphicClass>Graphic_Fleck</graphicClass>
+                <shaderType>Mote</shaderType>
+                <texPath>Effects/ConquerorClash/ConquerorClashD</texPath>
+            </li>
+        </randomGraphics>
+    </FleckDef>
+
+    <!-- The white light in the middle of a clash -->
+    <FleckDef>
+        <defName>RimPieceConquerorFlash</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0.02</fadeInTime>
+        <solidTime>0.08</solidTime>
+        <fadeOutTime>0.25</fadeOutTime>
+        <growthRate>1.5</growthRate>
+        <graphicData>
+            <graphicClass>Graphic_Fleck</graphicClass>
+            <shaderType>MoteGlow</shaderType>
+            <texPath>Effects/ConquerorFlash</texPath>
+        </graphicData>
+    </FleckDef>
+
+    <!-- An infused melee hit. The code sets the size -->
+    <FleckDef>
+        <defName>RimPieceConquerorStrike</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0.02</fadeInTime>
+        <solidTime>0.22</solidTime>
+        <fadeOutTime>0.3</fadeOutTime>
+        <growthRate>0.6</growthRate>
+        <randomGraphics>
+            <li>
+                <graphicClass>Graphic_Fleck</graphicClass>
+                <shaderType>Mote</shaderType>
+                <texPath>Effects/ConquerorStrike/ConquerorStrikeA</texPath>
+            </li>
+            <li>
+                <graphicClass>Graphic_Fleck</graphicClass>
+                <shaderType>Mote</shaderType>
+                <texPath>Effects/ConquerorStrike/ConquerorStrikeB</texPath>
+            </li>
+            <li>
+                <graphicClass>Graphic_Fleck</graphicClass>
+                <shaderType>Mote</shaderType>
+                <texPath>Effects/ConquerorStrike/ConquerorStrikeC</texPath>
+            </li>
+            <li>
+                <graphicClass>Graphic_Fleck</graphicClass>
+                <shaderType>Mote</shaderType>
+                <texPath>Effects/ConquerorStrike/ConquerorStrikeD</texPath>
+            </li>
+            <li>
+                <graphicClass>Graphic_Fleck</graphicClass>
+                <shaderType>Mote</shaderType>
+                <texPath>Effects/ConquerorStrike/ConquerorStrikeE</texPath>
+            </li>
+            <li>
+                <graphicClass>Graphic_Fleck</graphicClass>
+                <shaderType>Mote</shaderType>
+                <texPath>Effects/ConquerorStrike/ConquerorStrikeF</texPath>
+            </li>
+        </randomGraphics>
+    </FleckDef>
+</Defs>

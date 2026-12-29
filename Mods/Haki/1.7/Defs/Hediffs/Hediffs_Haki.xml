@@ -1,19 +1,46 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
     <HediffDef>
-        <defName>RimPieceArmamentHaki</defName>
+        <defName>RimPieceArmamentMastery</defName>
         <label>Armament Haki</label>
-        <description>The user has learned to coat their body in spiritual energy (Haki), hardening their skin and attacks.</description>
+        <description>The user wears their willpower like an invisible armor. It grows stronger with experience.</description>
+        <hediffClass>RimPiece.Haki.Hediffs.HediffArmamentMastery</hediffClass>
+        <defaultLabelColor>(0.6, 0.8, 1.0)</defaultLabelColor>
+        <isBad>false</isBad>
+    </HediffDef>
+
+    <HediffDef>
+        <defName>RimPieceArmamentHaki</defName>
+        <label>Armament Hardening</label>
+        <description>The user has hardened their body and weapon with Haki, at a steady cost in stamina.</description>
         <hediffClass>RimPiece.Haki.Hediffs.HediffArmamentHaki</hediffClass>
         <defaultLabelColor>(0.6, 0.8, 1.0)</defaultLabelColor>
         <isBad>false</isBad>
     </HediffDef>
     
     <HediffDef>
-        <defName>RimPieceObservationHaki</defName>
+        <defName>RimPieceObservationSenses</defName>
         <label>Observation Haki</label>
-        <description>Heightened awareness.</description>
+        <description>The user senses presence and intent without trying. It grows sharper with experience.</description>
+        <hediffClass>RimPiece.Haki.Hediffs.HediffObservationSenses</hediffClass>
+        <defaultLabelColor>(0.6, 0.8, 1.0)</defaultLabelColor>
+        <isBad>false</isBad>
+    </HediffDef>
+
+    <HediffDef>
+        <defName>RimPieceObservationHaki</defName>
+        <label>Observation Focus</label>
+        <description>The user is concentrating on the moments ahead, sharpening their Future Sight at a heavy cost in stamina.</description>
         <hediffClass>RimPiece.Haki.Hediffs.HediffObservationHaki</hediffClass>
+        <defaultLabelColor>(0.6, 0.8, 1.0)</defaultLabelColor>
+        <isBad>false</isBad>
+    </HediffDef>
+
+    <HediffDef>
+        <defName>RimPieceConquerorWill</defName>
+        <label>Conqueror's Haki</label>
+        <description>The user has the disposition of a king.</description>
+        <hediffClass>RimPiece.Haki.Hediffs.HediffConquerorWill</hediffClass>
         <defaultLabelColor>(0.6, 0.8, 1.0)</defaultLabelColor>
         <isBad>false</isBad>
     </HediffDef>

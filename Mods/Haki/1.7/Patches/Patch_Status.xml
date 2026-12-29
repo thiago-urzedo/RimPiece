@@ -20,4 +20,76 @@
             <li Class="RimPiece.Haki.Stats.StatPartHakiArmor" />
         </value>
     </Operation>
+
+    <Operation Class="PatchOperationConditional">
+        <xpath>/Defs/StatDef[defName="MeleeDodgeChance"]/parts</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>/Defs/StatDef[defName="MeleeDodgeChance"]/parts</xpath>
+            <value>
+                <li Class="RimPiece.Haki.Stats.StatPartObservationDodge" />
+            </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/StatDef[defName="MeleeDodgeChance"]</xpath>
+            <value>
+                <parts>
+                    <li Class="RimPiece.Haki.Stats.StatPartObservationDodge" />
+                </parts>
+            </value>
+        </nomatch>
+    </Operation>
+
+    <Operation Class="PatchOperationConditional">
+        <xpath>/Defs/StatDef[defName="MeleeHitChance"]/parts</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>/Defs/StatDef[defName="MeleeHitChance"]/parts</xpath>
+            <value>
+                <li Class="RimPiece.Haki.Stats.StatPartObservationAccuracy" />
+            </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/StatDef[defName="MeleeHitChance"]</xpath>
+            <value>
+                <parts>
+                    <li Class="RimPiece.Haki.Stats.StatPartObservationAccuracy" />
+                </parts>
+            </value>
+        </nomatch>
+    </Operation>
+
+    <Operation Class="PatchOperationConditional">
+        <xpath>/Defs/StatDef[defName="ShootingAccuracyPawn"]/parts</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>/Defs/StatDef[defName="ShootingAccuracyPawn"]/parts</xpath>
+            <value>
+                <li Class="RimPiece.Haki.Stats.StatPartObservationAccuracy" />
+            </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/StatDef[defName="ShootingAccuracyPawn"]</xpath>
+            <value>
+                <parts>
+                    <li Class="RimPiece.Haki.Stats.StatPartObservationAccuracy" />
+                </parts>
+            </value>
+        </nomatch>
+    </Operation>
+
+    <Operation Class="PatchOperationConditional">
+        <xpath>/Defs/StatDef[defName="AimingDelayFactor"]/parts</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>/Defs/StatDef[defName="AimingDelayFactor"]/parts</xpath>
+            <value>
+                <li Class="RimPiece.Haki.Stats.StatPartObservationAiming" />
+            </value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/StatDef[defName="AimingDelayFactor"]</xpath>
+            <value>
+                <parts>
+                    <li Class="RimPiece.Haki.Stats.StatPartObservationAiming" />
+                </parts>
+            </value>
+        </nomatch>
+    </Operation>
 </Patch>

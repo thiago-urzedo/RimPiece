@@ -3,7 +3,7 @@
     <TaranMagicFramework.AbilityDef>
         <defName>RimPieceConquerorBlast</defName>
         <label>King's Pressure</label>
-        <description>Unleash your will to knock out weak-willed opponents.</description>
+        <description>Unleash your will on everyone within 15 tiles. Weak-willed enemies faint, stronger ones are stunned or shaken, and equals resist. Wild animals are affected like enemies. Friends and tame animals are briefly stunned too. From combined level 20, friends are usually only shaken, though weak-willed ones can faint for a shorter time, and enraged animals calm down. Costs a third of maximum stamina.</description>
         <uiSkillIcon>UI/Icons/conquerrors</uiSkillIcon>
         <abilityClass>RimPiece.Haki.Abilities.AbilityKingsPressure</abilityClass>
         <abilityModGroup>RimPieceModGroup</abilityModGroup>
@@ -21,7 +21,7 @@
         <defName>RimPieceConquerorBlastTier1</defName>
         <label>King's Pressure</label>
         <iconTexPath>UI/Icons/conquerrors</iconTexPath>
-        <cooldownTicks>5400</cooldownTicks>
+        <cooldownTicks>15000</cooldownTicks>
         <castDurationTicks>60</castDurationTicks>
         <effectRadius>15</effectRadius>
         <energyCost>50</energyCost>
@@ -34,7 +34,7 @@
     <TaranMagicFramework.AbilityDef>
         <defName>RimPieceConquerorInfusion</defName>
         <label>Conqueror's Infusion</label>
-        <description>Coat your attacks in Conqueror's Haki. Massive damage boost.</description>
+        <description>Coat your body and attacks in Conqueror's Haki, with or without Hardening. Attacks deal more damage and pierce armor, and every hit slows and weakens the victim, with a small chance to knock out weak-willed pawns nearby, friends included. Drains stamina quickly, and running out causes Haki exhaustion.</description>
         <uiSkillIcon>UI/Icons/coating</uiSkillIcon>
         <abilityClass>TaranMagicFramework.Ability_Toggleable</abilityClass>
         <abilityModGroup>RimPieceModGroup</abilityModGroup>

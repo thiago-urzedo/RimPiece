@@ -8,16 +8,20 @@ using AbilityDef = TaranMagicFramework.AbilityDef;
 
 namespace RimPiece.Haki.Components
 {
-    public class CompHaki: ThingComp
+    public partial class CompHaki: ThingComp
     {
         private const int MaxLevel = 20;
         private const float LevelScalingMultiplier = 2f;
 
         private const float ArmamentDrain = 1.0f;
-        private const float ObservationDrain = 1.0f;
         private const float CoCInfusionDrain = 2.5f;
         private const float PassiveRegen = 2f;
         private const int TrainingCooldownTicks = 420000;
+        private const float LessonXpPerLevelAhead = 800f;
+        private const int MaxLevelsPerLesson = 2;
+
+        // Rolled once per human, the first time they appear on a map
+        private const float ConquerorChance = 0.003f;
         
         private float _armamentXp;
         private int _armamentLevel;
@@ -55,13 +59,14 @@ namespace RimPiece.Haki.Components
 
         public int ArmamentLevel => _armamentLevel;
         public float ArmamentXp => _armamentXp;
-        public float ArmamentMaxXp => Mathf.Min((_armamentLevel + 1) * 100f, 3000f);
+        public float ArmamentMaxXp => XpToNextLevel(_armamentLevel);
         public int ObservationLevel => _observationLevel;
         public float ObservationXp => _observationXp;
-        public float ObservationMaxXp => Mathf.Min((_observationLevel + 1) * 100f, 3000f);
+        public float ObservationMaxXp => XpToNextLevel(_observationLevel);
 
-        public bool IsHakiUser { get; private set; }
-        public bool IsConqueror { get; private set; }
+        // Read live, not remembered, so gaining or losing the trait or gene during play counts right away
+        public bool IsHakiUser => parent is Pawn p && p.story != null && p.story.traits.HasTrait(HakiUserTrait);
+        public bool IsConqueror => parent is Pawn p && p.genes != null && p.genes.HasActiveGene(ConqGeneDef);
 
         public int GetMaxLevel()
         {
@@ -105,34 +110,6 @@ namespace RimPiece.Haki.Components
             if (_armamentLevel >= MaxLevel) _armamentXp = 0;
         }
 
-        public float GetArmamentAPBonus()
-        {
-            return 1f + (_armamentLevel * 0.03f);
-        }
-
-        public float GetArmamentDamageFactor()
-        {
-            return 1f + (_armamentLevel * 0.03f);
-        }
-        
-        public float GetArmamentFlatDamage()
-        {
-            return 1f + (_armamentLevel * 0.7f);
-        }
-
-        public float GetIncomingDamageFactor()
-        {
-            return 1f - (_armamentLevel * 0.08f);
-        }
-        
-        public bool TriggerRyuoChance()
-        {
-            if (_armamentLevel < 14) return false;
-            
-            var chance = Mathf.Pow((_armamentLevel - 14) / 6f, 0.2f) * 0.4f;
-            return Rand.Value < chance;
-        }
-        
         public void GainObservationXp(float rawInput)
         {
             if (_observationLevel >= MaxLevel || rawInput <= 0) return;
@@ -169,28 +146,32 @@ namespace RimPiece.Haki.Components
             if (_observationLevel >= MaxLevel) _observationXp = 0;
         }
         
-        public float GetFutureSightChance()
+        /// <summary>What a lesson teaches, in each Haki the teacher is better at.</summary>
+        public void LearnFrom(CompHaki teacher)
         {
-            return _observationLevel * 0.025f;
+            // Added directly, because the limits in GainArmamentXp and GainObservationXp are meant for single hits
+            AddArmamentXp(LessonXp(_armamentLevel, _armamentXp, teacher._armamentLevel));
+            AddObservationXp(LessonXp(_observationLevel, _observationXp, teacher._observationLevel));
         }
 
-        public float GetDodgeBonus()
+        private static float LessonXp(int level, float xp, int teacherLevel)
         {
-            if (_observationLevel < 1) return 0f;
-            return (_observationLevel / (float)MaxLevel) * 0.60f;
+            var ahead = teacherLevel - level;
+            if (ahead <= 0) return 0f;
+
+            // Never more than 2 levels at once, and never past the teacher
+            var limit = -xp;
+            for (var i = 0; i < Mathf.Min(ahead, MaxLevelsPerLesson); i++) limit += XpToNextLevel(level + i);
+
+            // The small extra keeps rounding from leaving the student just short of the level
+            return Mathf.Min(ahead * LessonXpPerLevelAhead, limit + 0.01f);
         }
 
-        public float GetAimDelayFactor()
+        private static float XpToNextLevel(int level)
         {
-            if (_observationLevel < 1) return 1f;
-            return 1f - ((_observationLevel / (float)MaxLevel) * 0.40f);
+            return Mathf.Min((level + 1) * 100f, 3000f);
         }
 
-        public float GetTrapAvoidance()
-        {
-            return 0.10f + (_observationLevel * 0.04f);
-        }
-        
         public bool CanTrainOthers()
         {
             if (ArmamentLevel < 16 && ObservationLevel < 16) return false;
@@ -207,7 +188,7 @@ namespace RimPiece.Haki.Components
             _lastTrainingTick = Find.TickManager.TicksGame;
         }
         
-        private void CheckAndGrantAbilities(Pawn p)
+        private void CheckAndGrantAbilities(Pawn p, bool announce = true)
         {
             if (!IsHakiUser) return;
             
@@ -220,7 +201,7 @@ namespace RimPiece.Haki.Components
             if (hakiClass == null)
             {
                 hakiClass = compAbilities.CreateAbilityClass(hakiClassDef, true);
-                if (p.Faction != null && p.Faction.IsPlayer)
+                if (announce && p.Faction != null && p.Faction.IsPlayer)
                 {
                     Messages.Message($"{p.LabelShort} awakened their Haki!", p, MessageTypeDefOf.PositiveEvent);
                 }
@@ -237,9 +218,19 @@ namespace RimPiece.Haki.Components
             }
 
             var obsAbility = DefDatabase<AbilityDef>.GetNamed("RimPieceObservationToggle");
-            if (!hakiClass.Learned(obsAbility))
+            var learnedFocus = hakiClass.GetLearnedAbility(obsAbility);
+            if (learnedFocus == null && _observationLevel >= FutureSightLevel)
             {
                 hakiClass.LearnAbility(obsAbility, false, 0);
+                if (p.Faction != null && p.Faction.IsPlayer)
+                {
+                    Messages.Message($"{p.LabelShort} can now use Observation Focus!", p, MessageTypeDefOf.PositiveEvent);
+                }
+            }
+            else if (learnedFocus != null && _observationLevel < FutureSightLevel)
+            {
+                // Saves from before the senses became passive have this at any level
+                hakiClass.RemoveAbility(learnedFocus);
             }
             
             if (IsConqueror)
@@ -250,7 +241,7 @@ namespace RimPiece.Haki.Components
                     hakiClass.UnlockTree(conqTree);
                 }
                 
-                if (_armamentLevel + _observationLevel >= 12)
+                if (ConquerorLevel >= PressureLevel)
                 {
                     var blast = DefDatabase<AbilityDef>.GetNamed("RimPieceConquerorBlast");
                     if (!hakiClass.Learned(blast))
@@ -263,7 +254,7 @@ namespace RimPiece.Haki.Components
                     }
                 }
 
-                if (_armamentLevel + _observationLevel >= 30)
+                if (ConquerorLevel >= InfusionLevel)
                 {
                     var infusion = DefDatabase<AbilityDef>.GetNamed("RimPieceConquerorInfusion");
                     if (!hakiClass.Learned(infusion))
@@ -289,18 +280,19 @@ namespace RimPiece.Haki.Components
             if (resource == null) return;
             
             var hediffSet = p.health.hediffSet;
-            var armActive = hediffSet.HasHediff(HediffDef.Named("RimPieceArmamentHaki"));
-            var obsActive = hediffSet.HasHediff(HediffDef.Named("RimPieceObservationHaki"));
-            var infActive = hediffSet.HasHediff(HediffDef.Named("RimPieceConquerorInfusion"));
-            var isExhausted = hediffSet.HasHediff(HediffDef.Named("RimPieceHakiExhaustion"));
+            var armActive = hediffSet.HasHediff(HakiDefOf.RimPieceArmamentHaki);
+            var focusActive = IsFocused;
+            var infActive = hediffSet.HasHediff(HakiDefOf.RimPieceConquerorInfusion);
+            var isExhausted = hediffSet.HasHediff(HakiDefOf.RimPieceHakiExhaustion);
             
-            if (armActive || obsActive || infActive)
+            if (armActive || focusActive || infActive)
             {
-                if (!p.Drafted) ForceDisableAbilities(p, compAbilities);
+                // Only the player drafts pawns; enemies go through UpdateEnemyPowers
+                if (!p.Drafted && p.Faction != null && p.Faction.IsPlayer) ForceDisableAbilities(p, compAbilities);
                 
                 var totalDrain = 0f;
                 if (armActive) totalDrain += ArmamentDrain;
-                if (obsActive) totalDrain += ObservationDrain;
+                if (focusActive) totalDrain += FocusDrain;
                 if (infActive) totalDrain += CoCInfusionDrain;
 
                 if (resource.energy >= totalDrain)
@@ -313,7 +305,7 @@ namespace RimPiece.Haki.Components
                     ForceDisableAbilities(p, compAbilities);
                     if (!isExhausted)
                     {
-                        var exhaustion = HediffMaker.MakeHediff(HediffDef.Named("RimPieceHakiExhaustion"), p);
+                        var exhaustion = HediffMaker.MakeHediff(HakiDefOf.RimPieceHakiExhaustion, p);
                         hediffSet.AddDirect(exhaustion);
                     }
                     if (p.Faction != null && p.Faction.IsPlayer)
@@ -363,7 +355,7 @@ namespace RimPiece.Haki.Components
                 
                 if (cocGeneDef != null && !p.genes.HasActiveGene((cocGeneDef)))
                 {
-                    if (Rand.Value < 0.03f)
+                    if (Rand.Value < ConquerorChance)
                     {
                         p.genes.AddGene(cocGeneDef, true);
                     }
@@ -398,20 +390,12 @@ namespace RimPiece.Haki.Components
             }
         }
         
-        public void UpdateCachedVariables(Pawn p)
-        {
-            IsConqueror = p.genes != null && ConqGeneDef != null && p.genes.HasActiveGene(ConqGeneDef);
-            IsHakiUser = p.story != null && HakiUserTrait != null && p.story.traits.HasTrait(HakiUserTrait);
-        }
-        
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
             
             if (parent is Pawn p)
             {
-                UpdateCachedVariables(p); 
-                
                 if (!respawningAfterLoad && !_levelsInitialized && p.Spawned) 
                 {
                     InitializeHakiData(p);
@@ -426,17 +410,24 @@ namespace RimPiece.Haki.Components
             // 1 second = 60 ticks
             if (parent is Pawn p && p.Spawned && p.IsHashIntervalTick(60))
             {
+                if (_awakening) FinishAwakening(p);
+                if (_outburst) FinishOutburst(p);
+
+                UpdateInfoHediffs(p);
+
                 if (IsHakiUser)
                 {
                     CheckAndGrantAbilities(p);
                     ManageEnergy(p);
+                    UpdateEnemyPowers(p);
                     
+                    SensePresences(p);
+
                     // Gain little observation xp every second of combat, if engaging an enemy
                     // TODO - review this in the future
-                    var isObservationActive = p.health.hediffSet.HasHediff(HediffDef.Named("RimPieceObservationHaki"));
-                    if (isObservationActive && p.Drafted && p.TargetCurrentlyAimingAt != null)
+                    if (Awareness > 0f)
                     {
-                        GainObservationXp(1f); 
+                        GainXpFromThreat(1f, p.TargetCurrentlyAimingAt.Thing);
                     }
                     
                     // Gain little observation xp every second of meditation or hunting
@@ -524,6 +515,8 @@ namespace RimPiece.Haki.Components
             Scribe_Values.Look(ref _observationLevel, "observationLevel", 0);
             Scribe_Values.Look(ref _levelsInitialized, "levelsInitialized", false);
             Scribe_Values.Look(ref _lastTrainingTick, "lastTrainingTick", -999999);
+            ExposeAwakening();
+            ExposeConqueror();
         }
     }
 }

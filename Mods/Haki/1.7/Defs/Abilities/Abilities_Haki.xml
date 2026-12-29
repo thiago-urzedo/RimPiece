@@ -3,7 +3,7 @@
     <TaranMagicFramework.AbilityDef>
         <defName>RimPieceArmamentToggle</defName>
         <label>Armament Hardening</label>
-        <description>Coat your body in Haki to increase damage and defense.</description>
+        <description>Harden your body and weapon with Haki. Attacks deal more damage and pierce armor, and hits taken do less harm. Bows and thrown weapons get the full bonus, guns only a small part of it. Drains stamina while active, and running out causes Haki exhaustion.</description>
         <uiSkillIcon>UI/Icons/armament</uiSkillIcon>
         <abilityClass>TaranMagicFramework.Ability_Toggleable</abilityClass>
         <abilityModGroup>RimPieceModGroup</abilityModGroup>
@@ -36,7 +36,7 @@
     <TaranMagicFramework.AbilityDef>
         <defName>RimPieceObservationToggle</defName>
         <label>Observation Focus</label>
-        <description>Focus your senses to predict attacks.</description>
+        <description>Observation Haki always works on its own. Focus sharpens Future Sight further: better odds of evading projectiles and blasts, of protecting vital organs, of dodging in melee and of landing your own attacks. Drains stamina quickly, and running out causes Haki exhaustion.</description>
         <uiSkillIcon>UI/Icons/observation</uiSkillIcon>
         <abilityClass>TaranMagicFramework.Ability_Toggleable</abilityClass>
         <abilityModGroup>RimPieceModGroup</abilityModGroup>

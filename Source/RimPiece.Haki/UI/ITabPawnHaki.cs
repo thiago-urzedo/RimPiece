@@ -69,7 +69,7 @@ namespace RimPiece.Haki.UI
                 hakiComp.ArmamentMaxXp, 
                 Color.black,
                 hakiComp.ArmamentLevel == hakiComp.GetMaxLevel(),
-                "Gain XP by dealing damage (melee or ranged) while Armament Haki is active."
+                hakiComp.ArmamentSummary() + "\n\nGain XP by fighting enemies while hardened, and a little from any hit they land. Stronger enemies give more."
             );
             
             currentY += 50f;
@@ -80,17 +80,17 @@ namespace RimPiece.Haki.UI
                 hakiComp.ObservationMaxXp, 
                 Color.black,
                 hakiComp.ObservationLevel == hakiComp.GetMaxLevel(),
-                "Gain XP by engaging in combat, dodging attacks, meditating and hunting."
+                hakiComp.ObservationSummary() + "\n\nGain XP by fighting enemies, evading their attacks, meditating and hunting."
             );
             
             if (hakiComp.IsConqueror)
             {
                 currentY += 40f;
-                var conquerorsStatus = (hakiComp.ArmamentLevel + hakiComp.ObservationLevel >= 12) ? "Awakened" : "Dormant";
+                var conquerorsStatus = (hakiComp.ConquerorLevel >= CompHaki.PressureLevel) ? "Awakened" : "Dormant";
                 var conqRect = new Rect(0, currentY, rect.width, 24f);
                 
                 Widgets.Label(conqRect, $"Conqueror's Haki: {conquerorsStatus}");
-                TooltipHandler.TipRegion(conqRect, "The disposition of a King. Only inherited by the strong.");
+                TooltipHandler.TipRegion(conqRect, hakiComp.ConquerorSummary());
             }
 
             GUI.EndGroup();
