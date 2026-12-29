@@ -1,0 +1,15 @@
+<ModMetaData>
+    <name>Rim Piece - Test Setup (dev only)</name>
+    <author>Urzedo</author>
+    <packageId>Urzedo.RimPiece.TestSetup</packageId>
+    <supportedVersions>
+        <li>1.7</li>
+    </supportedVersions>
+    <description>Makes quick test games easier to use. Not for release, and not meant for a real playthrough.</description>
+    <loadAfter>
+        <li>Urzedo.RimPiece</li>
+        <li>Urzedo.RimPiece.Haki</li>
+        <li>Urzedo.RimPiece.DevilFruits</li>
+        <li>Urzedo.RimPiece.Items</li>
+    </loadAfter>
+</ModMetaData>

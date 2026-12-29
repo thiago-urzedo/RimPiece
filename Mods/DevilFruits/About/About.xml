@@ -1,0 +1,27 @@
+<ModMetaData>
+    <name>Rim Piece - Devil Fruits</name>
+    <author>Urzedo</author>
+    <packageId>Urzedo.RimPiece.DevilFruits</packageId>
+    <supportedVersions>
+        <li>1.7</li>
+    </supportedVersions>
+    <description>Devil Fruits that grant powers, at the price of the sea's curse.</description>
+    <modDependencies>
+        <li>
+            <packageId>Ludeon.RimWorld.Biotech</packageId>
+            <displayName>RimWorld - Biotech</displayName>
+        </li>
+        <li>
+            <packageId>Urzedo.RimPiece</packageId>
+            <displayName>Rim Piece - Core</displayName>
+            <!-- Swap for the Steam page once Core is on the Workshop -->
+            <downloadUrl>https://github.com/thiago-urzedo/rimpiece</downloadUrl>
+        </li>
+    </modDependencies>
+    <loadAfter>
+        <li>Ludeon.RimWorld.Biotech</li>
+        <li>brrainz.harmony</li>
+        <li>Taranchuk.TaranMagicFramework</li>
+        <li>Urzedo.RimPiece</li>
+    </loadAfter>
+</ModMetaData>
