@@ -1,0 +1,22 @@
+<ModMetaData>
+    <name>Rim Piece - Items</name>
+    <author>Urzedo</author>
+    <packageId>Urzedo.RimPiece.Items</packageId>
+    <supportedVersions>
+        <li>1.7</li>
+    </supportedVersions>
+    <description>Swords, guns and clothing. This module is a base for now and has no items yet.</description>
+    <modDependencies>
+        <li>
+            <packageId>Urzedo.RimPiece</packageId>
+            <displayName>Rim Piece - Core</displayName>
+            <!-- Swap for the Steam page once Core is on the Workshop -->
+            <downloadUrl>https://github.com/thiago-urzedo/rimpiece</downloadUrl>
+        </li>
+    </modDependencies>
+    <loadAfter>
+        <li>brrainz.harmony</li>
+        <li>Taranchuk.TaranMagicFramework</li>
+        <li>Urzedo.RimPiece</li>
+    </loadAfter>
+</ModMetaData>

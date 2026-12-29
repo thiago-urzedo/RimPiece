@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+    <!-- The game's -quicktest option always plays the Crashlanded scenario, so its colonists start with these traits -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ScenarioDef[defName="Crashlanded"]/scenario/parts</xpath>
+        <value>
+            <li Class="ScenPart_ForcedTrait" MayRequire="Urzedo.RimPiece.Haki">
+                <def>ForcedTrait</def>
+                <trait>RimPieceHakiUser</trait>
+                <chance>1</chance>
+                <context>PlayerStarter</context>
+            </li>
+        </value>
+    </Operation>
+</Patch>
