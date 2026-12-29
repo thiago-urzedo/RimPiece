@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <ScenPartDef>
+        <defName>RimPieceTestOneConqueror</defName>
+        <label>one conqueror</label>
+        <scenPartClass>RimPiece.TestSetup.ScenPartOneConqueror</scenPartClass>
+        <category>Fixed</category>
+        <selectionWeight>0</selectionWeight>
+    </ScenPartDef>
+</Defs>

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <!-- Dev only, so it builds into Dev/ instead of Mods/ -->
+        <ModFolder>../Dev/TestSetup</ModFolder>
+    </PropertyGroup>
+</Project>

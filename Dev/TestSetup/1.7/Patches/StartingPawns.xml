@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Patch>
-    <!-- The game's -quicktest option always plays the Crashlanded scenario, so its colonists start with these traits -->
+    <!-- The game's -quicktest option always plays the Crashlanded scenario, so its colonists start with these -->
     <Operation Class="PatchOperationAdd">
         <xpath>Defs/ScenarioDef[defName="Crashlanded"]/scenario/parts</xpath>
         <value>
@@ -9,6 +9,11 @@
                 <trait>RimPieceHakiUser</trait>
                 <chance>1</chance>
                 <context>PlayerStarter</context>
+            </li>
+            <!-- One of them also gets the Conqueror's Will gene -->
+            <li Class="RimPiece.TestSetup.ScenPartOneConqueror">
+                <def>RimPieceTestOneConqueror</def>
+                <visible>false</visible>
             </li>
         </value>
     </Operation>
