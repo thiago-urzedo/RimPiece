@@ -16,7 +16,6 @@
     </modDependencies>
     <loadAfter>
         <li>brrainz.harmony</li>
-        <li>Taranchuk.TaranMagicFramework</li>
         <li>Urzedo.RimPiece</li>
     </loadAfter>
 </ModMetaData>

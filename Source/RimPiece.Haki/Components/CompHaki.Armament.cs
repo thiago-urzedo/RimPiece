@@ -1,10 +1,9 @@
 using HarmonyLib;
 using RimWorld;
 using System.Linq;
-using TaranMagicFramework;
+using RimPiece.Core.Abilities;
 using UnityEngine;
 using Verse;
-using AbilityDef = TaranMagicFramework.AbilityDef;
 
 namespace RimPiece.Haki.Components
 {
@@ -242,49 +241,39 @@ namespace RimPiece.Haki.Components
         {
             if (p.Faction != null && p.Faction.IsPlayer) return;
 
-            var stamina = HakiResource;
-            if (stamina == null) return;
-
             if (InFight(p)) _lastDangerTick = Find.TickManager.TicksGame;
 
             // First, because the toggles would otherwise eat up its cost
             if (IsConqueror) UseEnemyPressure(p);
 
-            UpdateEnemyToggle(p, stamina, "RimPieceArmamentToggle", HardenMinStamina, ReleaseStamina);
+            UpdateEnemyToggle(p, HakiDefOf.RimPieceArmamentToggle, HardenMinStamina, ReleaseStamina);
             if (IsConqueror)
             {
-                UpdateEnemyToggle(p, stamina, "RimPieceConquerorInfusion", stamina.MaxEnergy * 0.2f, stamina.MaxEnergy * 0.1f);
+                UpdateEnemyToggle(p, HakiDefOf.RimPieceInfusionToggle, Stamina.Max * 0.2f, Stamina.Max * 0.1f);
             }
         }
 
         private void UseEnemyPressure(Pawn p)
         {
-            if (_lastDangerTick != Find.TickManager.TicksGame) return;
+            if (_lastDangerTick != Find.TickManager.TicksGame || p.InMentalState) return;
 
-            var pressure = LearnedAbility(p, "RimPieceConquerorBlast");
-            if (pressure != null && pressure.CanBeActivated(pressure.EnergyCost, out _) && PressureIsWorthIt(p)) pressure.Start();
+            var pressure = p.abilities.GetAbility(HakiDefOf.RimPieceConquerorBlast);
+            if (pressure != null && pressure.CanCast.Accepted && PressureIsWorthIt(p)) pressure.Activate(p, p);
         }
 
-        private void UpdateEnemyToggle(Pawn p, AbilityResource stamina, string defName, float startAbove, float stopBelow)
+        private void UpdateEnemyToggle(Pawn p, AbilityDef def, float startAbove, float stopBelow)
         {
-            var ability = LearnedAbility(p, defName);
-            if (ability == null) return;
+            if (!(p.abilities.GetAbility(def) is AbilityToggle toggle)) return;
 
             var now = Find.TickManager.TicksGame;
-            if (ability.Active)
+            if (toggle.Active)
             {
-                if (p.Downed || stamina.energy <= stopBelow || now - _lastDangerTick > CalmDownTicks) ability.End();
+                if (p.Downed || Stamina.Current <= stopBelow || now - _lastDangerTick > CalmDownTicks) toggle.TurnOff();
             }
-            else if (now == _lastDangerTick && stamina.energy >= startAbove && ability.CanBeActivated(0f, out _))
+            else if (now == _lastDangerTick && Stamina.Current >= startAbove && !p.InMentalState)
             {
-                ability.Start();
+                toggle.TurnOn();
             }
-        }
-
-        private static TaranMagicFramework.Ability LearnedAbility(Pawn p, string defName)
-        {
-            var def = DefDatabase<AbilityDef>.GetNamed(defName);
-            return p.GetComp<CompAbilities>()?.AllLearnedAbilities.FirstOrDefault(learned => learned.def == def);
         }
 
         private bool InFight(Pawn p)

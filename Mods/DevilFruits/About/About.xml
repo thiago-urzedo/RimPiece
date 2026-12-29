@@ -21,7 +21,6 @@
     <loadAfter>
         <li>Ludeon.RimWorld.Biotech</li>
         <li>brrainz.harmony</li>
-        <li>Taranchuk.TaranMagicFramework</li>
         <li>Urzedo.RimPiece</li>
     </loadAfter>
 </ModMetaData>

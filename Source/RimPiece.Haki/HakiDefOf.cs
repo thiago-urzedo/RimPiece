@@ -26,6 +26,11 @@ namespace RimPiece.Haki
         public static FleckDef RimPieceConquerorStrike;
         public static SoundDef RimPieceSoundConquerorBlast;
         public static HediffDef RimPieceHakiExhaustion;
+        public static StatDef RimPieceMaxHaki;
+        public static AbilityDef RimPieceArmamentToggle;
+        public static AbilityDef RimPieceObservationToggle;
+        public static AbilityDef RimPieceConquerorBlast;
+        public static AbilityDef RimPieceInfusionToggle;
 
         static HakiDefOf()
         {

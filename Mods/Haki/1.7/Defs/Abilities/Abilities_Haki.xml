@@ -1,67 +1,46 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-    <TaranMagicFramework.AbilityDef>
+    <AbilityDef ParentName="RimPieceToggleAbility">
         <defName>RimPieceArmamentToggle</defName>
         <label>Armament Hardening</label>
         <description>Harden your body and weapon with Haki. Attacks deal more damage and pierce armor, and hits taken do less harm. Bows and thrown weapons get the full bonus, guns only a small part of it. Drains stamina while active, and running out causes Haki exhaustion.</description>
-        <uiSkillIcon>UI/Icons/armament</uiSkillIcon>
-        <abilityClass>TaranMagicFramework.Ability_Toggleable</abilityClass>
-        <abilityModGroup>RimPieceModGroup</abilityModGroup>
-        <abilityTrees>
-            <li>RimPieceHakiTreeBasic</li>
-        </abilityTrees>
-        <abilityTiers>
-            <li>RimPieceArmamentTier1</li>
-        </abilityTiers>
-        <showWhenDrafted>true</showWhenDrafted>
-        <showWhenNotDrafted>false</showWhenNotDrafted>
-    </TaranMagicFramework.AbilityDef>
+        <iconPath>UI/Icons/armament</iconPath>
+        <displayOrder>1</displayOrder>
+        <cooldownTicksRange>120</cooldownTicksRange>
+        <comps>
+            <li Class="RimPiece.Core.Abilities.CompPropertiesAbilityBlockedByHediff">
+                <hediffs>
+                    <li>RimPieceHakiExhaustion</li>
+                </hediffs>
+            </li>
+        </comps>
+        <modExtensions>
+            <li Class="RimPiece.Core.Abilities.ToggleExtension">
+                <hediff>RimPieceArmamentHaki</hediff>
+                <soundOn>RimPieceSoundArmamentHaki</soundOn>
+            </li>
+        </modExtensions>
+    </AbilityDef>
 
-    <TaranMagicFramework.AbilityTierDef>
-        <defName>RimPieceArmamentTier1</defName>
-        <label>Armament Hardening</label>
-        <iconTexPath>UI/Icons/armament</iconTexPath>
-        <cooldownTicks>120</cooldownTicks>
-        <castDurationTicks>0</castDurationTicks>
-        <soundOnCast>RimPieceSoundArmamentHaki</soundOnCast>
-        <hediffProps>
-            <hediff>RimPieceArmamentHaki</hediff>
-            <onTarget>false</onTarget>
-        </hediffProps>
-        <cannotBeActiveWithHediffs>
-            <li>RimPieceHakiExhaustion</li>
-        </cannotBeActiveWithHediffs>
-    </TaranMagicFramework.AbilityTierDef>
-
-    <TaranMagicFramework.AbilityDef>
+    <AbilityDef ParentName="RimPieceToggleAbility">
         <defName>RimPieceObservationToggle</defName>
         <label>Observation Focus</label>
         <description>Observation Haki always works on its own. Focus sharpens Future Sight further: better odds of evading projectiles and blasts, of protecting vital organs, of dodging in melee and of landing your own attacks. Drains stamina quickly, and running out causes Haki exhaustion.</description>
-        <uiSkillIcon>UI/Icons/observation</uiSkillIcon>
-        <abilityClass>TaranMagicFramework.Ability_Toggleable</abilityClass>
-        <abilityModGroup>RimPieceModGroup</abilityModGroup>
-        <abilityTrees>
-            <li>RimPieceHakiTreeBasic</li>
-        </abilityTrees>
-        <abilityTiers>
-            <li>RimPieceObservationTier1</li>
-        </abilityTiers>
-        <showWhenDrafted>true</showWhenDrafted>
-        <showWhenNotDrafted>false</showWhenNotDrafted>
-    </TaranMagicFramework.AbilityDef>
-
-    <TaranMagicFramework.AbilityTierDef>
-        <defName>RimPieceObservationTier1</defName>
-        <label>Observation Focus</label>
-        <iconTexPath>UI/Icons/observation</iconTexPath>
-        <cooldownTicks>120</cooldownTicks>
-        <castDurationTicks>0</castDurationTicks>
-        <soundOnCast>RimPieceSoundObservationHaki</soundOnCast>
-        <hediffProps>
-            <hediff>RimPieceObservationHaki</hediff>
-        </hediffProps>
-        <cannotBeActiveWithHediffs>
-            <li>RimPieceHakiExhaustion</li>
-        </cannotBeActiveWithHediffs>
-    </TaranMagicFramework.AbilityTierDef>
+        <iconPath>UI/Icons/observation</iconPath>
+        <displayOrder>2</displayOrder>
+        <cooldownTicksRange>120</cooldownTicksRange>
+        <comps>
+            <li Class="RimPiece.Core.Abilities.CompPropertiesAbilityBlockedByHediff">
+                <hediffs>
+                    <li>RimPieceHakiExhaustion</li>
+                </hediffs>
+            </li>
+        </comps>
+        <modExtensions>
+            <li Class="RimPiece.Core.Abilities.ToggleExtension">
+                <hediff>RimPieceObservationHaki</hediff>
+                <soundOn>RimPieceSoundObservationHaki</soundOn>
+            </li>
+        </modExtensions>
+    </AbilityDef>
 </Defs>

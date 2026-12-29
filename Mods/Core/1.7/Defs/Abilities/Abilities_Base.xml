@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <AbilityCategoryDef>
+        <defName>RimPieceAbilities</defName>
+        <label>Rim Piece</label>
+        <displayOrder>50</displayOrder>
+    </AbilityCategoryDef>
+
+    <!-- Used on the pawn itself, right away and without a target. Only while drafted. -->
+    <AbilityDef Name="RimPieceSelfAbility" Abstract="True">
+        <category>RimPieceAbilities</category>
+        <targetRequired>false</targetRequired>
+        <groupAbility>true</groupAbility>
+        <hostile>false</hostile>
+        <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+        <verbProperties>
+            <verbClass>Verb_CastAbility</verbClass>
+            <drawAimPie>false</drawAimPie>
+            <requireLineOfSight>false</requireLineOfSight>
+            <nonInterruptingSelfCast>true</nonInterruptingSelfCast>
+            <violent>false</violent>
+            <targetable>false</targetable>
+            <targetParams>
+                <canTargetSelf>true</canTargetSelf>
+            </targetParams>
+        </verbProperties>
+    </AbilityDef>
+
+    <!-- Switched on and off. Needs a RimPiece.Core.Abilities.ToggleExtension. -->
+    <AbilityDef Name="RimPieceToggleAbility" ParentName="RimPieceSelfAbility" Abstract="True">
+        <abilityClass>RimPiece.Core.Abilities.AbilityToggle</abilityClass>
+        <gizmoClass>RimPiece.Core.Abilities.CommandToggleAbility</gizmoClass>
+    </AbilityDef>
+</Defs>

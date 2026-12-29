@@ -43,10 +43,13 @@ namespace RimPiece.Haki.Components
         public override void Notify_Downed()
         {
             base.Notify_Downed();
-            if (!(parent is Pawn p) || Find.TickManager.TicksGame - _lastEnemyHitTick > DownedByEnemyTicks) return;
+            if (!(parent is Pawn p)) return;
 
             // Put to sleep for surgery after the fight, not beaten
             if (p.health.hediffSet.HasHediff(HediffDefOf.Anesthetic)) return;
+
+            TurnOffToggles(p);
+            if (Find.TickManager.TicksGame - _lastEnemyHitTick > DownedByEnemyTicks) return;
 
             TryAwaken(p, DownedAwakenChance);
             TryOutburst();
@@ -71,7 +74,7 @@ namespace RimPiece.Haki.Components
             if (p.Dead || IsHakiUser) return;
 
             p.story.traits.GainTrait(new Trait(HakiUserTrait));
-            CheckAndGrantAbilities(p, announce: false);
+            UpdateAbilities(p, announceAwakening: false);
 
             Find.LetterStack.ReceiveLetter($"Haki awakened: {p.LabelShort}",
                 $"Pushed to the edge of death, {p.LabelShort} refused to fall. Something deep inside has answered: {p.LabelShort} has awakened their Haki!",

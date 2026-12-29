@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
-using TaranMagicFramework;
 using UnityEngine;
 using Verse;
 
@@ -14,7 +13,6 @@ namespace RimPiece.Haki.Components
         public const int PresenceSenseLevel = 10;
         public const int FutureSightLevel = 14;
 
-        private const float FocusDrain = 5f;
         private const float FocusMultiplier = 1.5f;
         private const float FocusDodgePoints = 10f;
         private const float AccuracyPointsPerLevel = 0.5f;
@@ -142,15 +140,8 @@ namespace RimPiece.Haki.Components
 
         private bool TrySpendStamina(float cost)
         {
-            var resource = HakiResource;
-            if (resource == null || resource.energy < cost) return false;
-
-            resource.energy -= cost;
-            return true;
+            return Stamina != null && Stamina.TrySpend(cost);
         }
-
-        private AbilityResource HakiResource => parent.GetComp<CompAbilities>()
-            ?.GetAbilityResource(DefDatabase<AbilityResourceDef>.GetNamed("RimPieceHakiResource"));
 
         private void ThrowSenseText(string text)
         {

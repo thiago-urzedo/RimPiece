@@ -12,10 +12,5 @@
         <aptitudes>
             <Animals>5</Animals>
         </aptitudes>
-        <modExtensions>
-            <li Class="RimPiece.DevilFruits.Genes.GeneExtensionTMF">
-                <tmfAbility>RimPieceAbilityKibiDango</tmfAbility>
-            </li>
-        </modExtensions>
     </GeneDef>
 </Defs>
