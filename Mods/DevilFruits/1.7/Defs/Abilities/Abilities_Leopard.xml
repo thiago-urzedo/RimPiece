@@ -7,11 +7,11 @@
         <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     </AbilityDef>
 
-    <AbilityDef ParentName="RimPieceZoanFormAbility">
-        <defName>RimPieceLeopardHumanAbility</defName>
+    <!-- The way back to human form. The same for every Zoan, which only gives it a defName. -->
+    <AbilityDef Name="RimPieceZoanHumanAbility" ParentName="RimPieceZoanFormAbility" Abstract="True">
         <label>Human form</label>
         <description>Return to human form. Stamina only recovers in this form.</description>
-        <iconPath>UI/Icons/Abilities/LeopardHuman</iconPath>
+        <iconPath>UI/RimPiece/ZoanHuman</iconPath>
         <displayOrder>10</displayOrder>
         <modExtensions>
             <li Class="RimPiece.Core.Abilities.ToggleExtension">
@@ -19,11 +19,15 @@
         </modExtensions>
     </AbilityDef>
 
+    <AbilityDef ParentName="RimPieceZoanHumanAbility">
+        <defName>RimPieceLeopardHumanAbility</defName>
+    </AbilityDef>
+
     <AbilityDef ParentName="RimPieceZoanFormAbility">
         <defName>RimPieceLeopardBigHybridAbility</defName>
         <label>Big hybrid form</label>
         <description>Turn half leopard and huge: much stronger blows and less damage taken. From level 10, wounds close quickly. Uses 1 stamina per second.</description>
-        <iconPath>UI/Icons/Abilities/LeopardBigHybrid</iconPath>
+        <iconPath>UI/RimPiece/LeopardBigHybrid</iconPath>
         <displayOrder>11</displayOrder>
         <modExtensions>
             <li Class="RimPiece.Core.Abilities.ToggleExtension">
@@ -37,7 +41,7 @@
         <defName>RimPieceLeopardBeastAbility</defName>
         <label>Leopard form</label>
         <description>Turn into a full leopard: the fastest form, with claws and teeth that leave heavily bleeding wounds. It can't work or use weapons. Uses 0.8 stamina per second.</description>
-        <iconPath>UI/Icons/Abilities/LeopardBeast</iconPath>
+        <iconPath>UI/RimPiece/LeopardBeast</iconPath>
         <displayOrder>12</displayOrder>
         <modExtensions>
             <li Class="RimPiece.Core.Abilities.ToggleExtension">
@@ -51,7 +55,7 @@
         <defName>RimPieceLeopardLeanHybridAbility</defName>
         <label>Lean hybrid form</label>
         <description>Turn half leopard, slim and quick: fast attacks, fast feet and good dodging, with weaker blows than the big form. Wounds close quickly. Uses 1.5 stamina per second.</description>
-        <iconPath>UI/Icons/Abilities/LeopardLeanHybrid</iconPath>
+        <iconPath>UI/RimPiece/LeopardLeanHybrid</iconPath>
         <displayOrder>13</displayOrder>
         <modExtensions>
             <li Class="RimPiece.Core.Abilities.ToggleExtension">
@@ -65,7 +69,7 @@
         <defName>RimPieceLeopardAwakenedAbility</defName>
         <label>Awakened form</label>
         <description>Awaken the fruit: better than every other form at once, and wounds close very fast. Uses 8 stamina per second, and leaves the user exhausted for hours if the stamina runs out.</description>
-        <iconPath>UI/Icons/Abilities/LeopardAwakened</iconPath>
+        <iconPath>UI/RimPiece/LeopardAwakened</iconPath>
         <displayOrder>14</displayOrder>
         <modExtensions>
             <li Class="RimPiece.Core.Abilities.ToggleExtension">
@@ -79,7 +83,7 @@
         <defName>RimPieceLeopardPounceAbility</defName>
         <label>Pounce</label>
         <description>Leap at someone, claw them and stun them for a moment. Stronger forms hit harder. Not possible in human form.</description>
-        <iconPath>UI/Icons/Abilities/LeopardPounce</iconPath>
+        <iconPath>UI/RimPiece/LeopardPounce</iconPath>
         <displayOrder>16</displayOrder>
         <hostile>true</hostile>
         <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>

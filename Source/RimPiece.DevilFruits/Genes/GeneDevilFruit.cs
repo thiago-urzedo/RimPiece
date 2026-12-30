@@ -23,7 +23,7 @@ namespace RimPiece.DevilFruits.Genes
         private const float WaterCurse = 0.5f;
         private const float DeepWaterCurse = 1f;
 
-        private static readonly Color BarColor = new Color(0.16f, 0.16f, 0.85f);
+        private static readonly Color BarColor = new Color(0.14f, 0.27f, 0.74f);
 
         private readonly LevelTrack _track = new LevelTrack();
         private EnergyPool _stamina;
@@ -170,7 +170,7 @@ namespace RimPiece.DevilFruits.Genes
         public EnergyPool PowerEnergy => Stamina;
         public Color PowerBarColor => BarColor;
         public string PowerBarTooltip => "RimPieceFruitStaminaDesc".Translate();
-        public Vector2 PowerPageSize => FruitPage.SizeFor(this);
+        public float PowerPageHeight => FruitPage.HeightFor(this);
 
         public void DrawPowerPage(Rect rect)
         {

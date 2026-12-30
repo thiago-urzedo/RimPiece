@@ -17,7 +17,7 @@ namespace RimPiece.Haki.Components
         public EnergyPool PowerEnergy => Stamina;
         public Color PowerBarColor => StaminaColor;
         public string PowerBarTooltip => "RimPieceHakiStaminaDesc".Translate();
-        public Vector2 PowerPageSize => HakiPage.Size;
+        public float PowerPageHeight => HakiPage.HeightFor(this);
 
         public void DrawPowerPage(Rect rect)
         {

@@ -18,7 +18,7 @@
         <defName>RimPieceMeraFireFistAbility</defName>
         <label>Fire Fist</label>
         <description>Turn your fist into a wide stream of fire that burns everyone in its way, friends too. Walls stop it.</description>
-        <iconPath>UI/Icons/Abilities/MeraFireFist</iconPath>
+        <iconPath>UI/RimPiece/MeraFireFist</iconPath>
         <displayOrder>10</displayOrder>
         <cooldownTicksRange>300</cooldownTicksRange>
         <warmupStartSound>FireSpew_Warmup</warmupStartSound>
@@ -42,7 +42,7 @@
         <defName>RimPieceMeraFireGunAbility</defName>
         <label>Fire Gun</label>
         <description>Shoot a small bullet of fire from your fingertip. It is quick, cheap and reaches far.</description>
-        <iconPath>UI/Icons/Abilities/MeraFireGun</iconPath>
+        <iconPath>UI/RimPiece/MeraFireGun</iconPath>
         <displayOrder>11</displayOrder>
         <cooldownTicksRange>45</cooldownTicksRange>
         <verbProperties>
@@ -69,7 +69,7 @@
         <defName>RimPieceMeraFireWallAbility</defName>
         <label>Wall of Fire</label>
         <description>Raise a line of flames across the way to the target. It burns anyone who walks through it and can set things around it on fire. Enemies try to go around it.</description>
-        <iconPath>UI/Icons/Abilities/MeraFireWall</iconPath>
+        <iconPath>UI/RimPiece/MeraFireWall</iconPath>
         <displayOrder>14</displayOrder>
         <cooldownTicksRange>1200</cooldownTicksRange>
         <warmupStartSound>FireSpew_Warmup</warmupStartSound>
@@ -90,7 +90,7 @@
         <defName>RimPieceMeraHotarubiAbility</defName>
         <label>Hotarubi</label>
         <description>Firefly. Send small fireballs to float around the enemies near the target for 20 seconds. They make it harder to see, but do no harm until you use Hidaruma. Friends are left alone.</description>
-        <iconPath>UI/Icons/Abilities/MeraHotarubi</iconPath>
+        <iconPath>UI/RimPiece/MeraHotarubi</iconPath>
         <displayOrder>12</displayOrder>
         <cooldownTicksRange>600</cooldownTicksRange>
         <verbProperties>
@@ -110,7 +110,7 @@
         <defName>RimPieceMeraHidarumaAbility</defName>
         <label>Hidaruma</label>
         <description>Fiery Doll. All of your Hotarubi fireflies strike the enemies they float around at once, wherever those enemies are on the map. Only they are burned.</description>
-        <iconPath>UI/Icons/Abilities/MeraHidaruma</iconPath>
+        <iconPath>UI/RimPiece/MeraHidaruma</iconPath>
         <displayOrder>13</displayOrder>
         <hostile>true</hostile>
         <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
@@ -133,8 +133,8 @@
     <AbilityDef ParentName="RimPieceMeraAbility">
         <defName>RimPieceMeraJujikaAbility</defName>
         <label>Jujika</label>
-        <description>Cross Fire. Cross your fingers and shoot a narrow line of fire that opens into a cross at the target. It burns everyone in its way, friends too. Walls stop it.</description>
-        <iconPath>UI/Icons/Abilities/MeraJujika</iconPath>
+        <description>Cross Fire. Cross your two index fingers and shoot a narrow line of fire that opens into a cross at the target. It burns everyone in its way, friends too. Walls stop it.</description>
+        <iconPath>UI/RimPiece/MeraJujika</iconPath>
         <displayOrder>15</displayOrder>
         <cooldownTicksRange>900</cooldownTicksRange>
         <warmupStartSound>FireSpew_Warmup</warmupStartSound>
@@ -158,7 +158,7 @@
         <defName>RimPieceMeraFlameEmperorAbility</defName>
         <label>Flame Emperor</label>
         <description>Gather your flames into a huge ball of fire and drop it on the target. It burns everyone nearby, friends too.</description>
-        <iconPath>UI/Icons/Abilities/MeraFlameEmperor</iconPath>
+        <iconPath>UI/RimPiece/MeraFlameEmperor</iconPath>
         <displayOrder>16</displayOrder>
         <cooldownTicksRange>3600</cooldownTicksRange>
         <warmupStartSound>FireSpew_Warmup</warmupStartSound>

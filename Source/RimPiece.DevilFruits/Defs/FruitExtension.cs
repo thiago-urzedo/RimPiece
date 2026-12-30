@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace RimPiece.DevilFruits.Defs
@@ -24,6 +25,12 @@ namespace RimPiece.DevilFruits.Defs
         public string label;
         public string description;
         public int level;
+
+        // Without one, the page shows the icon of the fruit's type
+        public string iconPath;
+
+        private Texture2D _icon;
+        public Texture2D Icon => iconPath.NullOrEmpty() ? null : _icon ??= ContentFinder<Texture2D>.Get(iconPath);
     }
 
     /// <summary>On the gene of every Devil Fruit.</summary>

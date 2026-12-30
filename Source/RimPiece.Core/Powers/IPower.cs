@@ -22,7 +22,8 @@ namespace RimPiece.Core.Powers
         Color PowerBarColor { get; }
         string PowerBarTooltip { get; }
 
-        Vector2 PowerPageSize { get; }
+        // How high the page would like to be. It gets less on a small screen, and more next to a higher page.
+        float PowerPageHeight { get; }
         void DrawPowerPage(Rect rect);
     }
 }

@@ -39,6 +39,7 @@
                         <label>Zoan recovery</label>
                         <description>Wounds close quickly while in a hybrid form.</description>
                         <level>10</level>
+                        <iconPath>UI/RimPiece/ZoanRecovery</iconPath> <!-- the same for every Zoan -->
                     </li>
                 </passives>
             </li>

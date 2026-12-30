@@ -7,7 +7,7 @@
         <alwaysHide>true</alwaysHide>
         <parts>
             <li Class="RimPiece.DevilFruits.Stats.StatPartFruitLevel">
-                <perLevel>20</perLevel>
+                <perLevel>45</perLevel>  <!-- 1000 at level 20 -->
             </li>
         </parts>
     </StatDef>

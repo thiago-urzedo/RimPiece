@@ -4,7 +4,7 @@
         <defName>RimPieceConquerorBlast</defName>
         <label>King's Pressure</label>
         <description>Unleash your will on everyone within 15 tiles. Weak-willed enemies faint, stronger ones are stunned or shaken, and equals resist. Wild animals are affected like enemies. Friends and tame animals are briefly stunned too. From combined level 20, friends are usually only shaken, though weak-willed ones can faint for a shorter time, and enraged animals calm down. Costs a third of maximum stamina.</description>
-        <iconPath>UI/Icons/conquerrors</iconPath>
+        <iconPath>UI/RimPiece/KingsPressure</iconPath>
         <displayOrder>3</displayOrder>
         <cooldownTicksRange>15000</cooldownTicksRange>
         <comps>
@@ -24,7 +24,7 @@
         <defName>RimPieceInfusionToggle</defName>
         <label>Conqueror's Infusion</label>
         <description>Coat your body and attacks in Conqueror's Haki, with or without Hardening. Attacks deal more damage and pierce armor, and every hit slows and weakens the victim, with a small chance to knock out weak-willed pawns nearby, friends included. Drains stamina quickly, and running out causes Haki exhaustion.</description>
-        <iconPath>UI/Icons/coating</iconPath>
+        <iconPath>UI/RimPiece/Infusion</iconPath>
         <displayOrder>4</displayOrder>
         <cooldownTicksRange>120</cooldownTicksRange>
         <comps>

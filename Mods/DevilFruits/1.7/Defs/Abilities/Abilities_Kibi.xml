@@ -5,7 +5,7 @@
         <defName>RimPieceKibiDangoAbility</defName>
         <label>Kibi Dango</label>
         <description>Pinch a dango from your cheek and feed it to an animal, which will obey you for some days. Weak animals obey for longer. When the time is up, the animal either stays for good or returns to the wild. If you die first, it goes berserk. From fruit level 5, a dango also calms enraged animals.</description>
-        <iconPath>UI/Icons/Abilities/KibiPinch</iconPath>
+        <iconPath>UI/RimPiece/KibiDango</iconPath>
         <displayOrder>10</displayOrder>
         <cooldownTicksRange>300</cooldownTicksRange>
         <verbProperties>
@@ -31,7 +31,7 @@
         <defName>RimPieceKibiFeastAbility</defName>
         <label>Kibi Feast</label>
         <description>Throw a handful of dango. Every animal near the target that you can still control eats one, for less stamina than feeding them one by one.</description>
-        <iconPath>UI/Icons/Abilities/KibiPinch</iconPath>
+        <iconPath>UI/RimPiece/KibiFeast</iconPath>
         <displayOrder>11</displayOrder>
         <cooldownTicksRange>2500</cooldownTicksRange>
         <verbProperties>
@@ -53,7 +53,7 @@
         <defName>RimPieceKibiRallyAbility</defName>
         <label>Kibi Rally</label>
         <description>Call on every animal under your Kibi Dango control on this map. For about 30 seconds they move faster, bite harder and take less damage.</description>
-        <iconPath>UI/Icons/Abilities/KibiPinch</iconPath>
+        <iconPath>UI/RimPiece/KibiRally</iconPath>
         <displayOrder>12</displayOrder>
         <cooldownTicksRange>3600</cooldownTicksRange>
         <comps>

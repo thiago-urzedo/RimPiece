@@ -1,4 +1,5 @@
-using RimPiece.Core.Powers;
+using System.Collections.Generic;
+using RimPiece.Core.UI;
 using RimPiece.DevilFruits.Defs;
 using RimPiece.DevilFruits.Genes;
 using UnityEngine;
@@ -6,74 +7,120 @@ using Verse;
 
 namespace RimPiece.DevilFruits.UI
 {
-    /// <summary>The Fruit page of the RimPiece tab: the fruit, its level and which abilities it unlocks.</summary>
+    /// <summary>The Fruit page of the RimPiece tab: the fruit's type and level, and a slip for everything it unlocks.</summary>
+    [StaticConstructorOnStartup]
     public static class FruitPage
     {
-        private const float RowHeight = 24f;
-        private const float AbilitiesTop = 116f;
+        private const float LevelHeight = 54f;
+        private const float RowHeight = 76f;
+        private const float HighestRow = 84f;
+        private const float ColumnGap = 12f;
+        private const float IconSize = 62f;
 
-        public static Vector2 SizeFor(GeneDevilFruit fruit)
+        private static readonly Texture2D ParameciaIcon = ContentFinder<Texture2D>.Get("UI/RimPiece/Paramecia");
+        private static readonly Texture2D ZoanIcon = ContentFinder<Texture2D>.Get("UI/RimPiece/Zoan");
+        private static readonly Texture2D LogiaIcon = ContentFinder<Texture2D>.Get("UI/RimPiece/Logia");
+        private static readonly Texture2D LogiaBodyIcon = ContentFinder<Texture2D>.Get("UI/RimPiece/LogiaBody");
+
+        private struct Entry
         {
-            // 20 is the tab's own margin, above and below
-            return new Vector2(300f, Mathf.Max(200f, AbilitiesTop + RowCount(fruit) * RowHeight + 20f));
+            public string Label;
+            public string Tooltip;
+            public Texture Icon;
+            public int Level;
+            public bool Passive;
         }
 
-        private static int RowCount(GeneDevilFruit fruit)
+        public static float HeightFor(GeneDevilFruit fruit)
         {
-            return fruit.Fruit.abilities.Count + fruit.Fruit.passives.Count + (fruit.Fruit.fruitType == FruitType.Logia ? 1 : 0);
+            var info = fruit.Fruit;
+            var count = info.abilities.Count + info.passives.Count + (info.fruitType == FruitType.Logia ? 1 : 0);
+            return LevelHeight + (count + 1) / 2 * RowHeight;
         }
 
         public static void Draw(Rect rect, GeneDevilFruit fruit)
         {
+            DrawLevel(new Rect(rect.x, rect.y, rect.width, LevelHeight), fruit);
+
+            var entries = EntriesOf(fruit);
+            var width = (rect.width - ColumnGap) / 2f;
+            var height = Mathf.Min((rect.height - LevelHeight) / ((entries.Count + 1) / 2), HighestRow);
+            for (var i = 0; i < entries.Count; i++)
+            {
+                var place = new Rect(rect.x + i % 2 * (width + ColumnGap), rect.y + LevelHeight + i / 2 * height, width, height);
+                DrawEntry(place, entries[i], fruit.Level);
+            }
+        }
+
+        private static void DrawLevel(Rect rect, GeneDevilFruit fruit)
+        {
+            Poster.Line(rect.x, rect.y, rect.width);
+            rect.yMin += 1f;
+            Poster.Hover(rect, "Gain XP by using the fruit's abilities. Stronger targets give more, and a use that affects nothing gives none.");
+
+            var type = fruit.Fruit.fruitType;
+            Poster.Progress(new Rect(rect.x + 3f, rect.y + 9f, rect.width - 6f, 34f), fruit.Fruit.fruitName, PosterFont.Medium,
+                $"{type}, level {fruit.Level}", fruit.Track, ColorOf(type));
+        }
+
+        private static List<Entry> EntriesOf(GeneDevilFruit fruit)
+        {
             var info = fruit.Fruit;
+            var entries = new List<Entry>();
 
-            // Zoan names are long
-            Text.Font = GameFont.Medium;
-            if (Text.CalcSize(info.fruitName).x > rect.width) Text.Font = GameFont.Small;
-            Widgets.Label(new Rect(0f, 0f, rect.width, 30f), info.fruitName);
-            Text.Font = GameFont.Small;
-
-            PowerWidgets.LevelBar(new Rect(0f, 55f, rect.width, 24f), $"{info.fruitType} (Lv {fruit.Level})", fruit.Track,
-                new Color(0.12f, 0.12f, 0.45f),
-                "Gain XP by using the fruit's abilities. Stronger targets give more, and a use that affects nothing gives none.");
-
-            Widgets.Label(new Rect(0f, AbilitiesTop - RowHeight, rect.width, RowHeight), "Abilities");
-
-            var top = AbilitiesTop;
             if (info.fruitType == FruitType.Logia)
             {
-                DrawRow(new Rect(0f, top, rect.width, RowHeight), "Logia body", "Always on", true, LogiaBody.Describe(fruit));
-                top += RowHeight;
+                entries.Add(new Entry { Label = "Logia body", Tooltip = LogiaBody.Describe(fruit), Icon = LogiaBodyIcon, Passive = true });
             }
 
-            foreach (var entry in info.abilities)
+            foreach (var ability in info.abilities)
             {
-                var unlocked = fruit.Level >= entry.level;
-                DrawRow(new Rect(0f, top, rect.width, RowHeight), entry.ability.LabelCap, unlocked ? "Unlocked" : $"Level {entry.level}",
-                    unlocked, entry.ability.description);
-                top += RowHeight;
+                entries.Add(new Entry
+                {
+                    Label = ability.ability.LabelCap, Tooltip = ability.ability.description, Icon = ability.ability.uiIcon, Level = ability.level
+                });
             }
 
             foreach (var passive in info.passives)
             {
-                var unlocked = fruit.Level >= passive.level;
-                DrawRow(new Rect(0f, top, rect.width, RowHeight), passive.label, unlocked ? "Always on" : $"Level {passive.level}",
-                    unlocked, passive.description);
-                top += RowHeight;
+                entries.Add(new Entry
+                {
+                    Label = passive.label, Tooltip = passive.description, Icon = passive.Icon ?? IconOf(info.fruitType),
+                    Level = passive.level, Passive = true
+                });
             }
+
+            // What opens first comes first. A plain sort could shuffle entries of the same level.
+            entries.SortStable((a, b) => a.Level.CompareTo(b.Level));
+            return entries;
         }
 
-        private static void DrawRow(Rect row, string label, string state, bool unlocked, string tooltip)
+        private static void DrawEntry(Rect rect, Entry entry, int level)
         {
-            if (Mouse.IsOver(row)) Widgets.DrawHighlight(row);
-            GUI.color = unlocked ? Color.white : Color.gray;
-            Widgets.Label(row, label);
-            Text.Anchor = TextAnchor.UpperRight;
-            Widgets.Label(row, state);
-            Text.Anchor = TextAnchor.UpperLeft;
-            GUI.color = Color.white;
+            var locked = level < entry.Level;
+            Poster.Hover(rect.ContractedBy(0f, 2f), entry.Tooltip);
 
-            TooltipHandler.TipRegion(row, tooltip);
+            var size = Mathf.Min(IconSize, rect.height - 8f);
+            var icon = new Rect(rect.x + 3f, Mathf.Round(rect.center.y - size / 2f), size, size);
+            Poster.Icon(icon, entry.Icon, locked);
+            if (locked) Poster.LockOver(icon, entry.Level);
+
+            var text = new Rect(icon.xMax + 11f, Mathf.Round(rect.center.y) - 18f, rect.xMax - icon.xMax - 14f, 18f);
+            Poster.Label(text, entry.Label, PosterFont.Medium);
+            text.y += 18f;
+            Poster.Label(text, locked ? $"Unlocks at level {entry.Level}" : entry.Passive ? "Always on" : "Unlocked", PosterFont.Small, faded: true);
+        }
+
+        private static Texture2D IconOf(FruitType type)
+        {
+            return type == FruitType.Zoan ? ZoanIcon : type == FruitType.Logia ? LogiaIcon : ParameciaIcon;
+        }
+
+        private static Color ColorOf(FruitType type)
+        {
+            return type == FruitType.Zoan ? new Color(0.72f, 0.40f, 0.10f)
+                : type == FruitType.Logia ? new Color(0.10f, 0.45f, 0.40f)
+                : new Color(0.46f, 0.22f, 0.68f);
         }
     }
 }

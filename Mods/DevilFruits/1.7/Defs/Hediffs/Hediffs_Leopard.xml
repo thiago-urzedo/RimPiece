@@ -319,6 +319,7 @@
                     </dataWest>
                 </drawData>
             </li>
+            <!-- The ribbon goes from behind the head to around the waist, so it is in front of the body but behind the face -->
             <li>
                 <workerClass>PawnRenderNodeWorker_Body</workerClass>
                 <texPath>Things/Zoan/Leopard/AwakenedRibbon</texPath>
@@ -327,21 +328,23 @@
                 <overrideMeshSize>(1.83, 1.83)</overrideMeshSize>
                 <drawData>
                     <defaultData>
-                        <layer>-5</layer>
+                        <layer>65</layer>
                     </defaultData>
                     <dataSouth>
                         <offset>(0, 0, 0.105)</offset>
-                        <layer>80</layer>
+                        <layer>45</layer>
                     </dataSouth>
                     <dataNorth>
                         <offset>(0, 0, 0.105)</offset>
-                        <layer>95</layer>
+                        <layer>89</layer>
                     </dataNorth>
                     <dataEast>
                         <offset>(0, 0, 0.105)</offset>
+                        <layer>65</layer>
                     </dataEast>
                     <dataWest>
-                        <offset>(-0, 0, 0.105)</offset>
+                        <offset>(0, 0, 0.105)</offset>
+                        <layer>65</layer>
                     </dataWest>
                 </drawData>
             </li>
