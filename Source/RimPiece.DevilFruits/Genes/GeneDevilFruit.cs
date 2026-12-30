@@ -1,19 +1,180 @@
-using Verse;
+using System.Collections.Generic;
+using RimPiece.Core.Energy;
+using RimPiece.Core.Powers;
+using RimPiece.DevilFruits.Defs;
+using RimPiece.DevilFruits.UI;
+using RimPiece.DevilFruits.Zoan;
 using RimWorld;
+using UnityEngine;
+using Verse;
 
 namespace RimPiece.DevilFruits.Genes
 {
-    /// <summary>The power of a Devil Fruit. Abilities go in the gene's own "abilities" list, which the game gives and takes by itself.</summary>
-    public class GeneDevilFruit : Gene
+    /// <summary>
+    /// The power of a Devil Fruit, with its own level and stamina. Its abilities are in the gene's FruitGeneExtension,
+    /// not in the gene's own "abilities" list, because the game would give those all at once.
+    /// </summary>
+    public class GeneDevilFruit : Gene, IPower
     {
+        private const int Second = 60;
+        private const float RegenPerSecond = 2f;
+
+        private const float DryCurse = 0.1f;
+        private const float WaterCurse = 0.5f;
+        private const float DeepWaterCurse = 1f;
+
+        private static readonly Color BarColor = new Color(0.16f, 0.16f, 0.85f);
+
+        private readonly LevelTrack _track = new LevelTrack();
+        private EnergyPool _stamina;
+        // Below zero means never saved, so the pool starts full
+        private float _savedStamina = -1f;
+        private bool _exploding;
+
+        public LevelTrack Track => _track;
+        public int Level => _track.Level;
+        public FruitGeneExtension Fruit => def.GetModExtension<FruitGeneExtension>();
+
+        // Built when first needed, because a gene doesn't know its pawn yet while a save is loading
+        public EnergyPool Stamina => _stamina ??= _savedStamina < 0f
+            ? new EnergyPool(pawn, FruitDefOf.RimPieceMaxFruit)
+            : new EnergyPool(pawn, FruitDefOf.RimPieceMaxFruit, _savedStamina);
+
         public override void PostAdd()
         {
             base.PostAdd();
+
+            var fruits = FruitUtility.FruitsOf(pawn);
+            if (fruits.Count > 1)
+            {
+                // Surgery or eating is still going on, so the pawn explodes a moment later.
+                // The game switches one of two equal genes off, and only the other one ticks: mark them all.
+                foreach (var fruit in fruits) fruit._exploding = true;
+                return;
+            }
+
+            UpdateCurse();
+            UpdateAbilities(announce: false);
 
             if (pawn.Faction != null && pawn.Faction.IsPlayer)
             {
                 Messages.Message($"{pawn.LabelShort} gained the {def.label}!", pawn, MessageTypeDefOf.PositiveEvent);
             }
+        }
+
+        public override void PostRemove()
+        {
+            base.PostRemove();
+
+            foreach (var entry in Fruit.abilities) PowerUtility.UpdateAbility(pawn, entry.ability, false, null);
+
+            var curse = pawn.health.hediffSet.GetFirstHediffOfDef(FruitDefOf.RimPieceCurseOfTheSea);
+            if (curse != null && FruitUtility.FruitsOf(pawn).Count == 0) pawn.health.RemoveHediff(curse);
+        }
+
+        public override void TickInterval(int delta)
+        {
+            base.TickInterval(delta);
+            if (pawn.Dead || !pawn.IsHashIntervalTick(Second, delta)) return;
+
+            if (_exploding)
+            {
+                foreach (var fruit in FruitUtility.FruitsOf(pawn)) fruit._exploding = false;
+                FruitUtility.Explode(pawn);
+                return;
+            }
+
+            // Holding a Zoan form uses stamina instead
+            if (ZoanForms.Of(pawn) == null) Stamina.Refill(RegenPerSecond);
+            UpdateCurse();
+            UpdateAbilities(announce: true);
+        }
+
+        /// <summary>XP from using the fruit on something, 0 to 100.</summary>
+        public void GainXp(float amount)
+        {
+            var gained = _track.Gain(amount);
+            if (gained > 0) OnLevelsGained(gained);
+        }
+
+        private void OnLevelsGained(int gained)
+        {
+            if (pawn.Faction != null && pawn.Faction.IsPlayer)
+            {
+                for (var level = Level - gained + 1; level <= Level; level++)
+                {
+                    Messages.Message($"{pawn.LabelShort} reached {Fruit.fruitName} level {level}!", pawn,
+                        MessageTypeDefOf.PositiveEvent, historical: false);
+                }
+            }
+
+            UpdateAbilities(announce: true);
+        }
+
+        private void UpdateAbilities(bool announce)
+        {
+            foreach (var entry in Fruit.abilities)
+            {
+                PowerUtility.UpdateAbility(pawn, entry.ability, Level >= entry.level,
+                    announce ? $"can now use {entry.ability.LabelCap}!" : null);
+            }
+        }
+
+        private void UpdateCurse()
+        {
+            var curse = pawn.health.hediffSet.GetFirstHediffOfDef(FruitDefOf.RimPieceCurseOfTheSea)
+                        ?? pawn.health.AddHediff(FruitDefOf.RimPieceCurseOfTheSea);
+
+            var severity = DryCurse;
+            if (FruitUtility.InDeepWater(pawn)) severity = DeepWaterCurse;
+            else if (FruitUtility.InWater(pawn)) severity = WaterCurse;
+
+            if (!Mathf.Approximately(curse.Severity, severity)) curse.Severity = severity;
+        }
+
+        public override IEnumerable<Gizmo> GetGizmos()
+        {
+            if (!DebugSettings.godMode || !Active) yield break;
+
+            yield return DevButton("Fill fruit stamina", () => Stamina.Fill());
+            yield return DevButton("Empty fruit stamina", () => Stamina.Empty());
+            yield return DevButton("+100 fruit XP", () => AddXpDirectly(100f));
+            yield return DevButton("+1000 fruit XP", () => AddXpDirectly(1000f));
+            yield return DevButton("Reset fruit level", () => _track.Set(0, 0f));
+        }
+
+        private void AddXpDirectly(float amount)
+        {
+            var gained = _track.Add(amount);
+            if (gained > 0) OnLevelsGained(gained);
+        }
+
+        private static Command_Action DevButton(string label, System.Action action)
+        {
+            return new Command_Action { defaultLabel = "[DEV] " + label, icon = TexCommand.Attack, action = action };
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            _track.Expose("fruitLevel", "fruitXp");
+
+            if (Scribe.mode == LoadSaveMode.Saving && _stamina != null) _savedStamina = _stamina.Current;
+            Scribe_Values.Look(ref _savedStamina, "fruitStamina", -1f);
+            Scribe_Values.Look(ref _exploding, "exploding", false);
+        }
+
+        public bool HasPower => Active;
+        public int PowerOrder => 10;
+        public string PowerLabel => "RimPieceFruit".Translate();
+        public EnergyPool PowerEnergy => Stamina;
+        public Color PowerBarColor => BarColor;
+        public string PowerBarTooltip => "RimPieceFruitStaminaDesc".Translate();
+        public Vector2 PowerPageSize => FruitPage.SizeFor(this);
+
+        public void DrawPowerPage(Rect rect)
+        {
+            FruitPage.Draw(rect, this);
         }
     }
 }

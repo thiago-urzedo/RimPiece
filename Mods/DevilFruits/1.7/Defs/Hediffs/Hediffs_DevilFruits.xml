@@ -1,30 +1,46 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
+    <!-- The fruit's gene gives this, and sets the severity by the water the pawn stands in -->
     <HediffDef>
         <defName>RimPieceCurseOfTheSea</defName>
         <label>Curse of the Sea</label>
-        <description>This pawn has eaten a Devil Fruit and is rejected by the sea.</description>
+        <description>This person has eaten a Devil Fruit and is rejected by the sea. Water takes away the fruit's power and their strength.</description>
         <hediffClass>HediffWithComps</hediffClass>
         <isBad>false</isBad>
+        <initialSeverity>0.1</initialSeverity>
+        <maxSeverity>1</maxSeverity>
         <stages>
             <li>
                 <becomeVisible>false</becomeVisible>
             </li>
-        </stages>
-    </HediffDef>
-
-    <HediffDef>
-        <defName>RimPieceKibiDango</defName>
-        <label>Kibi Dango Controlled</label>
-        <description>This animal is loyal to the Kibi Kibi no Mi user.</description>
-        <hediffClass>RimPiece.DevilFruits.Hediffs.HediffKibiDango</hediffClass> <defaultLabelColor>(0.8, 0.4, 0.8)</defaultLabelColor>
-        <comps>
-            <li Class="HediffCompProperties_Disappears">
-                <showRemainingTime>true</showRemainingTime>
+            <li>
+                <minSeverity>0.4</minSeverity>
+                <label>in water</label>
+                <capMods>
+                    <li>
+                        <capacity>Moving</capacity>
+                        <postFactor>0.7</postFactor>
+                    </li>
+                </capMods>
             </li>
-        </comps>
-        <stages>
-            <li></li>
+            <!-- Factors, not offsets, so that an injured pawn is slowed but not knocked down by them -->
+            <li>
+                <minSeverity>0.9</minSeverity>
+                <label>in deep water</label>
+                <capMods>
+                    <li>
+                        <capacity>Moving</capacity>
+                        <postFactor>0.4</postFactor>
+                    </li>
+                    <li>
+                        <capacity>Manipulation</capacity>
+                        <postFactor>0.4</postFactor>
+                    </li>
+                </capMods>
+                <statFactors>
+                    <MeleeDamageFactor>0.5</MeleeDamageFactor>
+                </statFactors>
+            </li>
         </stages>
     </HediffDef>
 </Defs>

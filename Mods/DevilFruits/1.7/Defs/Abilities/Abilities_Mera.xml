@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <!-- Damage here is at fruit level 0, and grows by 3% per level. Only while drafted, because these are attacks. -->
+    <AbilityDef Name="RimPieceMeraAbility" ParentName="RimPieceTargetedAbility" Abstract="True">
+        <hostile>true</hostile>
+        <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+        <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+        <verbProperties>
+            <violent>true</violent>
+            <targetParams>
+                <canTargetLocations>true</canTargetLocations>
+            </targetParams>
+        </verbProperties>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceMeraAbility">
+        <defName>RimPieceMeraFireFistAbility</defName>
+        <label>Fire Fist</label>
+        <description>Turn your fist into a wide stream of fire that burns everyone in its way, friends too. Walls stop it.</description>
+        <iconPath>UI/Icons/Abilities/MeraFireFist</iconPath>
+        <displayOrder>10</displayOrder>
+        <cooldownTicksRange>300</cooldownTicksRange>
+        <warmupStartSound>FireSpew_Warmup</warmupStartSound>
+        <verbProperties>
+            <range>12.9</range>
+            <warmupTime>1</warmupTime>
+            <soundCast>FireSpew_Resolve</soundCast>
+        </verbProperties>
+        <comps>
+            <li Class="RimPiece.DevilFruits.Abilities.CompPropertiesAbilityFire">
+                <compClass>RimPiece.DevilFruits.Abilities.CompAbilityFireFist</compClass>
+                <staminaCost>30</staminaCost>
+                <damage>18</damage>
+                <armorPenetration>0.2</armorPenetration>
+                <fireChance>0.3</fireChance>
+            </li>
+        </comps>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceMeraAbility">
+        <defName>RimPieceMeraFireGunAbility</defName>
+        <label>Fire Gun</label>
+        <description>Shoot a small bullet of fire from your fingertip. It is quick, cheap and reaches far.</description>
+        <iconPath>UI/Icons/Abilities/MeraFireGun</iconPath>
+        <displayOrder>11</displayOrder>
+        <cooldownTicksRange>45</cooldownTicksRange>
+        <verbProperties>
+            <range>25.9</range>
+            <warmupTime>0.3</warmupTime>
+            <soundCast>Shot_IncendiaryLauncher</soundCast>
+            <targetParams>
+                <canTargetLocations>false</canTargetLocations>
+                <canTargetSelf>false</canTargetSelf>
+                <canTargetPawns>true</canTargetPawns>
+                <canTargetBuildings>true</canTargetBuildings>
+            </targetParams>
+        </verbProperties>
+        <comps>
+            <li Class="RimPiece.DevilFruits.Abilities.CompPropertiesAbilityFireGun">
+                <compClass>RimPiece.DevilFruits.Abilities.CompAbilityFireGun</compClass>
+                <staminaCost>8</staminaCost>
+                <projectile>RimPieceFireBullet</projectile>
+            </li>
+        </comps>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceMeraAbility">
+        <defName>RimPieceMeraFireWallAbility</defName>
+        <label>Wall of Fire</label>
+        <description>Raise a line of flames across the way to the target. It burns anyone who walks through it and can set things around it on fire. Enemies try to go around it.</description>
+        <iconPath>UI/Icons/Abilities/MeraFireWall</iconPath>
+        <displayOrder>14</displayOrder>
+        <cooldownTicksRange>1200</cooldownTicksRange>
+        <warmupStartSound>FireSpew_Warmup</warmupStartSound>
+        <verbProperties>
+            <range>19.9</range>
+            <warmupTime>1</warmupTime>
+            <soundCast>FireSpew_Resolve</soundCast>
+        </verbProperties>
+        <comps>
+            <li Class="RimPiece.DevilFruits.Abilities.CompPropertiesAbilityFruit">
+                <compClass>RimPiece.DevilFruits.Abilities.CompAbilityFireWall</compClass>
+                <staminaCost>60</staminaCost>
+            </li>
+        </comps>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceMeraAbility">
+        <defName>RimPieceMeraHotarubiAbility</defName>
+        <label>Hotarubi</label>
+        <description>Firefly. Send small fireballs to float around the enemies near the target for 20 seconds. They make it harder to see, but do no harm until you use Hidaruma. Friends are left alone.</description>
+        <iconPath>UI/Icons/Abilities/MeraHotarubi</iconPath>
+        <displayOrder>12</displayOrder>
+        <cooldownTicksRange>600</cooldownTicksRange>
+        <verbProperties>
+            <range>19.9</range>
+            <warmupTime>0.8</warmupTime>
+            <soundCast>FireSpew_Resolve</soundCast>
+        </verbProperties>
+        <comps>
+            <li Class="RimPiece.DevilFruits.Abilities.CompPropertiesAbilityFruit">
+                <compClass>RimPiece.DevilFruits.Abilities.CompAbilityHotarubi</compClass>
+                <staminaCost>25</staminaCost>
+            </li>
+        </comps>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceSelfAbility">
+        <defName>RimPieceMeraHidarumaAbility</defName>
+        <label>Hidaruma</label>
+        <description>Fiery Doll. All of your Hotarubi fireflies strike the enemies they float around at once, wherever those enemies are on the map. Only they are burned.</description>
+        <iconPath>UI/Icons/Abilities/MeraHidaruma</iconPath>
+        <displayOrder>13</displayOrder>
+        <hostile>true</hostile>
+        <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+        <cooldownTicksRange>300</cooldownTicksRange>
+        <verbProperties>
+            <violent>true</violent>
+            <soundCast>FireSpew_Resolve</soundCast>
+        </verbProperties>
+        <comps>
+            <li Class="RimPiece.DevilFruits.Abilities.CompPropertiesAbilityHidaruma">
+                <compClass>RimPiece.DevilFruits.Abilities.CompAbilityHidaruma</compClass>
+                <staminaCost>35</staminaCost>
+                <damage>7</damage>
+                <hits>3</hits>
+                <armorPenetration>0.2</armorPenetration>
+            </li>
+        </comps>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceMeraAbility">
+        <defName>RimPieceMeraJujikaAbility</defName>
+        <label>Jujika</label>
+        <description>Cross Fire. Cross your fingers and shoot a narrow line of fire that opens into a cross at the target. It burns everyone in its way, friends too. Walls stop it.</description>
+        <iconPath>UI/Icons/Abilities/MeraJujika</iconPath>
+        <displayOrder>15</displayOrder>
+        <cooldownTicksRange>900</cooldownTicksRange>
+        <warmupStartSound>FireSpew_Warmup</warmupStartSound>
+        <verbProperties>
+            <range>17.9</range>
+            <warmupTime>1.2</warmupTime>
+            <soundCast>FireSpew_Resolve</soundCast>
+        </verbProperties>
+        <comps>
+            <li Class="RimPiece.DevilFruits.Abilities.CompPropertiesAbilityFire">
+                <compClass>RimPiece.DevilFruits.Abilities.CompAbilityJujika</compClass>
+                <staminaCost>70</staminaCost>
+                <damage>26</damage>
+                <armorPenetration>0.35</armorPenetration>
+                <fireChance>0.4</fireChance>
+            </li>
+        </comps>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceMeraAbility">
+        <defName>RimPieceMeraFlameEmperorAbility</defName>
+        <label>Flame Emperor</label>
+        <description>Gather your flames into a huge ball of fire and drop it on the target. It burns everyone nearby, friends too.</description>
+        <iconPath>UI/Icons/Abilities/MeraFlameEmperor</iconPath>
+        <displayOrder>16</displayOrder>
+        <cooldownTicksRange>3600</cooldownTicksRange>
+        <warmupStartSound>FireSpew_Warmup</warmupStartSound>
+        <verbProperties>
+            <range>24.9</range>
+            <warmupTime>2.5</warmupTime>
+        </verbProperties>
+        <comps>
+            <li Class="RimPiece.DevilFruits.Abilities.CompPropertiesAbilityFire">
+                <compClass>RimPiece.DevilFruits.Abilities.CompAbilityFlameEmperor</compClass>
+                <staminaCost>150</staminaCost>
+                <damage>35</damage>
+                <armorPenetration>0.4</armorPenetration>
+                <fireChance>0.5</fireChance>
+                <shake>3</shake>
+            </li>
+        </comps>
+    </AbilityDef>
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>RimPieceFireBullet</defName>
+        <label>fire bullet</label>
+        <thingClass>RimPiece.DevilFruits.Abilities.FireBullet</thingClass>
+        <graphicData>
+            <texPath>Things/Projectile/LauncherShot</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+            <color>(255,140,40)</color>
+        </graphicData>
+        <projectile>
+            <speed>55</speed>
+            <damageDef>Flame</damageDef>
+            <damageAmountBase>10</damageAmountBase>
+            <armorPenetrationBase>0.15</armorPenetrationBase>
+        </projectile>
+    </ThingDef>
+
+    <!-- Like the game's own fire, but lifetime and damage are in WallFlames -->
+    <ThingDef>
+        <defName>RimPieceWallFlames</defName>
+        <label>wall of fire</label>
+        <thingClass>RimPiece.DevilFruits.Abilities.WallFlames</thingClass>
+        <category>Attachment</category>
+        <tickerType>Normal</tickerType>
+        <pathfinderDangerous>true</pathfinderDangerous>
+        <canInteractThroughCorners>true</canInteractThroughCorners>
+        <graphicData>
+            <texPath>Things/Special/Fire</texPath>
+            <graphicClass>Graphic_Flicker</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <altitudeLayer>PawnState</altitudeLayer>
+        <useHitPoints>false</useHitPoints>
+        <comps>
+            <li Class="CompProperties_Glower">
+                <glowRadius>4</glowRadius>
+                <glowColor>(184,136,83,0)</glowColor>
+            </li>
+        </comps>
+    </ThingDef>
+</Defs>

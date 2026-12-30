@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
-    <RimPieceTabHaki>Haki</RimPieceTabHaki>
-    <RimPieceHakiStamina>Haki stamina</RimPieceHakiStamina>
+    <RimPieceHaki>Haki</RimPieceHaki>
     <RimPieceHakiStaminaDesc>Spent by Haki abilities, and when Haki saves this person from a hit. It refills while no Haki ability is switched on. Using it up with one switched on causes Haki exhaustion.</RimPieceHakiStaminaDesc>
 </LanguageData>

@@ -40,13 +40,13 @@ namespace RimPiece.Haki.Components
         private bool _outburst;
         private int _lastOutburstTick = -999999;
 
-        public int ConquerorLevel => _armamentLevel + _observationLevel;
+        public int ConquerorLevel => ArmamentLevel + ObservationLevel;
 
         public bool IsInfused => parent is Pawn p && p.health.hediffSet.HasHediff(HakiDefOf.RimPieceConquerorInfusion) && IsConqueror;
 
         public float GetInfusionArmor()
         {
-            return _armamentLevel * InfusionArmorPerLevel;
+            return ArmamentLevel * InfusionArmorPerLevel;
         }
 
         private static float WillOf(Pawn pawn)

@@ -15,6 +15,11 @@
                 <def>RimPieceTestOneConqueror</def>
                 <visible>false</visible>
             </li>
+            <!-- Another one gets a Devil Fruit power, and two spare fruits lie next to them -->
+            <li Class="RimPiece.TestSetup.ScenPartFruits">
+                <def>RimPieceTestFruits</def>
+                <visible>false</visible>
+            </li>
         </value>
     </Operation>
 </Patch>

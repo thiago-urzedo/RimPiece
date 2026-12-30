@@ -30,13 +30,26 @@ namespace RimPiece.Haki.Patches
             var threat = dinfo.Amount;
 
             var kind = KindOf(dinfo, attacker, __instance);
-            var empowered = kind != HitKind.Other && attackerHaki != null && (attackerHaki.IsHardened || attackerHaki.IsInfused);
+            var empowered = IsEmpowered(kind, attackerHaki);
             if (empowered) attackerHaki.EmpowerHit(ref dinfo, kind, PatchMeleeStrike.IsRyuo, victim, victimHaki);
 
             if (victimHaki == null || !victimHaki.IsHakiUser) return;
 
             victimHaki.GuardHit(ref dinfo, empowered ? attackerHaki : null);
             if (victimHaki.Awareness > 0f) victimHaki.GainXpFromThreat(threat * 0.32f, dinfo.Instigator);
+        }
+
+        private static bool IsEmpowered(HitKind kind, CompHaki attackerHaki)
+        {
+            return kind != HitKind.Other && attackerHaki != null && (attackerHaki.IsHardened || attackerHaki.IsInfused);
+        }
+
+        /// <summary>Whether the attacker's Haki is in this hit. Other modules ask this through Core's HakiHits.</summary>
+        public static bool CarriesHaki(DamageInfo dinfo, Thing victim)
+        {
+            var attacker = dinfo.Instigator as Pawn;
+            if (attacker == null || attacker == victim) return false;
+            return IsEmpowered(KindOf(dinfo, attacker, victim), attacker.GetComp<CompHaki>());
         }
 
         public static HitKind KindOf(DamageInfo dinfo, Pawn attacker, Thing victim)

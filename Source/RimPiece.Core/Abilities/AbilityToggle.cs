@@ -27,9 +27,9 @@ namespace RimPiece.Core.Abilities
         {
         }
 
-        private ToggleExtension Settings => def.GetModExtension<ToggleExtension>();
+        protected ToggleExtension Settings => def.GetModExtension<ToggleExtension>();
 
-        public bool Active => pawn.health.hediffSet.HasHediff(Settings.hediff);
+        public virtual bool Active => pawn.health.hediffSet.HasHediff(Settings.hediff);
 
         // Switching off is always allowed, even during the cooldown
         public override AcceptanceReport CanCast => Active ? true : base.CanCast;
@@ -40,7 +40,7 @@ namespace RimPiece.Core.Abilities
             return !Active && base.GizmoDisabled(out reason);
         }
 
-        public void TurnOn()
+        public virtual void TurnOn()
         {
             if (Active || !CanCast.Accepted) return;
 
@@ -49,13 +49,14 @@ namespace RimPiece.Core.Abilities
             if (pawn.Spawned) Settings.soundOn?.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map));
         }
 
-        public void TurnOff()
+        public virtual void TurnOff()
         {
             var hediff = pawn.health.hediffSet.GetFirstHediffOfDef(Settings.hediff);
             if (hediff != null) pawn.health.RemoveHediff(hediff);
         }
 
-        public void Toggle()
+        /// <summary>What a click on its button does.</summary>
+        public virtual void Toggle()
         {
             if (Active) TurnOff();
             else TurnOn();

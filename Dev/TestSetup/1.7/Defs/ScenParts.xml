@@ -7,4 +7,12 @@
         <category>Fixed</category>
         <selectionWeight>0</selectionWeight>
     </ScenPartDef>
+
+    <ScenPartDef>
+        <defName>RimPieceTestFruits</defName>
+        <label>devil fruits</label>
+        <scenPartClass>RimPiece.TestSetup.ScenPartFruits</scenPartClass>
+        <category>Fixed</category>
+        <selectionWeight>0</selectionWeight>
+    </ScenPartDef>
 </Defs>

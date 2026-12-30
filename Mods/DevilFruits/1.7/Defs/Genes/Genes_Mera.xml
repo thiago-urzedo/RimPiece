@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <GeneDef ParentName="RimPieceFruitGene">
+        <defName>RimPieceGeneMeraMera</defName>
+        <label>Mera Mera no Mi Power</label>
+        <description>Carries the power of the Mera Mera no Mi. The user's body can turn into fire: ordinary attacks pass through it, and flames never hurt it.</description>
+        <!-- Never catches fire -->
+        <statFactors>
+            <Flammability>0</Flammability>
+        </statFactors>
+        <statOffsets>
+            <ComfyTemperatureMin>-15</ComfyTemperatureMin>
+            <ComfyTemperatureMax>30</ComfyTemperatureMax>
+        </statOffsets>
+        <modExtensions>
+            <li Class="RimPiece.DevilFruits.Defs.FruitGeneExtension">
+                <fruitType>Logia</fruitType>
+                <fruitName>Mera Mera no Mi</fruitName>
+                <immuneTo>
+                    <li>Flame</li>
+                    <li>Burn</li>
+                </immuneTo>
+                <passThroughFleck>BlastFlame</passThroughFleck>
+                <abilities>
+                    <li>
+                        <ability>RimPieceMeraFireFistAbility</ability>
+                        <level>0</level>
+                    </li>
+                    <li>
+                        <ability>RimPieceMeraFireGunAbility</ability>
+                        <level>5</level>
+                    </li>
+                    <li>
+                        <ability>RimPieceMeraHotarubiAbility</ability>
+                        <level>8</level>
+                    </li>
+                    <li>
+                        <ability>RimPieceMeraHidarumaAbility</ability>
+                        <level>8</level>
+                    </li>
+                    <li>
+                        <ability>RimPieceMeraFireWallAbility</ability>
+                        <level>10</level>
+                    </li>
+                    <li>
+                        <ability>RimPieceMeraJujikaAbility</ability>
+                        <level>12</level>
+                    </li>
+                    <li>
+                        <ability>RimPieceMeraFlameEmperorAbility</ability>
+                        <level>15</level>
+                    </li>
+                </abilities>
+            </li>
+        </modExtensions>
+    </GeneDef>
+</Defs>

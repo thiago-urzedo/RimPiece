@@ -1,7 +1,7 @@
 using RimPiece.Core.Abilities;
 using RimPiece.Core.Energy;
+using RimPiece.Core.Powers;
 using RimWorld;
-using UnityEngine;
 using Verse;
 
 namespace RimPiece.Haki.Components
@@ -15,10 +15,7 @@ namespace RimPiece.Haki.Components
         private const float InfusionDrain = 2.5f;
         private const float PassiveRegen = 2f;
 
-        private static readonly Color StaminaColor = new Color(0.45f, 0.12f, 0.16f);
-
         private EnergyPool _stamina;
-        private EnergyGizmo _staminaBar;
 
         /// <summary>Null for pawns without Haki.</summary>
         public EnergyPool Stamina
@@ -30,9 +27,6 @@ namespace RimPiece.Haki.Components
             }
         }
 
-        private EnergyGizmo StaminaBar => _staminaBar ??= new EnergyGizmo(Stamina, "RimPieceHakiStamina".Translate(),
-            "RimPieceHakiStaminaDesc".Translate(), StaminaColor);
-
         /// <summary>Gives and takes abilities, so they always match the pawn's trait, gene and levels.</summary>
         private void UpdateAbilities(Pawn p, bool announceAwakening = true)
         {
@@ -41,31 +35,13 @@ namespace RimPiece.Haki.Components
             var user = IsHakiUser;
             var conqueror = user && IsConqueror;
 
-            UpdateAbility(p, HakiDefOf.RimPieceArmamentToggle, user, announceAwakening ? "awakened their Haki!" : null);
-            UpdateAbility(p, HakiDefOf.RimPieceObservationToggle, user && _observationLevel >= FutureSightLevel,
+            PowerUtility.UpdateAbility(p, HakiDefOf.RimPieceArmamentToggle, user, announceAwakening ? "awakened their Haki!" : null);
+            PowerUtility.UpdateAbility(p, HakiDefOf.RimPieceObservationToggle, user && ObservationLevel >= FutureSightLevel,
                 "can now use Observation Focus!");
-            UpdateAbility(p, HakiDefOf.RimPieceConquerorBlast, conqueror && ConquerorLevel >= PressureLevel,
+            PowerUtility.UpdateAbility(p, HakiDefOf.RimPieceConquerorBlast, conqueror && ConquerorLevel >= PressureLevel,
                 "has awakened Conqueror's Haki!");
-            UpdateAbility(p, HakiDefOf.RimPieceInfusionToggle, conqueror && ConquerorLevel >= InfusionLevel,
+            PowerUtility.UpdateAbility(p, HakiDefOf.RimPieceInfusionToggle, conqueror && ConquerorLevel >= InfusionLevel,
                 "mastered Conqueror's Infusion!");
-        }
-
-        private static void UpdateAbility(Pawn p, AbilityDef def, bool wanted, string announcement)
-        {
-            var ability = p.abilities.GetAbility(def);
-            if (wanted && ability == null)
-            {
-                p.abilities.GainAbility(def);
-                if (announcement != null && p.Faction != null && p.Faction.IsPlayer)
-                {
-                    Messages.Message($"{p.LabelShort} {announcement}", p, MessageTypeDefOf.PositiveEvent);
-                }
-            }
-            else if (!wanted && ability != null)
-            {
-                (ability as AbilityToggle)?.TurnOff();
-                p.abilities.RemoveAbility(def);
-            }
         }
 
         /// <summary>Drains stamina while a toggle is on, and refills it otherwise. Runs once a second.</summary>

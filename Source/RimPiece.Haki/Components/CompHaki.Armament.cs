@@ -50,55 +50,55 @@ namespace RimPiece.Haki.Components
         /// <summary>Share of damage the always-on guard stops.</summary>
         public float GetGuardReduction()
         {
-            return (0.05f + _armamentLevel * 0.005f) * Awareness;
+            return (0.05f + ArmamentLevel * 0.005f) * Awareness;
         }
 
         /// <summary>Share of the remaining damage that Hardening stops, on top of its armor.</summary>
         public float GetHardeningReduction()
         {
-            return 0.10f + _armamentLevel * 0.01f;
+            return 0.10f + ArmamentLevel * 0.01f;
         }
 
         public float GetArmorBonus()
         {
-            return _armamentLevel * 0.03f;
+            return ArmamentLevel * 0.03f;
         }
 
         public float GetDamageBonus()
         {
-            return 0.10f + _armamentLevel * 0.025f;
+            return 0.10f + ArmamentLevel * 0.025f;
         }
 
         public float GetUnarmedBonusDamage()
         {
-            return _armamentLevel * 0.3f;
+            return ArmamentLevel * 0.3f;
         }
 
         public float GetPenetrationBonus()
         {
-            return 0.10f + _armamentLevel * 0.02f;
+            return 0.10f + ArmamentLevel * 0.02f;
         }
 
         public float GetEmissionChance()
         {
-            return _armamentLevel < EmissionLevel ? 0f : 0.15f + (_armamentLevel - EmissionLevel) * 0.015f;
+            return ArmamentLevel < EmissionLevel ? 0f : 0.15f + (ArmamentLevel - EmissionLevel) * 0.015f;
         }
 
         public int GetEmissionDistance()
         {
-            return 1 + (_armamentLevel - EmissionLevel) / 5;
+            return 1 + (ArmamentLevel - EmissionLevel) / 5;
         }
 
         public float GetRyuoChance()
         {
-            return _armamentLevel < RyuoLevel ? 0f : 0.20f + (_armamentLevel - RyuoLevel) * 0.025f;
+            return ArmamentLevel < RyuoLevel ? 0f : 0.20f + (ArmamentLevel - RyuoLevel) * 0.025f;
         }
 
         /// <summary>How much of this pawn's Hardening holds against the other's: 1 unless the other is hardened and stronger.</summary>
         public float GetClashStrength(CompHaki other)
         {
             if (other == null || !other.IsHardened) return 1f;
-            return Mathf.Clamp01(1f - (other._armamentLevel - _armamentLevel) * ClashLossPerLevel);
+            return Mathf.Clamp01(1f - (other.ArmamentLevel - ArmamentLevel) * ClashLossPerLevel);
         }
 
         /// <summary>Strengthens a hit this hardened or infused pawn is dealing.</summary>
@@ -161,7 +161,7 @@ namespace RimPiece.Haki.Components
             if (ryuo)
             {
                 ThrowArmamentText(victim, "Ryuo!");
-                if (_armamentLevel >= InternalDestructionLevel && !victim.Dead) DestroyFromWithin(victim, damageDealt);
+                if (ArmamentLevel >= InternalDestructionLevel && !victim.Dead) DestroyFromWithin(victim, damageDealt);
             }
 
             if (victim.Dead || victim.Downed || !victim.Spawned) return;
@@ -230,7 +230,7 @@ namespace RimPiece.Haki.Components
                 if (pawn.Downed) return;
                 amount *= Mathf.Clamp(pawn.kindDef.combatPower / 60f, 0.5f, 1.5f);
                 var haki = pawn.GetComp<CompHaki>();
-                if (haki != null && haki.IsHakiUser) amount *= 1f + haki._armamentLevel * 0.05f;
+                if (haki != null && haki.IsHakiUser) amount *= 1f + haki.ArmamentLevel * 0.05f;
             }
 
             GainArmamentXp(amount);
@@ -314,7 +314,7 @@ namespace RimPiece.Haki.Components
 
         private string ArmamentUnlock(int level, string unlocked, string locked)
         {
-            return "\n" + (_armamentLevel >= level ? unlocked : $"{locked}: level {level}");
+            return "\n" + (ArmamentLevel >= level ? unlocked : $"{locked}: level {level}");
         }
     }
 }

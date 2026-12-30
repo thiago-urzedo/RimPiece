@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <!-- Changes to a Zoan form. Its ToggleExtension names the form's hediff; without one it is the human form. -->
+    <AbilityDef Name="RimPieceZoanFormAbility" ParentName="RimPieceToggleAbility" Abstract="True">
+        <abilityClass>RimPiece.DevilFruits.Zoan.AbilityForm</abilityClass>
+        <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+        <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceZoanFormAbility">
+        <defName>RimPieceLeopardHumanAbility</defName>
+        <label>Human form</label>
+        <description>Return to human form. Stamina only recovers in this form.</description>
+        <iconPath>UI/Icons/Abilities/LeopardHuman</iconPath>
+        <displayOrder>10</displayOrder>
+        <modExtensions>
+            <li Class="RimPiece.Core.Abilities.ToggleExtension">
+            </li>
+        </modExtensions>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceZoanFormAbility">
+        <defName>RimPieceLeopardBigHybridAbility</defName>
+        <label>Big hybrid form</label>
+        <description>Turn half leopard and huge: much stronger blows and less damage taken. From level 10, wounds close quickly. Uses 1 stamina per second.</description>
+        <iconPath>UI/Icons/Abilities/LeopardBigHybrid</iconPath>
+        <displayOrder>11</displayOrder>
+        <modExtensions>
+            <li Class="RimPiece.Core.Abilities.ToggleExtension">
+                <hediff>RimPieceLeopardBigHybrid</hediff>
+                <soundOn>Pawn_Cougar_Angry</soundOn>
+            </li>
+        </modExtensions>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceZoanFormAbility">
+        <defName>RimPieceLeopardBeastAbility</defName>
+        <label>Leopard form</label>
+        <description>Turn into a full leopard: the fastest form, with claws and teeth that leave heavily bleeding wounds. It can't work or use weapons. Uses 0.8 stamina per second.</description>
+        <iconPath>UI/Icons/Abilities/LeopardBeast</iconPath>
+        <displayOrder>12</displayOrder>
+        <modExtensions>
+            <li Class="RimPiece.Core.Abilities.ToggleExtension">
+                <hediff>RimPieceLeopardBeast</hediff>
+                <soundOn>Pawn_Cougar_Angry</soundOn>
+            </li>
+        </modExtensions>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceZoanFormAbility">
+        <defName>RimPieceLeopardLeanHybridAbility</defName>
+        <label>Lean hybrid form</label>
+        <description>Turn half leopard, slim and quick: fast attacks, fast feet and good dodging, with weaker blows than the big form. Wounds close quickly. Uses 1.5 stamina per second.</description>
+        <iconPath>UI/Icons/Abilities/LeopardLeanHybrid</iconPath>
+        <displayOrder>13</displayOrder>
+        <modExtensions>
+            <li Class="RimPiece.Core.Abilities.ToggleExtension">
+                <hediff>RimPieceLeopardLeanHybrid</hediff>
+                <soundOn>Pawn_Cougar_Angry</soundOn>
+            </li>
+        </modExtensions>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceZoanFormAbility">
+        <defName>RimPieceLeopardAwakenedAbility</defName>
+        <label>Awakened form</label>
+        <description>Awaken the fruit: better than every other form at once, and wounds close very fast. Uses 8 stamina per second, and leaves the user exhausted for hours if the stamina runs out.</description>
+        <iconPath>UI/Icons/Abilities/LeopardAwakened</iconPath>
+        <displayOrder>14</displayOrder>
+        <modExtensions>
+            <li Class="RimPiece.Core.Abilities.ToggleExtension">
+                <hediff>RimPieceLeopardAwakened</hediff>
+                <soundOn>Pawn_Cougar_Angry</soundOn>
+            </li>
+        </modExtensions>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceTargetedAbility">
+        <defName>RimPieceLeopardPounceAbility</defName>
+        <label>Pounce</label>
+        <description>Leap at someone, claw them and stun them for a moment. Stronger forms hit harder. Not possible in human form.</description>
+        <iconPath>UI/Icons/Abilities/LeopardPounce</iconPath>
+        <displayOrder>16</displayOrder>
+        <hostile>true</hostile>
+        <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+        <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+        <cooldownTicksRange>300</cooldownTicksRange>
+        <verbProperties>
+            <verbClass>RimPiece.DevilFruits.Abilities.VerbPounce</verbClass>
+            <violent>true</violent>
+            <range>12.9</range>
+            <warmupTime>0.25</warmupTime>
+            <requireLineOfSight>true</requireLineOfSight>
+            <soundCast>Longjump_Jump</soundCast>
+            <soundLanding>Longjump_Land</soundLanding>
+            <targetParams>
+                <canTargetSelf>false</canTargetSelf>
+                <canTargetPawns>true</canTargetPawns>
+                <canTargetBuildings>false</canTargetBuildings>
+            </targetParams>
+        </verbProperties>
+        <comps>
+            <li Class="RimPiece.DevilFruits.Abilities.CompPropertiesAbilityPounce">
+                <compClass>RimPiece.DevilFruits.Abilities.CompAbilityPounce</compClass>
+                <staminaCost>25</staminaCost>
+                <damage>16</damage>
+                <armorPenetration>0.3</armorPenetration>
+                <stunTicks>90</stunTicks>
+            </li>
+        </comps>
+    </AbilityDef>
+</Defs>

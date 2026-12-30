@@ -26,6 +26,19 @@
         </verbProperties>
     </AbilityDef>
 
+    <!-- Used on a target, also while undrafted. Set the range, warmupTime and targetParams in its verbProperties. -->
+    <AbilityDef Name="RimPieceTargetedAbility" Abstract="True">
+        <category>RimPieceAbilities</category>
+        <hostile>false</hostile>
+        <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+        <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+        <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+        <verbProperties>
+            <verbClass>Verb_CastAbility</verbClass>
+            <violent>false</violent>
+        </verbProperties>
+    </AbilityDef>
+
     <!-- Switched on and off. Needs a RimPiece.Core.Abilities.ToggleExtension. -->
     <AbilityDef Name="RimPieceToggleAbility" ParentName="RimPieceSelfAbility" Abstract="True">
         <abilityClass>RimPiece.Core.Abilities.AbilityToggle</abilityClass>

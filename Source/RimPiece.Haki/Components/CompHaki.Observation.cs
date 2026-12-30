@@ -54,7 +54,7 @@ namespace RimPiece.Haki.Components
         /// <summary>Added to the melee dodge stat, which counts in points: 1 point is worth 1 Melee level.</summary>
         public float GetDodgePoints()
         {
-            var points = (float)_observationLevel;
+            var points = (float)ObservationLevel;
             if (IsFocused) points += FocusDodgePoints;
             return points * Awareness;
         }
@@ -62,39 +62,39 @@ namespace RimPiece.Haki.Components
         /// <summary>Added to melee hit chance and shooting accuracy: 1 point is worth 1 Melee or Shooting level.</summary>
         public float GetAccuracyPoints()
         {
-            var points = _observationLevel * AccuracyPointsPerLevel;
+            var points = ObservationLevel * AccuracyPointsPerLevel;
             if (IsFocused) points += FocusAccuracyPoints;
             return points * Awareness;
         }
 
         public float GetAimDelayFactor()
         {
-            return 1f - _observationLevel / (float)MaxLevel * 0.40f * Awareness;
+            return 1f - ObservationLevel / (float)MaxLevel * 0.40f * Awareness;
         }
 
         public float GetTrapAvoidance()
         {
-            return Mathf.Min(0.10f + _observationLevel * 0.04f, 0.95f) * Awareness;
+            return Mathf.Min(0.10f + ObservationLevel * 0.04f, 0.95f) * Awareness;
         }
 
         public float GetEvasionChance()
         {
-            return _observationLevel < EvasionLevel ? 0f : FutureSightChance(_observationLevel * 0.025f);
+            return ObservationLevel < EvasionLevel ? 0f : FutureSightChance(ObservationLevel * 0.025f);
         }
 
         public float GetBlastEvasionChance()
         {
-            return _observationLevel < FutureSightLevel ? 0f : GetEvasionChance();
+            return ObservationLevel < FutureSightLevel ? 0f : GetEvasionChance();
         }
 
         public float GetVitalSaveChance()
         {
-            return _observationLevel < FutureSightLevel ? 0f : FutureSightChance(0.5f);
+            return ObservationLevel < FutureSightLevel ? 0f : FutureSightChance(0.5f);
         }
 
         public float GetPresenceRadius()
         {
-            return _observationLevel < PresenceSenseLevel ? 0f : (2f + _observationLevel) * 1.3f * Awareness;
+            return ObservationLevel < PresenceSenseLevel ? 0f : (2f + ObservationLevel) * 1.3f * Awareness;
         }
 
         private float FutureSightChance(float chance)
@@ -108,7 +108,7 @@ namespace RimPiece.Haki.Components
         {
             if (!Rand.Chance(chance) || !TrySpendStamina(Mathf.Clamp(damage * 0.5f, 5f, 30f))) return false;
 
-            ThrowSenseText(_observationLevel >= FutureSightLevel ? "Future Sight!" : "Evaded!");
+            ThrowSenseText(ObservationLevel >= FutureSightLevel ? "Future Sight!" : "Evaded!");
             GainXpFromThreat(damage * 1.2f, instigator);
             return true;
         }
@@ -251,7 +251,7 @@ namespace RimPiece.Haki.Components
 
         private string Unlock(int level, string unlocked, string locked)
         {
-            return "\n" + (_observationLevel >= level ? unlocked : $"{locked}: level {level}");
+            return "\n" + (ObservationLevel >= level ? unlocked : $"{locked}: level {level}");
         }
     }
 }

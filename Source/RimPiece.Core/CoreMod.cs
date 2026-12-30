@@ -1,3 +1,4 @@
+using RimPiece.Core.Powers;
 using Verse;
 
 namespace RimPiece.Core
@@ -8,6 +9,7 @@ namespace RimPiece.Core
         static CoreMod()
         {
             Log.Message("[Rim Piece] Entering the Grand Line...");
+            HumanTabs.Add<ITabPowers>();
         }
     }
 }

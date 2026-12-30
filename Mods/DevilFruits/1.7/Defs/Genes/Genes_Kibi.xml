@@ -1,16 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-    <GeneDef>
+    <GeneDef ParentName="RimPieceFruitGene">
         <defName>RimPieceGeneKibiKibi</defName>
         <label>Kibi Kibi no Mi Power</label>
         <description>Carries the power of the Kibi Kibi no Mi, allowing the user to create dumplings that tame animals.</description>
-        <iconPath>UI/Icons/fruit</iconPath>
-        <displayCategory>RimPieceDevilFruits</displayCategory>
-        <geneClass>RimPiece.DevilFruits.Genes.GeneDevilFruit</geneClass>
-        <biostatCpx>3</biostatCpx>
-        <biostatMet>0</biostatMet>
         <aptitudes>
             <Animals>5</Animals>
         </aptitudes>
+        <modExtensions>
+            <li Class="RimPiece.DevilFruits.Defs.FruitGeneExtension">
+                <fruitType>Paramecia</fruitType>
+                <fruitName>Kibi Kibi no Mi</fruitName>
+                <abilities>
+                    <li>
+                        <ability>RimPieceKibiDangoAbility</ability>
+                        <level>0</level>
+                    </li>
+                    <li>
+                        <ability>RimPieceKibiFeastAbility</ability>
+                        <level>10</level>
+                    </li>
+                    <li>
+                        <ability>RimPieceKibiRallyAbility</ability>
+                        <level>15</level>
+                    </li>
+                </abilities>
+            </li>
+        </modExtensions>
     </GeneDef>
 </Defs>

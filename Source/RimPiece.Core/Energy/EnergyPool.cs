@@ -23,6 +23,14 @@ namespace RimPiece.Core.Energy
             if (Scribe.mode == LoadSaveMode.Inactive) Fill();
         }
 
+        /// <summary>For a pool that is built again from a saved value.</summary>
+        public EnergyPool(Pawn pawn, StatDef maxStat, float current)
+        {
+            _pawn = pawn;
+            _maxStat = maxStat;
+            _current = current;
+        }
+
         public float Current => _current;
         public int Max => Mathf.Max(0, (int)_pawn.GetStatValue(_maxStat));
         public float Percent => Max <= 0 ? 0f : Mathf.Clamp01(_current / Max);

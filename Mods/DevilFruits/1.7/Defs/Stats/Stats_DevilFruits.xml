@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <StatDef>
+        <defName>RimPieceMaxFruit</defName>
+        <label>Max fruit stamina</label>
+        <defaultBaseValue>100</defaultBaseValue>
+        <alwaysHide>true</alwaysHide>
+        <parts>
+            <li Class="RimPiece.DevilFruits.Stats.StatPartFruitLevel">
+                <perLevel>20</perLevel>
+            </li>
+        </parts>
+    </StatDef>
+</Defs>
