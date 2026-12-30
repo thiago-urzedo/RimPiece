@@ -6,13 +6,11 @@ using Verse.AI;
 
 namespace RimPiece.DevilFruits.Patches
 {
-    /// <summary>Hitting enemies in a Zoan form trains the fruit.</summary>
     [HarmonyPatch(typeof(Thing), nameof(Thing.TakeDamage))]
     public static class PatchZoanXp
     {
         private const float XpFactor = 0.4f;
 
-        // Worked out before the hit, because it could kill
         public static void Prefix(Thing __instance, DamageInfo dinfo, out float __state)
         {
             __state = 0f;
@@ -27,7 +25,6 @@ namespace RimPiece.DevilFruits.Patches
         }
     }
 
-    /// <summary>A beast does no work by itself.</summary>
     [HarmonyPatch(typeof(JobGiver_Work), nameof(JobGiver_Work.TryIssueJobPackage))]
     public static class PatchBeastNoWork
     {
@@ -39,7 +36,6 @@ namespace RimPiece.DevilFruits.Patches
         }
     }
 
-    /// <summary>Nor when it is ordered to.</summary>
     [HarmonyPatch(typeof(FloatMenuOptionProvider), nameof(FloatMenuOptionProvider.SelectedPawnValid))]
     public static class PatchBeastNoWorkOrders
     {

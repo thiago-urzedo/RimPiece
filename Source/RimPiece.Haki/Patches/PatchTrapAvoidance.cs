@@ -10,7 +10,6 @@ namespace RimPiece.Haki.Patches
     {
         public static bool Prefix(Building_Trap __instance, Pawn p)
         {
-            // Pawns already step around traps they know about, such as their own faction's
             if (p == null || !p.Spawned || p.Dead || __instance.KnowsOfTrap(p)) return true;
 
             var haki = p.GetComp<CompHaki>();

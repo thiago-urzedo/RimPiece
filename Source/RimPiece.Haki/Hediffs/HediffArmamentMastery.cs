@@ -3,7 +3,6 @@ using RimPiece.Haki.Components;
 
 namespace RimPiece.Haki.Hediffs
 {
-    /// <summary>Shows Armament Haki in the Health tab. It only informs; the effects are in CompHaki.</summary>
     public class HediffArmamentMastery : HediffWithComps
     {
         private CompHaki Haki => pawn?.GetComp<CompHaki>();
@@ -53,7 +52,6 @@ namespace RimPiece.Haki.Hediffs
             }
         }
 
-        // CompHaki adds and removes this
         public override bool ShouldRemove => false;
     }
 }

@@ -4,6 +4,7 @@
         <defName>RimPieceGeneKibiKibi</defName>
         <label>Kibi Kibi no Mi Power</label>
         <description>Carries the power of the Kibi Kibi no Mi, allowing the user to create dumplings that tame animals.</description>
+        <iconPath>Things/Icons/KibiKibiNoMi</iconPath>
         <aptitudes>
             <Animals>5</Animals>
         </aptitudes>

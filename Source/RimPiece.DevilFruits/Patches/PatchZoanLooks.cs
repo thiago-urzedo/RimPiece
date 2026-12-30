@@ -5,13 +5,8 @@ using Verse;
 
 namespace RimPiece.DevilFruits.Patches
 {
-    /// <summary>
-    /// Draws a pawn in the form it has. The game's own way of drawing people stays in place, so that clothes, hats and wounds
-    /// still show on the hybrid forms. These run on several threads, so they only read.
-    /// </summary>
     public static class ZoanLooks
     {
-        // Portraits have a fixed size, and the dead are human again
         public static ZoanFormExtension Of(Pawn pawn)
         {
             return pawn == null || pawn.Dead ? null : ZoanForms.Of(pawn)?.Form;
@@ -43,7 +38,6 @@ namespace RimPiece.DevilFruits.Patches
         }
     }
 
-    /// <summary>Leaves out what doesn't belong on the form, such as a beard on a leopard's face.</summary>
     [HarmonyPatch(typeof(PawnRenderNode), nameof(PawnRenderNode.AppendRequests))]
     public static class PatchZoanParts
     {
@@ -59,12 +53,10 @@ namespace RimPiece.DevilFruits.Patches
                 return __instance.parent == null || __instance is PawnRenderNode_Body || __instance.Props is PawnRenderNodeProperties_Carried;
             }
 
-            if (form.hidesHair && __instance is PawnRenderNode_Hair) return false;
             return !(__instance is PawnRenderNode_Beard || __instance is PawnRenderNode_Fur || __instance.Props is PawnRenderNodeProperties_Tattoo);
         }
     }
 
-    /// <summary>Makes the whole pawn larger, with everything it wears.</summary>
     [HarmonyPatch(typeof(PawnRenderNodeWorker), nameof(PawnRenderNodeWorker.ScaleFor))]
     public static class PatchZoanScale
     {
@@ -79,7 +71,6 @@ namespace RimPiece.DevilFruits.Patches
         }
     }
 
-    /// <summary>Zoomed out, the game draws people from small stored pictures, which would cut off the larger forms.</summary>
     [HarmonyPatch(typeof(PawnRenderer), "ParallelGetPreRenderResults")]
     public static class PatchZoanNoCache
     {

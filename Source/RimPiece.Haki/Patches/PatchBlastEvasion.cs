@@ -5,7 +5,6 @@ using RimPiece.Haki.Components;
 
 namespace RimPiece.Haki.Patches
 {
-    /// <summary>Lets Future Sight evade explosions. Everyone else in the blast is still hit.</summary>
     [HarmonyPatch(typeof(DamageWorker), "ExplosionDamageThing")]
     public static class PatchBlastEvasion
     {
@@ -19,7 +18,6 @@ namespace RimPiece.Haki.Patches
 
             if (!haki.TryEvade(haki.GetBlastEvasionChance(), explosion.GetDamageAmountAt(cell), explosion.instigator)) return true;
 
-            // Counts as done, so the rest of this explosion doesn't roll again
             damagedThings.Add(t);
             return false;
         }

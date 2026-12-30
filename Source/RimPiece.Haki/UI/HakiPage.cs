@@ -7,11 +7,12 @@ using Verse;
 
 namespace RimPiece.Haki.UI
 {
-    /// <summary>The Haki page of the RimPiece tab: each Haki with its level and what it unlocks.</summary>
     [StaticConstructorOnStartup]
     public static class HakiPage
     {
         private const float RowHeight = 128f;
+        private const float ConquerorRowHeight = 112f;
+        private const float SignatureHeight = 82f;
         private const float HighestRow = 146f;
         private const float IconSize = 84f;
         private const float SkillIconSize = 36f;
@@ -63,7 +64,7 @@ namespace RimPiece.Haki.UI
             }
         }
 
-        private static Texture2D Tex(string name)
+        internal static Texture2D Tex(string name)
         {
             return ContentFinder<Texture2D>.Get("UI/RimPiece/" + name);
         }
@@ -75,12 +76,13 @@ namespace RimPiece.Haki.UI
 
         public static float HeightFor(CompHaki haki)
         {
-            return RowHeight * RowsFor(haki);
+            return haki.IsConqueror ? ConquerorRowHeight * 3f + SignatureHeight : RowHeight * 2f;
         }
 
         public static void Draw(Rect rect, CompHaki haki)
         {
-            var row = new Rect(rect.x, rect.y, rect.width, Mathf.Min(rect.height / RowsFor(haki), HighestRow));
+            var height = rect.height - (haki.IsConqueror ? SignatureHeight : 0f);
+            var row = new Rect(rect.x, rect.y, rect.width, Mathf.Min(height / RowsFor(haki), HighestRow));
 
             var level = haki.ArmamentLevel;
             var heading = DrawRow(row, ArmamentIcon, ArmamentSkills, haki, level, "Armament level", haki.ArmamentOverview());
@@ -96,33 +98,30 @@ namespace RimPiece.Haki.UI
 
             level = haki.ConquerorLevel;
             heading = DrawRow(row, ConquerorIcon, ConquerorSkills, haki, level, "combined level", haki.ConquerorOverview());
-            // Both of the other Haki at their highest
             const int highest = LevelTrack.MaxLevel * 2;
             Poster.Progress(heading, "Conqueror", PosterFont.Large, level >= CompHaki.PressureLevel ? "Awakened" : "Dormant",
                 $"Combined level {level} / {highest}", (float)level / highest, ConquerorColor);
+            row.y += row.height;
+            SignatureRow.Draw(new Rect(row.x, row.y, row.width, SignatureHeight), haki);
         }
 
-        /// <summary>Draws one Haki, except its heading. Returns the place for that.</summary>
         private static Rect DrawRow(Rect row, Texture icon, Skill[] skills, CompHaki haki, int level, string levelName, string tooltip)
         {
             Poster.Line(row.x, row.y, row.width);
             row.yMin += 1f;
 
-            // Heading and two lines of skills, in the middle of the row
-            var skillHeight = Mathf.Min(SkillIconSize, (row.height - 40f) / 2f);
+            var skillHeight = Mathf.Min(SkillIconSize, (row.height - 46f) / 2f);
             var gap = row.height > 115f ? 4f : 1f;
             var iconSize = Mathf.Min(IconSize, row.height - 16f);
             var x = row.x + iconSize + 17f;
             var width = row.xMax - x - 3f;
             var heading = new Rect(x, Mathf.Round(row.center.y - (38f + skillHeight * 2f + gap) / 2f), width, 34f);
 
-            // The icon and the heading tell about the Haki itself, and each skill about its own
             var iconArea = new Rect(row.x, row.y, x - row.x - 7f, row.height);
             Poster.Hover(iconArea, tooltip);
             Poster.Hover(new Rect(x - 4f, row.y, width + 7f, heading.yMax - row.y), tooltip);
             Poster.Icon(new Rect(row.x + 3f, Mathf.Round(row.center.y - iconSize / 2f), iconSize, iconSize), icon);
 
-            // The right column is wider, for the longer names
             const float columnGap = 10f;
             var leftWidth = Mathf.Round(width * 0.46f);
             for (var i = 0; i < skills.Length; i++)

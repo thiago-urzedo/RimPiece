@@ -9,10 +9,6 @@ namespace RimPiece.DevilFruits.Abilities
         public float staminaCost;
     }
 
-    /// <summary>
-    /// Base for the effects of fruit abilities. It blocks them in water and without stamina, takes the cost,
-    /// and gives the XP that the effect returns.
-    /// </summary>
     public abstract class CompAbilityFruit : CompAbilityEffect
     {
         protected Pawn User => parent.pawn;
@@ -27,7 +23,6 @@ namespace RimPiece.DevilFruits.Abilities
             return reason != null;
         }
 
-        /// <summary>Why the ability can't be used now, or null when it can.</summary>
         protected virtual string WhyNot()
         {
             var fruit = Fruit;
@@ -38,14 +33,12 @@ namespace RimPiece.DevilFruits.Abilities
 
         public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
         {
-            // Checked again, because things can change while the ability is being cast
             if (WhyNot() != null) return;
 
             base.Apply(target, dest);
             Fruit.GainXp(Use(target));
         }
 
-        /// <summary>Does the effect, pays for it, and returns the XP it is worth: 0 when it affected nothing, 100 at most.</summary>
         protected abstract float Use(LocalTargetInfo target);
 
         public override string ExtraTooltipPart()

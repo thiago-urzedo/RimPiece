@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <ThingDef ParentName="EtherealThingBase">
+        <defName>RimPieceFlyingFireFist</defName>
+        <label>fire fist</label>
+        <thingClass>RimPiece.DevilFruits.Effects.FlyingFireFist</thingClass>
+        <tickerType>Normal</tickerType>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <drawerType>RealtimeOnly</drawerType>
+        <drawOffscreen>true</drawOffscreen>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Fire/Fist</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <drawSize>(1.6, 1)</drawSize>
+            <framesPerSecond>16</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+    </ThingDef>
+
+    <ThingDef ParentName="EtherealThingBase">
+        <defName>RimPieceFlyingFireCross</defName>
+        <label>fire cross</label>
+        <thingClass>RimPiece.DevilFruits.Effects.FlyingFireCross</thingClass>
+        <tickerType>Normal</tickerType>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <drawerType>RealtimeOnly</drawerType>
+        <drawOffscreen>true</drawOffscreen>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Fire/Cross</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <framesPerSecond>16</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+    </ThingDef>
+
+    <ThingDef ParentName="EtherealThingBase">
+        <defName>RimPieceFlyingFlameEmperor</defName>
+        <label>flame emperor</label>
+        <thingClass>RimPiece.DevilFruits.Effects.FlyingFlameEmperor</thingClass>
+        <tickerType>Normal</tickerType>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <drawerType>RealtimeOnly</drawerType>
+        <drawOffscreen>true</drawOffscreen>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Fire/Sun</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <framesPerSecond>12</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+    </ThingDef>
+
+    <ThingDef ParentName="EtherealThingBase">
+        <defName>RimPieceFirePillar</defName>
+        <label>fire pillar</label>
+        <thingClass>RimPiece.DevilFruits.Effects.FirePillar</thingClass>
+        <tickerType>Normal</tickerType>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <drawerType>RealtimeOnly</drawerType>
+        <drawOffscreen>true</drawOffscreen>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Fire/Pillar</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <framesPerSecond>12</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+    </ThingDef>
+
+    <ThingDef ParentName="EtherealThingBase">
+        <defName>RimPieceFireflyBurst</defName>
+        <label>firefly burst</label>
+        <thingClass>RimPiece.DevilFruits.Effects.FireflyBurst</thingClass>
+        <tickerType>Normal</tickerType>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <drawerType>RealtimeOnly</drawerType>
+        <drawOffscreen>true</drawOffscreen>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Fire/Pop</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <framesPerSecond>12</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+    </ThingDef>
+
+    <FleckDef>
+        <defName>RimPieceFireGather</defName>
+        <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Fire/Lick</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <framesPerSecond>12</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0.05</fadeInTime>
+        <solidTime>0.18</solidTime>
+        <fadeOutTime>0.1</fadeOutTime>
+        <growthRate>-1</growthRate>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireLick</defName>
+        <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Fire/Lick</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <framesPerSecond>14</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0.02</fadeInTime>
+        <solidTime>0.16</solidTime>
+        <fadeOutTime>0.3</fadeOutTime>
+        <growthRate>-1.2</growthRate>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireCrossShort</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Fire/Cross</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <framesPerSecond>14</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0</fadeInTime>
+        <solidTime>0.067</solidTime>
+        <fadeOutTime>0.03</fadeOutTime>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireJet</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Fire/Jet</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <framesPerSecond>14</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0</fadeInTime>
+        <solidTime>0.5</solidTime>
+        <fadeOutTime>0.2</fadeOutTime>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireBurst</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Fire/Burst</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <framesPerSecond>14</framesPerSecond>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0</fadeInTime>
+        <solidTime>0.5</solidTime>
+        <fadeOutTime>0.12</fadeOutTime>
+        <growthRate>1.6</growthRate>
+        <altitudeLayerIncOffset>0.02</altitudeLayerIncOffset>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireFlash</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <graphicData>
+            <graphicClass>Graphic_Fleck</graphicClass>
+            <texPath>Effects/Fire/Glow</texPath>
+            <shaderType>MoteGlow</shaderType>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0.01</fadeInTime>
+        <solidTime>0.05</solidTime>
+        <fadeOutTime>0.16</fadeOutTime>
+        <growthRate>4</growthRate>
+        <altitudeLayerIncOffset>0.03</altitudeLayerIncOffset>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireGlowShort</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <graphicData>
+            <graphicClass>Graphic_Fleck</graphicClass>
+            <texPath>Effects/Fire/Glow</texPath>
+            <shaderType>MoteGlow</shaderType>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0.02</fadeInTime>
+        <solidTime>0.03</solidTime>
+        <fadeOutTime>0.08</fadeOutTime>
+        <altitudeLayerIncOffset>0.01</altitudeLayerIncOffset>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireGlow</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <graphicData>
+            <graphicClass>Graphic_Fleck</graphicClass>
+            <texPath>Effects/Fire/Glow</texPath>
+            <shaderType>MoteGlow</shaderType>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0.02</fadeInTime>
+        <solidTime>0.03</solidTime>
+        <fadeOutTime>0.22</fadeOutTime>
+        <altitudeLayerIncOffset>-0.01</altitudeLayerIncOffset>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireGlowLong</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <graphicData>
+            <graphicClass>Graphic_Fleck</graphicClass>
+            <texPath>Effects/Fire/Glow</texPath>
+            <shaderType>MoteGlow</shaderType>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0.03</fadeInTime>
+        <solidTime>0.25</solidTime>
+        <fadeOutTime>1.1</fadeOutTime>
+        <altitudeLayerIncOffset>-0.01</altitudeLayerIncOffset>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireRing</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <graphicData>
+            <graphicClass>Graphic_Fleck</graphicClass>
+            <texPath>Effects/Fire/Ring</texPath>
+            <shaderType>MoteGlow</shaderType>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0.01</fadeInTime>
+        <solidTime>0.1</solidTime>
+        <fadeOutTime>0.28</fadeOutTime>
+        <growthRate>16</growthRate>
+        <altitudeLayerIncOffset>0.02</altitudeLayerIncOffset>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireSpark</defName>
+        <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+        <graphicData>
+            <graphicClass>Graphic_Fleck</graphicClass>
+            <texPath>Effects/Fire/Spark</texPath>
+            <shaderType>MoteGlow</shaderType>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0</fadeInTime>
+        <solidTime>0.12</solidTime>
+        <fadeOutTime>0.25</fadeOutTime>
+        <growthRate>-0.6</growthRate>
+        <altitudeLayerIncOffset>0.03</altitudeLayerIncOffset>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireEmber</defName>
+        <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+        <graphicData>
+            <graphicClass>Graphic_Fleck</graphicClass>
+            <texPath>Effects/Fire/Ember</texPath>
+            <shaderType>MoteGlow</shaderType>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0.02</fadeInTime>
+        <solidTime>0.6</solidTime>
+        <fadeOutTime>0.9</fadeOutTime>
+        <altitudeLayerIncOffset>0.03</altitudeLayerIncOffset>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireSmoke</defName>
+        <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Fire/Smoke</texPath>
+            <shaderType>Mote</shaderType>
+            <framesPerSecond>0.01</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+        <altitudeLayer>MoteLow</altitudeLayer>
+        <fadeInTime>0.12</fadeInTime>
+        <solidTime>0.35</solidTime>
+        <fadeOutTime>1.4</fadeOutTime>
+        <growthRate>0.5</growthRate>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireScorch</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <graphicData>
+            <graphicClass>Graphic_Fleck</graphicClass>
+            <texPath>Effects/Fire/Scorch</texPath>
+            <shaderType>Mote</shaderType>
+        </graphicData>
+        <altitudeLayer>FloorEmplacement</altitudeLayer>
+        <fadeInTime>0.05</fadeInTime>
+        <solidTime>2.5</solidTime>
+        <fadeOutTime>2.5</fadeOutTime>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireCracks</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <graphicData>
+            <graphicClass>Graphic_Fleck</graphicClass>
+            <texPath>Effects/Fire/Cracks</texPath>
+            <shaderType>MoteGlow</shaderType>
+        </graphicData>
+        <altitudeLayer>FloorEmplacement</altitudeLayer>
+        <fadeInTime>0.05</fadeInTime>
+        <solidTime>0.6</solidTime>
+        <fadeOutTime>2.6</fadeOutTime>
+        <altitudeLayerIncOffset>0.01</altitudeLayerIncOffset>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireSunShort</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Fire/Sun</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <framesPerSecond>14</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0</fadeInTime>
+        <solidTime>0.034</solidTime>
+        <fadeOutTime>0.02</fadeOutTime>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireBlast</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Fire/Blast</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <framesPerSecond>6</framesPerSecond>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0</fadeInTime>
+        <solidTime>0.55</solidTime>
+        <fadeOutTime>0.25</fadeOutTime>
+        <growthRate>1.2</growthRate>
+        <altitudeLayerIncOffset>0.02</altitudeLayerIncOffset>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireStar</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <graphicData>
+            <graphicClass>Graphic_Fleck</graphicClass>
+            <texPath>Effects/Fire/Star</texPath>
+            <shaderType>MoteGlow</shaderType>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0.01</fadeInTime>
+        <solidTime>0.08</solidTime>
+        <fadeOutTime>0.25</fadeOutTime>
+        <growthRate>6</growthRate>
+        <altitudeLayerIncOffset>0.03</altitudeLayerIncOffset>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireSmokeRing</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <graphicData>
+            <graphicClass>Graphic_Fleck</graphicClass>
+            <texPath>Effects/Fire/SmokeRing</texPath>
+            <shaderType>Mote</shaderType>
+        </graphicData>
+        <altitudeLayer>MoteLow</altitudeLayer>
+        <fadeInTime>0.05</fadeInTime>
+        <solidTime>0.15</solidTime>
+        <fadeOutTime>0.9</fadeOutTime>
+        <growthRate>11</growthRate>
+        <altitudeLayerIncOffset>0.03</altitudeLayerIncOffset>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireStream</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Fire/Stream</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <framesPerSecond>14</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0</fadeInTime>
+        <solidTime>0.5</solidTime>
+        <fadeOutTime>0.2</fadeOutTime>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFireTail</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Fire/Tail</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <framesPerSecond>14</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0</fadeInTime>
+        <solidTime>0.5</solidTime>
+        <fadeOutTime>0.2</fadeOutTime>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceFirePop</defName>
+        <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Fire/Pop</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <framesPerSecond>11</framesPerSecond>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0</fadeInTime>
+        <solidTime>0.2</solidTime>
+        <fadeOutTime>0.14</fadeOutTime>
+        <growthRate>1.6</growthRate>
+        <altitudeLayerIncOffset>0.02</altitudeLayerIncOffset>
+    </FleckDef>
+</Defs>

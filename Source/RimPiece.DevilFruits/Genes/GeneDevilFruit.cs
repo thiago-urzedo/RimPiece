@@ -10,14 +10,10 @@ using Verse;
 
 namespace RimPiece.DevilFruits.Genes
 {
-    /// <summary>
-    /// The power of a Devil Fruit, with its own level and stamina. Its abilities are in the gene's FruitGeneExtension,
-    /// not in the gene's own "abilities" list, because the game would give those all at once.
-    /// </summary>
     public class GeneDevilFruit : Gene, IPower
     {
         private const int Second = 60;
-        private const float RegenPerSecond = 2f;
+        private const float RegenPerSecond = 1f;
 
         private const float DryCurse = 0.1f;
         private const float WaterCurse = 0.5f;
@@ -27,7 +23,6 @@ namespace RimPiece.DevilFruits.Genes
 
         private readonly LevelTrack _track = new LevelTrack();
         private EnergyPool _stamina;
-        // Below zero means never saved, so the pool starts full
         private float _savedStamina = -1f;
         private bool _exploding;
 
@@ -67,6 +62,7 @@ namespace RimPiece.DevilFruits.Genes
             base.PostRemove();
 
             foreach (var entry in Fruit.abilities) PowerUtility.UpdateAbility(pawn, entry.ability, false, null);
+            foreach (var passive in Fruit.passives) UpdatePassive(passive, false);
 
             var curse = pawn.health.hediffSet.GetFirstHediffOfDef(FruitDefOf.RimPieceCurseOfTheSea);
             if (curse != null && FruitUtility.FruitsOf(pawn).Count == 0) pawn.health.RemoveHediff(curse);
@@ -84,13 +80,11 @@ namespace RimPiece.DevilFruits.Genes
                 return;
             }
 
-            // Holding a Zoan form uses stamina instead
             if (ZoanForms.Of(pawn) == null) Stamina.Refill(RegenPerSecond);
             UpdateCurse();
             UpdateAbilities(announce: true);
         }
 
-        /// <summary>XP from using the fruit on something, 0 to 100.</summary>
         public void GainXp(float amount)
         {
             var gained = _track.Gain(amount);
@@ -118,6 +112,17 @@ namespace RimPiece.DevilFruits.Genes
                 PowerUtility.UpdateAbility(pawn, entry.ability, Level >= entry.level,
                     announce ? $"can now use {entry.ability.LabelCap}!" : null);
             }
+
+            foreach (var passive in Fruit.passives) UpdatePassive(passive, Level >= passive.level);
+        }
+
+        private void UpdatePassive(FruitPassive passive, bool unlocked)
+        {
+            if (passive.hediff == null) return;
+
+            var hediff = pawn.health.hediffSet.GetFirstHediffOfDef(passive.hediff);
+            if (unlocked && hediff == null) pawn.health.AddHediff(passive.hediff);
+            else if (!unlocked && hediff != null) pawn.health.RemoveHediff(hediff);
         }
 
         private void UpdateCurse()

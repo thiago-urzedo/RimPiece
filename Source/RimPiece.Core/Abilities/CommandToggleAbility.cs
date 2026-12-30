@@ -5,7 +5,6 @@ using Verse.Sound;
 
 namespace RimPiece.Core.Abilities
 {
-    /// <summary>The button of an AbilityToggle: an ability button with a checkmark that shows whether it is on.</summary>
     [StaticConstructorOnStartup]
     public class CommandToggleAbility : Command_Ability
     {
@@ -35,7 +34,6 @@ namespace RimPiece.Core.Abilities
             Toggle.Toggle();
         }
 
-        // With several pawns selected, one click only changes the ones in the same state
         public override bool InheritInteractionsFrom(Gizmo other)
         {
             return other is CommandToggleAbility command && command.Toggle.Active == Toggle.Active;

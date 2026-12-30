@@ -4,7 +4,7 @@
         <defName>RimPieceGeneMeraMera</defName>
         <label>Mera Mera no Mi Power</label>
         <description>Carries the power of the Mera Mera no Mi. The user's body can turn into fire: ordinary attacks pass through it, and flames never hurt it.</description>
-        <!-- Never catches fire -->
+        <iconPath>Things/Icons/MeraMeraNoMi</iconPath>
         <statFactors>
             <Flammability>0</Flammability>
         </statFactors>
@@ -25,6 +25,10 @@
                     <li>
                         <ability>RimPieceMeraFireFistAbility</ability>
                         <level>0</level>
+                    </li>
+                    <li>
+                        <ability>RimPieceMeraHibashiraAbility</ability>
+                        <level>3</level>
                     </li>
                     <li>
                         <ability>RimPieceMeraFireGunAbility</ability>

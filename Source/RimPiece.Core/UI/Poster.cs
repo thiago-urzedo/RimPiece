@@ -6,7 +6,6 @@ using Verse;
 
 namespace RimPiece.Core.UI
 {
-    /// <summary>The wanted poster look: the pieces every RimPiece window is drawn with.</summary>
     [StaticConstructorOnStartup]
     public static class Poster
     {
@@ -23,7 +22,6 @@ namespace RimPiece.Core.UI
         private static readonly Color LockedShade = new Color(0.05f, 0.05f, 0.06f, 0.55f);
         private static readonly Color HoverGlow = new Color(1f, 0.96f, 0.85f, 0.22f);
 
-        // Takes the edge off the game's bright colours, as if the pawn was printed on the paper
         private static readonly Color PhotoColor = new Color(1f, 0.95f, 0.86f);
 
         private static readonly Texture2D PaperTex = ContentFinder<Texture2D>.Get("UI/RimPiece/Paper");
@@ -36,41 +34,34 @@ namespace RimPiece.Core.UI
         private static readonly Texture2D DotTex = ContentFinder<Texture2D>.Get("UI/RimPiece/Dot");
         private static readonly Texture2D LockedTex = ContentFinder<Texture2D>.Get("UI/RimPiece/Locked");
 
-        /// <summary>The paper, with its ink border.</summary>
         public static void Sheet(Rect rect)
         {
             GUI.DrawTexture(rect, PaperTex);
         }
 
-        /// <summary>A small paper card, for panels among the game's buttons.</summary>
         public static void Card(Rect rect)
         {
             GUI.DrawTexture(rect, CardTex);
         }
 
-        // Both pictures are as wide as the sheet
         public static void Wanted(Rect rect)
         {
             GUI.DrawTexture(rect, WantedTex);
         }
 
-        /// <summary>DEAD OR ALIVE, the curls and the empty bounty line. The pawn's name goes in the middle.</summary>
         public static void DeadOrAlive(Rect rect)
         {
             GUI.DrawTexture(rect, DeadOrAliveTex);
         }
 
-        /// <summary>The pawn as it looks right now, from the chest up.</summary>
         public static void Photo(Rect rect, Pawn pawn)
         {
             Widgets.DrawBoxSolid(rect, Ink);
             rect = rect.ContractedBy(1f);
 
-            // The backdrop keeps its shape: a lower photo shows less of it
             var backHeight = Mathf.Min(1f, rect.height / rect.width * PhotoBackTex.width / PhotoBackTex.height);
             GUI.DrawTextureWithTexCoords(rect, PhotoBackTex, new Rect(0f, 1f - backHeight, 1f, backHeight));
 
-            // Only the head and chest of a square portrait. The part above is empty for most hair.
             const float above = 0.155f;
             var side = Mathf.Round(rect.height * 1.7f);
             var portrait = PortraitsCache.Get(pawn, new Vector2(side, side), Rot4.South, new Vector3(0f, 0f, 0.3f), 1.25f);
@@ -85,14 +76,12 @@ namespace RimPiece.Core.UI
             Widgets.DrawBoxSolid(new Rect(x, y, width, 1f), LineColor);
         }
 
-        /// <summary>Lights up the area under the mouse and shows its description.</summary>
         public static void Hover(Rect rect, string tooltip)
         {
             if (Mouse.IsOver(rect)) Widgets.DrawBoxSolid(rect, HoverGlow);
             if (!tooltip.NullOrEmpty()) TooltipHandler.TipRegion(rect, tooltip);
         }
 
-        /// <summary>An icon. A locked one is dark and grey.</summary>
         public static void Icon(Rect rect, Texture icon, bool locked = false)
         {
             if (locked)
@@ -107,7 +96,17 @@ namespace RimPiece.Core.UI
             GUI.DrawTexture(rect, icon);
         }
 
-        /// <summary>A padlock and the level that opens it, over a locked icon.</summary>
+        public static void Glow(Rect rect)
+        {
+            for (var i = 4; i > 0; i--)
+            {
+                GUI.color = new Color(1f, 0.1f, 0.08f, 0.55f - i * 0.1f);
+                GUI.DrawTexture(rect.ExpandedBy(i), IconShadeTex);
+            }
+
+            GUI.color = Color.white;
+        }
+
         public static void LockOver(Rect icon, int level)
         {
             GUI.DrawTexture(new Rect(icon.center.x - 8f, icon.center.y - 17f, 16f, 16f), LockedTex);
@@ -119,13 +118,11 @@ namespace RimPiece.Core.UI
             return track.IsMax ? "Highest level" : $"{Number(track.Xp)} / {Number(track.MaxXp)} XP";
         }
 
-        // Such as 1,300
         private static string Number(float number)
         {
             return number.ToString("#,0", CultureInfo.InvariantCulture);
         }
 
-        /// <summary>A name with its level right behind it, the progress on the right, and the bar below. It is 34 high.</summary>
         public static void Progress(Rect rect, string name, PosterFont font, string level, string progress, float fill, Color color)
         {
             var line = new Rect(rect.x, rect.y, rect.width, 20f);
@@ -145,13 +142,11 @@ namespace RimPiece.Core.UI
             Progress(rect, name, font, level, DescribeXp(track), track.IsMax ? 1f : track.Xp / track.MaxXp, color);
         }
 
-        /// <summary>A bar with round ends, for something between 0 (empty) and 1 (full).</summary>
         public static void Bar(Rect rect, float fill, Color color)
         {
             Bar(rect, fill, color, BarBack);
         }
 
-        /// <summary>A taller bar with white text inside. Its empty part is dark, so that the text reads on both parts.</summary>
         public static void Bar(Rect rect, float fill, Color color, string text)
         {
             Bar(rect, fill, color, DarkBarBack);
@@ -163,12 +158,10 @@ namespace RimPiece.Core.UI
             Pill(rect, back);
             if (fill <= 0f) return;
 
-            // Never narrower than its round ends
             rect.width = Mathf.Max(rect.width * Mathf.Clamp01(fill), rect.height);
             Pill(rect, color);
         }
 
-        // A bar with round ends: half a dot on each side
         private static void Pill(Rect rect, Color color)
         {
             var end = rect.height / 2f;
@@ -186,7 +179,6 @@ namespace RimPiece.Core.UI
             GUI.color = Color.white;
         }
 
-        /// <summary>One line in the game's own font and the current colour. Leaves the text settings as they were.</summary>
         public static void GameLabel(Rect rect, string text, GameFont font, TextAnchor anchor)
         {
             var oldFont = Text.Font;
@@ -197,7 +189,6 @@ namespace RimPiece.Core.UI
             Text.Anchor = anchor;
             Text.WordWrap = false;
 
-            // The game cuts text that is taller than its rect
             var height = Mathf.Max(rect.height, Text.LineHeight);
             Widgets.Label(new Rect(rect.x, rect.center.y - height / 2f, rect.width, height), text);
 

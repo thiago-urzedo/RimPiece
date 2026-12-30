@@ -5,7 +5,6 @@ namespace RimPiece.DevilFruits.Zoan
 {
     public static class ZoanForms
     {
-        /// <summary>The form the pawn is in, or null for the human form.</summary>
         public static HediffZoanForm Of(Pawn pawn)
         {
             var hediffs = pawn?.health?.hediffSet?.hediffs;
@@ -25,7 +24,6 @@ namespace RimPiece.DevilFruits.Zoan
             return Of(pawn)?.Form.beast == true;
         }
 
-        /// <summary>Why the pawn can't be in any form but the human one, or null when it can.</summary>
         public static string WhyNot(Pawn pawn)
         {
             if (FruitUtility.FruitOf(pawn) == null) return "No Devil Fruit power";

@@ -7,7 +7,6 @@ using Verse;
 
 namespace RimPiece.DevilFruits.UI
 {
-    /// <summary>The Fruit page of the RimPiece tab: the fruit's type and level, and a slip for everything it unlocks.</summary>
     [StaticConstructorOnStartup]
     public static class FruitPage
     {
@@ -90,7 +89,6 @@ namespace RimPiece.DevilFruits.UI
                 });
             }
 
-            // What opens first comes first. A plain sort could shuffle entries of the same level.
             entries.SortStable((a, b) => a.Level.CompareTo(b.Level));
             return entries;
         }

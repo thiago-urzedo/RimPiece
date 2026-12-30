@@ -4,7 +4,6 @@ using RimPiece.Haki.Components;
 
 namespace RimPiece.Haki.Hediffs
 {
-    /// <summary>Present while the Focus toggle is on.</summary>
     public class HediffObservationHaki : HediffWithComps
     {
         public override UnityEngine.Color LabelColor => UnityEngine.Color.cyan;

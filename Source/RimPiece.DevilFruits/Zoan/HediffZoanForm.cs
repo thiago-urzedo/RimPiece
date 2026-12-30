@@ -7,13 +7,9 @@ using Verse;
 
 namespace RimPiece.DevilFruits.Zoan
 {
-    /// <summary>
-    /// The pawn is in one of its Zoan forms while it has this. It stays the same pawn: only its looks and stats change.
-    /// </summary>
     public class HediffZoanForm : HediffWithComps
     {
         private const int Second = 60;
-        private const int FleckInterval = 14;
 
         private static readonly Dictionary<(HediffDef, int), HediffStage> Stages = new Dictionary<(HediffDef, int), HediffStage>();
 
@@ -88,7 +84,6 @@ namespace RimPiece.DevilFruits.Zoan
             base.PostTickInterval(delta);
             if (pawn.Dead || _over) return;
 
-            if (Form.fleck != null && pawn.Spawned && pawn.IsHashIntervalTick(FleckInterval, delta)) ThrowFleck();
             if (!pawn.IsHashIntervalTick(Second, delta)) return;
 
             var why = ZoanForms.WhyNot(pawn);
@@ -110,7 +105,6 @@ namespace RimPiece.DevilFruits.Zoan
 
         private void HealWounds(float amount)
         {
-            // The worst wounds first
             foreach (var wound in pawn.health.hediffSet.hediffs.OfType<Hediff_Injury>().Where(wound => !wound.IsPermanent())
                          .OrderByDescending(wound => wound.Severity).ToList())
             {
@@ -119,17 +113,6 @@ namespace RimPiece.DevilFruits.Zoan
                 amount -= healed;
                 if (amount <= 0f) return;
             }
-        }
-
-        private void ThrowFleck()
-        {
-            var position = pawn.DrawPos + new Vector3(Rand.Range(-0.6f, 0.6f), 0f, Rand.Range(-0.4f, 0.7f));
-            if (!position.ShouldSpawnMotesAt(pawn.Map)) return;
-
-            var fleck = FleckMaker.GetDataStatic(position, pawn.Map, Form.fleck, Rand.Range(0.3f, 0.55f));
-            fleck.velocityAngle = Rand.Range(-15f, 15f);
-            fleck.velocitySpeed = Rand.Range(0.5f, 0.9f);
-            pawn.Map.flecks.CreateFleck(fleck);
         }
 
         private void ChangeBody()

@@ -3,7 +3,6 @@ using Verse;
 
 namespace RimPiece.DevilFruits.Stats
 {
-    /// <summary>Fruit stamina grows with the fruit's level.</summary>
     public class StatPartFruitLevel : StatPart
     {
         public float perLevel = 20f;

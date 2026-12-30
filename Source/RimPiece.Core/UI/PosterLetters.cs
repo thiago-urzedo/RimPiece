@@ -1,6 +1,5 @@
 namespace RimPiece.Core.UI
 {
-    // The letters in the font pictures, in order, and how wide each one is. Made together with the pictures.
     public static class PosterLetters
     {
         public const string All = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~áàâãäåçéèêëíìîïñóòôõöøúùûüÉÅÖÜÇ’·ÁÀÂÃÄÈÊËÍÌÎÏÑÓÒÔÕØÚÙÛ";

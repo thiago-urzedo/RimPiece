@@ -8,7 +8,6 @@ using RimPiece.Haki.Components;
 
 namespace RimPiece.Haki.Patches
 {
-    /// <summary>Draws the weapon in a hardened pawn's hands in black.</summary>
     [HarmonyPatch(typeof(PawnRenderUtility), nameof(PawnRenderUtility.DrawEquipmentAiming))]
     public static class PatchHardenedWeapon
     {

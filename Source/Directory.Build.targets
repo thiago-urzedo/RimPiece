@@ -1,5 +1,4 @@
 <Project>
-    <!-- Write each DLL straight into its own mod folder -->
     <PropertyGroup>
         <OutputPath>$(MSBuildThisFileDirectory)../Mods/$(ModFolder)/1.7/Assemblies/</OutputPath>
         <OutDir>$(OutputPath)</OutDir>

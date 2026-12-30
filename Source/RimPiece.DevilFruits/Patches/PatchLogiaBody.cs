@@ -4,7 +4,6 @@ using Verse;
 
 namespace RimPiece.DevilFruits.Patches
 {
-    /// <summary>First, so that a hit that passes through does nothing else either, such as teaching the victim Haki.</summary>
     [HarmonyPatch(typeof(Thing), nameof(Thing.TakeDamage))]
     public static class PatchLogiaBody
     {
@@ -18,7 +17,6 @@ namespace RimPiece.DevilFruits.Patches
         }
     }
 
-    /// <summary>A bullet that passed through doesn't slow the pawn down.</summary>
     [HarmonyPatch(typeof(StaggerHandler), nameof(StaggerHandler.Notify_BulletImpact))]
     public static class PatchLogiaStagger
     {

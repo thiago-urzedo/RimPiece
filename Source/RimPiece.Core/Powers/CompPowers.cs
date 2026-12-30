@@ -12,7 +12,6 @@ namespace RimPiece.Core.Powers
         }
     }
 
-    /// <summary>On every human. Shows the shared bar panel while the pawn has any power.</summary>
     public class CompPowers : ThingComp
     {
         private PowerBarsGizmo _bars;

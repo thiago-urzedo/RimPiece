@@ -3,7 +3,6 @@ using Verse;
 
 namespace RimPiece.TestSetup
 {
-    /// <summary>Gives the second starting colonist the Mera Mera no Mi power and the third the Leopard one, and drops one fruit of each kind next to the colonists.</summary>
     public class ScenPartFruits : ScenPart
     {
         private static readonly string[] SpareFruits = { "RimPieceFruitKibiKibi", "RimPieceFruitMeraMera", "RimPieceFruitNekoLeopard" };
@@ -16,7 +15,6 @@ namespace RimPiece.TestSetup
 
         private static void GiveFruit(int index, string geneName)
         {
-            // Null when the Devil Fruits module is off
             var gene = DefDatabase<GeneDef>.GetNamedSilentFail(geneName);
             var pawns = Find.GameInitData.startingAndOptionalPawns;
             if (gene == null || pawns.Count <= index || pawns[index].genes == null) return;

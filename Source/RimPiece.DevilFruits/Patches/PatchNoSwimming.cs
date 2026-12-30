@@ -5,7 +5,6 @@ using Verse.AI;
 
 namespace RimPiece.DevilFruits.Patches
 {
-    /// <summary>Fruit users never go swimming for fun.</summary>
     [HarmonyPatch(typeof(JoyGiver_GoSwimming), nameof(JoyGiver_GoSwimming.TryGiveJob))]
     public static class PatchNoSwimming
     {

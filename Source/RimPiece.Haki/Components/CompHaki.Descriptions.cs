@@ -1,6 +1,5 @@
 namespace RimPiece.Haki.Components
 {
-    // What the Haki page says about each Haki and each skill. A locked skill has no numbers yet, so it only says what it does.
     public partial class CompHaki
     {
         public string ArmamentOverview()

@@ -1,4 +1,5 @@
-using System.Linq;
+using RimPiece.Core.Powers;
+using RimPiece.Core.Abilities;
 using RimPiece.DevilFruits.Zoan;
 using RimWorld;
 using UnityEngine;
@@ -13,7 +14,6 @@ namespace RimPiece.DevilFruits.Abilities
         public int stunTicks;
     }
 
-    /// <summary>Pays for the leap, and strikes the target when the user lands next to it.</summary>
     public class CompAbilityPounce : CompAbilityFruit, ICompAbilityEffectOnJumpCompleted
     {
         private const float Reach = 2.9f;
@@ -26,7 +26,6 @@ namespace RimPiece.DevilFruits.Abilities
             return base.WhyNot() ?? (ZoanForms.Of(User) == null ? "Not possible in human form" : null);
         }
 
-        // The hit gives the XP
         protected override float Use(LocalTargetInfo target)
         {
             Fruit.Stamina.TrySpend(Cost);
@@ -35,20 +34,7 @@ namespace RimPiece.DevilFruits.Abilities
 
         public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
         {
-            if (target.Pawn != null && LandingCell(User, target.Pawn).IsValid) return base.Valid(target, throwMessages);
-
-            if (throwMessages) Messages.Message("No room to land there", User, MessageTypeDefOf.RejectInput, historical: false);
-            return false;
-        }
-
-        /// <summary>The free tile next to the target that is closest to the user.</summary>
-        public static IntVec3 LandingCell(Pawn user, Pawn target)
-        {
-            var map = user.Map;
-            var cells = GenAdj.CellsAdjacent8Way(target).Where(cell => JumpUtility.ValidJumpTarget(user, map, cell)
-                && (cell == user.Position || cell.GetFirstPawn(map) == null)
-                && GenSight.LineOfSight(user.Position, cell, map, skipFirstCell: true)).ToList();
-            return cells.Count == 0 ? IntVec3.Invalid : cells.MinBy(cell => cell.DistanceToSquared(user.Position));
+            return VerbLeap.CanLand(User, target, throwMessages) && base.Valid(target, throwMessages);
         }
 
         public void OnJumpCompleted(IntVec3 origin, LocalTargetInfo target)
@@ -58,7 +44,7 @@ namespace RimPiece.DevilFruits.Abilities
                 || victim.Position.DistanceTo(User.Position) > Reach) return;
 
             User.rotationTracker.FaceTarget(victim);
-            victim.TakeDamage(new DamageInfo(FruitDefOf.RimPieceMaul, Damage(), PounceProps.armorPenetration,
+            HakiHits.StrikeInMelee(User, victim, new DamageInfo(FruitDefOf.RimPieceMaul, Damage(), PounceProps.armorPenetration,
                 (victim.Position - User.Position).AngleFlat, User));
             if (!victim.Dead) victim.stances?.stunner?.StunFor(PounceProps.stunTicks, User);
         }
@@ -75,17 +61,7 @@ namespace RimPiece.DevilFruits.Abilities
         }
     }
 
-    /// <summary>Casts the ability, then sends the user flying to a tile next to the target.</summary>
-    public class VerbPounce : Verb_CastAbility
+    public class VerbPounce : VerbLeap
     {
-        protected override bool TryCastShot()
-        {
-            var target = currentTarget.Pawn;
-            if (target == null || !target.Spawned || !ability.CanCast.Accepted) return false;
-
-            var landing = CompAbilityPounce.LandingCell(CasterPawn, target);
-            if (!landing.IsValid || !base.TryCastShot()) return false;
-            return JumpUtility.DoJump(CasterPawn, landing, null, verbProps, ability, target);
-        }
     }
 }

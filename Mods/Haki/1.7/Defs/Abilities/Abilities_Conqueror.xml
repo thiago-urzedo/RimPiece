@@ -13,7 +13,6 @@
                     <li>RimPieceHakiExhaustion</li>
                 </hediffs>
             </li>
-            <!-- Radius and stamina cost are in CompHaki.Conqueror.cs -->
             <li Class="RimPiece.Haki.Abilities.CompPropertiesKingsPressure">
                 <sound>RimPieceSoundConquerorBlast</sound>
             </li>
@@ -41,4 +40,110 @@
             </li>
         </modExtensions>
     </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceTargetedAbility">
+        <defName>RimPieceRaimeiHakke</defName>
+        <label>Raimei Hakke</label>
+        <description>Thunder Bagua. Cross the distance in a flash of black lightning and strike one target with everything, throwing them back. Weak-willed targets can be knocked out, and hitting a wall hurts more. Future Sight can halve the damage, and so does a rival with Conqueror's Infusion active. Needs a blunt melee weapon. Already coated in both kinds of Haki, so Hardening and Infusion add nothing to it. Costs 40% of maximum stamina.</description>
+        <iconPath>UI/RimPiece/RaimeiHakke</iconPath>
+        <displayOrder>5</displayOrder>
+        <hostile>true</hostile>
+        <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+        <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+        <cooldownTicksRange>15000</cooldownTicksRange>
+        <verbProperties Class="RimPiece.Core.Abilities.VerbPropertiesLeap">
+            <verbClass>RimPiece.Core.Abilities.VerbLeap</verbClass>
+            <flyer>RimPieceDash</flyer>
+            <violent>true</violent>
+            <range>12.9</range>
+            <warmupTime>0.8</warmupTime>
+            <requireLineOfSight>true</requireLineOfSight>
+            <targetParams>
+                <canTargetSelf>false</canTargetSelf>
+                <canTargetPawns>true</canTargetPawns>
+                <canTargetBuildings>false</canTargetBuildings>
+            </targetParams>
+        </verbProperties>
+        <comps>
+            <li Class="RimPiece.Core.Abilities.CompPropertiesAbilityBlockedByHediff">
+                <hediffs>
+                    <li>RimPieceHakiExhaustion</li>
+                </hediffs>
+            </li>
+            <li Class="RimPiece.Haki.Abilities.CompPropertiesRaimeiHakke" />
+        </comps>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceTargetedAbility">
+        <defName>RimPieceGalaxyImpact</defName>
+        <label>Galaxy Impact</label>
+        <description>Gather both kinds of Haki in one fist, leap and slam it into the ground. A giant shockwave throws back and crushes everyone around, friends included, and breaks walls and furniture. It is strongest in the center and weaker toward the edge. Only the user is safe. Future Sight can halve the damage, and so does a rival with Conqueror's Infusion active. Needs bare hands. Hardening and Infusion add nothing to it. Costs half of maximum stamina.</description>
+        <iconPath>UI/RimPiece/GalaxyImpact</iconPath>
+        <displayOrder>5</displayOrder>
+        <hostile>true</hostile>
+        <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+        <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+        <warmupStartSound>RimPieceSoundCoCInfusion</warmupStartSound>
+        <cooldownTicksRange>60000</cooldownTicksRange>
+        <verbProperties Class="RimPiece.Core.Abilities.VerbPropertiesLeap">
+            <verbClass>RimPiece.Core.Abilities.VerbLeap</verbClass>
+            <soundCast>Longjump_Jump</soundCast>
+            <flyer>RimPieceGalaxyLeap</flyer>
+            <violent>true</violent>
+            <range>20.9</range>
+            <warmupTime>2</warmupTime>
+            <requireLineOfSight>true</requireLineOfSight>
+            <targetParams>
+                <canTargetSelf>false</canTargetSelf>
+                <canTargetPawns>false</canTargetPawns>
+                <canTargetBuildings>false</canTargetBuildings>
+                <canTargetLocations>true</canTargetLocations>
+            </targetParams>
+        </verbProperties>
+        <comps>
+            <li Class="RimPiece.Core.Abilities.CompPropertiesAbilityBlockedByHediff">
+                <hediffs>
+                    <li>RimPieceHakiExhaustion</li>
+                </hediffs>
+            </li>
+            <li Class="RimPiece.Haki.Abilities.CompPropertiesGalaxyImpact" />
+        </comps>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceTargetedAbility">
+        <defName>RimPieceKamusari</defName>
+        <label>Kamusari</label>
+        <description>Divine Departure. Hold the blade back for a moment, then swing with everything the user's will can give. The arc cuts and throws back everyone in front of them, friends included, and breaks walls. The burst of will around the user can knock out anyone nearby: weak-willed enemies faint, stronger ones are stunned or shaken, and friends are usually only shaken. Future Sight can dodge the blade, and a rival with Conqueror's Infusion active halves the damage. Needs a blade, like a sword or an axe. Hardening and Infusion add nothing to it. Costs half of maximum stamina.</description>
+        <iconPath>UI/RimPiece/Kamusari</iconPath>
+        <displayOrder>5</displayOrder>
+        <hostile>true</hostile>
+        <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+        <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+        <warmupStartSound>RimPieceSoundKamusariDraw</warmupStartSound>
+        <cooldownTicksRange>60000</cooldownTicksRange>
+        <verbProperties>
+            <violent>true</violent>
+            <range>5.5</range>
+            <warmupTime>1</warmupTime>
+            <requireLineOfSight>true</requireLineOfSight>
+            <targetParams>
+                <canTargetSelf>false</canTargetSelf>
+                <canTargetPawns>true</canTargetPawns>
+                <canTargetBuildings>false</canTargetBuildings>
+                <canTargetLocations>true</canTargetLocations>
+            </targetParams>
+        </verbProperties>
+        <comps>
+            <li Class="RimPiece.Core.Abilities.CompPropertiesAbilityBlockedByHediff">
+                <hediffs>
+                    <li>RimPieceHakiExhaustion</li>
+                </hediffs>
+            </li>
+            <li Class="RimPiece.Haki.Abilities.CompPropertiesKamusari" />
+        </comps>
+    </AbilityDef>
 </Defs>
+

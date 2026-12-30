@@ -6,10 +6,6 @@ using RimPiece.Haki.Components;
 
 namespace RimPiece.Haki.Patches
 {
-    /// <summary>
-    /// Shows a clash whenever an infused Conqueror swings at another one. It also happens when the swing misses or is
-    /// dodged, because their Haki meets before their weapons do.
-    /// </summary>
     [HarmonyPatch(typeof(Verb_MeleeAttack), "TryCastShot")]
     public static class PatchMeleeClash
     {
@@ -26,7 +22,6 @@ namespace RimPiece.Haki.Patches
             var rivalHaki = rival.GetComp<CompHaki>();
             if (haki == null || rivalHaki == null || !haki.IsInfused || !rivalHaki.IsInfused) return;
 
-            // Before the hit, which could kill the rival
             IsClash = true;
             CompHaki.ThrowClash(attacker, rival);
         }

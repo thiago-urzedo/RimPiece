@@ -3,7 +3,6 @@ using Verse;
 
 namespace RimPiece.Core.Powers
 {
-    /// <summary>A level from 0 to 20 with its XP. Haki and Devil Fruits share the same curve.</summary>
     public class LevelTrack
     {
         public const int MaxLevel = 20;
@@ -23,7 +22,6 @@ namespace RimPiece.Core.Powers
             return Mathf.Min((level + 1) * 100f, 3000f);
         }
 
-        /// <summary>XP from one hit or use: at most 100 counts, and high levels gain less. Returns how many levels it gave.</summary>
         public int Gain(float rawInput)
         {
             if (rawInput <= 0 || IsMax) return 0;
@@ -33,7 +31,6 @@ namespace RimPiece.Core.Powers
             return Add(effectiveInput * levelPenalty * LevelScalingMultiplier);
         }
 
-        /// <summary>Adds XP as it is, without the limits of Gain. Returns how many levels it gave.</summary>
         public int Add(float amount)
         {
             if (amount <= 0) return 0;

@@ -9,11 +9,9 @@ namespace RimPiece.DevilFruits
 {
     public static class FruitUtility
     {
-        // Reaches the 8 tiles around the pawn, diagonals included
         private const float ExplosionRadius = 1.5f;
         private const int ExplosionDamage = 50;
 
-        /// <summary>Every fruit the pawn has, also one that the game has switched off because of the other.</summary>
         public static List<GeneDevilFruit> FruitsOf(Pawn pawn)
         {
             return pawn?.genes == null
@@ -21,7 +19,6 @@ namespace RimPiece.DevilFruits
                 : pawn.genes.GenesListForReading.OfType<GeneDevilFruit>().ToList();
         }
 
-        /// <summary>The pawn's working fruit, or null.</summary>
         public static GeneDevilFruit FruitOf(Pawn pawn)
         {
             if (pawn?.genes == null) return null;
@@ -43,7 +40,6 @@ namespace RimPiece.DevilFruits
             return pawn.Spawned && !pawn.Flying && pawn.Position.GetTerrain(pawn.Map).IsWater;
         }
 
-        /// <summary>Water that is too deep to wade through easily.</summary>
         public static bool InDeepWater(Pawn pawn)
         {
             if (!InWater(pawn)) return false;
@@ -52,7 +48,6 @@ namespace RimPiece.DevilFruits
             return affordances == null || !affordances.Any(affordance => affordance.defName == "ShallowWater");
         }
 
-        /// <summary>What fighting this pawn teaches: nothing for friends and for anyone who is already down.</summary>
         public static float XpFor(Pawn user, Pawn victim)
         {
             if (victim == user || victim.Dead || victim.Downed || victim.IsPrisonerOfColony) return 0f;
@@ -60,7 +55,6 @@ namespace RimPiece.DevilFruits
             return Mathf.Clamp(victim.kindDef.combatPower * 0.5f, 10f, 50f);
         }
 
-        /// <summary>What happens to anyone who takes a second fruit.</summary>
         public static void Explode(Pawn pawn)
         {
             if (pawn.Dead) return;

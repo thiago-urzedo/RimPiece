@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using RimPiece.Core.Powers;
+using RimPiece.DevilFruits.Effects;
 using RimPiece.DevilFruits.Hediffs;
 using RimWorld;
 using UnityEngine;
@@ -7,17 +9,15 @@ using Verse;
 
 namespace RimPiece.DevilFruits.Abilities
 {
-    /// <summary>What the abilities of the Mera Mera no Mi share.</summary>
     public static class MeraMera
     {
-        private const float DamagePerLevel = 0.03f;
+        private const float DamagePerLevel = 0.06f;
 
         public static int DamageAt(float baseDamage, int level)
         {
             return Mathf.RoundToInt(baseDamage * (1f + level * DamagePerLevel));
         }
 
-        /// <summary>Stretches a direction to whole steps along its longer axis, so that a line of tiles has no gaps.</summary>
         public static Vector3 StepsAlong(Vector3 direction)
         {
             return direction / Mathf.Max(Mathf.Abs(direction.x), Mathf.Abs(direction.z));
@@ -37,15 +37,20 @@ namespace RimPiece.DevilFruits.Abilities
         public float shake = 1f;
     }
 
-    /// <summary>Base for abilities that burn an area.</summary>
     public abstract class CompAbilityFireArea : CompAbilityFruit
     {
         protected CompPropertiesAbilityFire FireProps => (CompPropertiesAbilityFire)props;
 
         protected abstract List<IntVec3> CellsFor(IntVec3 target);
 
-        /// <summary>Where the fire starts. It reaches the tiles further away a moment later.</summary>
         protected virtual IntVec3 OriginFor(IntVec3 target) => User.Position;
+
+        protected virtual float TilesPerTick => 0.4f;
+        protected virtual bool HasOwnVisuals => false;
+
+        protected virtual void ShowVisuals(IntVec3 target, List<IntVec3> cells)
+        {
+        }
 
         protected override float Use(LocalTargetInfo target)
         {
@@ -53,14 +58,32 @@ namespace RimPiece.DevilFruits.Abilities
             var cells = CellsFor(target.Cell);
             if (cells.Count == 0 || !Fruit.Stamina.TrySpend(Cost)) return 0f;
 
-            // Counted first, because the fire could kill them
             var xp = cells.SelectMany(cell => cell.GetThingList(map)).OfType<Pawn>().Distinct()
                 .Sum(pawn => FruitUtility.XpFor(User, pawn));
 
-            GenExplosion.DoExplosion(OriginFor(target.Cell), map, 0f, DamageDefOf.Flame, User, MeraMera.DamageAt(FireProps.damage, Fruit.Level),
-                FireProps.armorPenetration, ignoredThings: new List<Thing> { User }, chanceToStartFire: FireProps.fireChance,
-                propagationSpeed: 0.6f, screenShakeFactor: FireProps.shake, overrideCells: cells);
+            var origin = OriginFor(target.Cell);
+            ShowVisuals(target.Cell, cells);
+            Strike(origin, cells);
             return Mathf.Min(xp, 100f);
+        }
+
+        protected virtual void Strike(IntVec3 origin, List<IntVec3> cells)
+        {
+            MakeBlast().Explode(origin, User.Map, cells);
+        }
+
+        protected FireBlast MakeBlast()
+        {
+            return new FireBlast
+            {
+                user = User,
+                damage = MeraMera.DamageAt(FireProps.damage, Fruit.Level),
+                armorPenetration = FireProps.armorPenetration,
+                fireChance = FireProps.fireChance,
+                shake = FireProps.shake,
+                tilesPerTick = TilesPerTick,
+                ownEffects = HasOwnVisuals
+            };
         }
 
         public override void DrawEffectPreview(LocalTargetInfo target)
@@ -74,90 +97,235 @@ namespace RimPiece.DevilFruits.Abilities
         }
     }
 
-    /// <summary>A stream of fire from the user, up to three tiles wide. Walls stop it.</summary>
-    public class CompAbilityFireFist : CompAbilityFireArea
+    public abstract class CompAbilityFireShot : CompAbilityFireArea
     {
-        private const float HalfWidth = 1.5f;
+        private const int GatherInterval = 2;
 
-        protected override List<IntVec3> CellsFor(IntVec3 target)
+        protected int Level => Fruit?.Level ?? 0;
+        protected float Range => User.GetStatValue(parent.def.verbProperties.rangeStat);
+        protected override bool HasOwnVisuals => true;
+
+        public override void CompTick()
         {
-            var cells = new List<IntVec3>();
-            var origin = User.Position;
-            if (target == origin) return cells;
+            base.CompTick();
+            if (!parent.Casting || !User.Spawned || Find.TickManager.TicksGame % GatherInterval != 0) return;
 
-            var map = User.Map;
-            var range = parent.def.verbProperties.range;
-            var direction = (target - origin).ToVector3().normalized;
-            foreach (var cell in GenRadial.RadialCellsAround(origin, range, false))
-            {
-                if (!cell.InBounds(map)) continue;
+            var verb = parent.verb;
+            var angle = (verb.CurrentTarget.CenterVector3 - User.DrawPos).AngleFlat();
+            var progress = 1f - Mathf.Clamp01(verb.WarmupTicksLeft / (float)verb.verbProps.warmupTime.SecondsToTicks());
+            Gather(angle, progress);
+        }
 
-                var offset = (cell - origin).ToVector3();
-                var along = Vector3.Dot(offset, direction);
-                if (along <= 0f) continue;
+        protected virtual void Gather(float angle, float progress)
+        {
+            FireEffects.Gather(User.DrawPos + FireEffects.Offset(angle, 0.45f), User.Map, progress, Level);
+        }
 
-                // Narrow at the fist, wide further on
-                var aside = (offset - direction * along).magnitude;
-                if (aside > Mathf.Min(HalfWidth, 0.5f + along * 0.3f)) continue;
-                if (GenSight.LineOfSight(origin, cell, map, skipFirstCell: true)) cells.Add(cell);
-            }
+        protected Vector3 DirectionTo(IntVec3 target) => (target - User.Position).ToVector3().normalized;
 
-            return cells;
+        protected static float Grow(FloatRange range, int level, int unlockLevel = 0)
+        {
+            return range.LerpThroughRange(Mathf.InverseLerp(unlockLevel, LevelTrack.MaxLevel, level));
         }
     }
 
-    /// <summary>A narrow line of fire that opens into a cross at the target. Walls stop it.</summary>
-    public class CompAbilityJujika : CompAbilityFireArea
+    public class CompAbilityFireFist : CompAbilityFireShot
     {
-        private const int ArmLength = 3;
+        private static readonly FloatRange HalfWidthByLevel = new FloatRange(1.5f, 2.5f);
+        private static readonly FloatRange BurstRadiusByLevel = new FloatRange(1.9f, 3.9f);
+
+        protected override float TilesPerTick => 0.34f;
+
+        public static float HalfWidthAt(int level) => Grow(HalfWidthByLevel, level);
+        public static float BurstRadiusAt(int level) => Grow(BurstRadiusByLevel, level);
+
+        protected override void ShowVisuals(IntVec3 target, List<IntVec3> cells)
+        {
+            var path = PathTo(target);
+            if (path.Count == 0) return;
+
+            var direction = DirectionTo(target);
+            var distance = FirePath.LastOpenCell(User.Position, direction, path, User.Map).DistanceTo(User.Position);
+            FireShot.Make<FlyingFireFist>(FruitDefOf.RimPieceFlyingFireFist, direction.AngleFlat(), distance, TilesPerTick, Level)
+                .Launch(User.Position, User.Map, User);
+        }
 
         protected override List<IntVec3> CellsFor(IntVec3 target)
         {
-            var cells = new List<IntVec3>();
-            var origin = User.Position;
-            if (target == origin) return cells;
+            var path = PathTo(target);
+            if (path.Count == 0) return path;
 
             var map = User.Map;
-            var offset = target - origin;
-            var ahead = MeraMera.StepsAlong(offset.ToVector3());
-            var distance = Mathf.Max(Mathf.Abs(offset.x), Mathf.Abs(offset.z));
-
-            AddLine(cells, origin, ahead, distance + ArmLength, map);
-            if (!cells.Contains(target)) return cells;
-
-            var across = new Vector3(-ahead.z, 0f, ahead.x);
-            AddLine(cells, target, across, ArmLength, map);
-            AddLine(cells, target, -across, ArmLength, map);
-            return cells;
+            var center = FirePath.LastOpenCell(User.Position, DirectionTo(target), path, map);
+            var burst = GenRadial.RadialCellsAround(center, BurstRadiusAt(Level), true)
+                .Where(cell => cell.InBounds(map) && cell != User.Position && GenSight.LineOfSight(center, cell, map, skipFirstCell: true));
+            return path.Union(burst).ToList();
         }
 
-        private static void AddLine(List<IntVec3> cells, IntVec3 from, Vector3 step, int length, Map map)
+        private List<IntVec3> PathTo(IntVec3 target)
         {
-            for (var i = 1; i <= length; i++)
-            {
-                var cell = MeraMera.StepFrom(from, step, i);
-                if (!cell.CanBeSeenOver(map)) return;
-                cells.Add(cell);
-            }
+            if (target == User.Position) return new List<IntVec3>();
+
+            var halfWidth = HalfWidthAt(Level);
+            return FirePath.Cells(User.Position, DirectionTo(target), Range, along => Mathf.Min(halfWidth, 0.5f + along * 0.3f), User.Map);
+        }
+
+        public override string ExtraTooltipPart()
+        {
+            return $"{base.ExtraTooltipPart()}\nRange: {Range:0} tiles\nWidth: {HalfWidthAt(Level) * 2f:0.#} tiles\nExplosion radius: {BurstRadiusAt(Level):0.#} tiles";
         }
     }
 
-    /// <summary>A large explosion of fire at the target.</summary>
-    public class CompAbilityFlameEmperor : CompAbilityFireArea
+    public class CompAbilityJujika : CompAbilityFireShot
     {
-        private const float Radius = 5.9f;
+        private const float PathHalfWidth = 0.6f;
+        private const int UnlockLevel = 12;
+
+        private static readonly FloatRange HalfWidthByLevel = new FloatRange(0.6f, 1.5f);
+        private static readonly FloatRange ArmLengthByLevel = new FloatRange(3f, 6f);
+
+        protected override float TilesPerTick => 0.45f;
+
+        public static float HalfWidthAt(int level) => Grow(HalfWidthByLevel, level, UnlockLevel);
+        public static float ArmLengthAt(int level) => Grow(ArmLengthByLevel, level, UnlockLevel);
+
+        protected override void Gather(float angle, float progress)
+        {
+            base.Gather(angle, progress);
+            FireEffects.GatherCross(User.DrawPos + FireEffects.Offset(angle, 0.6f), User.Map, angle, progress);
+        }
+
+        protected override void ShowVisuals(IntVec3 target, List<IntVec3> cells)
+        {
+            var center = CenterFor(target, PathTo(target));
+            var angle = DirectionTo(target).AngleFlat();
+            var cross = FireShot.Make<FlyingFireCross>(FruitDefOf.RimPieceFlyingFireCross, angle, center.DistanceTo(User.Position), TilesPerTick, Level);
+            for (var arm = 0; arm < 4; arm++)
+            {
+                var direction = FireEffects.Offset(angle + arm * 90f, 1f);
+                var end = FirePath.LastOpenCell(center, direction, ArmCells(center, direction), User.Map);
+                cross.armLengths.Add(end.DistanceTo(center) + 0.5f);
+            }
+
+            cross.Launch(User.Position, User.Map, User);
+        }
+
+        protected override List<IntVec3> CellsFor(IntVec3 target)
+        {
+            var cells = PathTo(target);
+            if (cells.Count == 0) return cells;
+
+            var center = CenterFor(target, cells);
+            var angle = DirectionTo(target).AngleFlat();
+            var cross = Enumerable.Range(0, 4).SelectMany(arm => ArmCells(center, FireEffects.Offset(angle + arm * 90f, 1f)));
+            return cells.Union(cross).Where(cell => cell != User.Position).ToList();
+        }
+
+        public override string ExtraTooltipPart()
+        {
+            return $"{base.ExtraTooltipPart()}\nRange: {Range:0} tiles\nCross: arms {ArmLengthAt(Level):0.#} tiles long and {HalfWidthAt(Level) * 2f:0.#} wide";
+        }
+
+        private List<IntVec3> PathTo(IntVec3 target)
+        {
+            if (target == User.Position) return new List<IntVec3>();
+
+            return FirePath.Cells(User.Position, DirectionTo(target), target.DistanceTo(User.Position) + 0.1f, _ => PathHalfWidth, User.Map);
+        }
+
+        private IntVec3 CenterFor(IntVec3 target, List<IntVec3> path)
+        {
+            return FirePath.LastOpenCell(User.Position, DirectionTo(target), path, User.Map);
+        }
+
+        private List<IntVec3> ArmCells(IntVec3 center, Vector3 direction)
+        {
+            var halfWidth = HalfWidthAt(Level);
+            var length = ArmLengthAt(Level);
+            var reach = Mathf.Sqrt(length * length + halfWidth * halfWidth);
+            return FirePath.Cells(center, direction, reach, along => along <= length + 0.1f ? halfWidth : -1f, User.Map);
+        }
+    }
+
+    public class CompAbilityFlameEmperor : CompAbilityFireShot
+    {
+        private const float ThrowSpeed = 0.4f;
+        private const int UnlockLevel = 15;
+
+        private static readonly FloatRange RadiusByLevel = new FloatRange(5.9f, 8.9f);
+
+        protected override float TilesPerTick => 0.6f;
+
+        public static float RadiusAt(int level) => Grow(RadiusByLevel, level, UnlockLevel);
+        public static float HeldSizeAt(int level) => RadiusAt(level) * 0.6f;
+        public static float HeldHeightAt(int level) => HeldSizeAt(level) * 0.5f + 1f;
+
+        public static List<IntVec3> CellsAround(IntVec3 center, float radius, Map map)
+        {
+            return GenRadial.RadialCellsAround(center, radius, true)
+                .Where(cell => cell.InBounds(map) && GenSight.LineOfSight(center, cell, map, skipFirstCell: true)).ToList();
+        }
 
         protected override IntVec3 OriginFor(IntVec3 target) => target;
 
-        protected override List<IntVec3> CellsFor(IntVec3 target)
+        protected override List<IntVec3> CellsFor(IntVec3 target) => CellsAround(target, RadiusAt(Level), User.Map);
+
+        protected override void Gather(float angle, float progress)
         {
-            var map = User.Map;
-            return GenRadial.RadialCellsAround(target, Radius, true)
-                .Where(cell => cell.InBounds(map) && GenSight.LineOfSight(target, cell, map, skipFirstCell: true)).ToList();
+            FireEffects.GatherSun(User.DrawPos, User.Map, HeldHeightAt(Level), HeldSizeAt(Level), progress, Level);
+        }
+
+        protected override void Strike(IntVec3 origin, List<IntVec3> cells)
+        {
+            var offset = (origin - User.Position).ToVector3();
+            var sun = FireShot.Make<FlyingFlameEmperor>(FruitDefOf.RimPieceFlyingFlameEmperor, offset.AngleFlat(), offset.magnitude, ThrowSpeed, Level);
+            sun.blast = MakeBlast();
+            sun.Launch(User.Position, User.Map);
+        }
+
+        public override string ExtraTooltipPart()
+        {
+            return $"{base.ExtraTooltipPart()}\nRange: {Range:0} tiles\nExplosion radius: {RadiusAt(Level):0.#} tiles";
         }
     }
 
-    /// <summary>Sends fireflies to the enemies around the target. They do no harm until Hidaruma.</summary>
+    public class CompAbilityHibashira : CompAbilityFireArea
+    {
+        private const int UnlockLevel = 3;
+
+        private static readonly FloatRange RadiusByLevel = new FloatRange(1.5f, 2.9f);
+
+        private int Level => Fruit?.Level ?? 0;
+        protected override float TilesPerTick => 0.5f;
+        protected override bool HasOwnVisuals => true;
+
+        public static float RadiusAt(int level)
+        {
+            return RadiusByLevel.LerpThroughRange(Mathf.InverseLerp(UnlockLevel, LevelTrack.MaxLevel, level));
+        }
+
+        protected override List<IntVec3> CellsFor(IntVec3 target)
+        {
+            return CompAbilityFlameEmperor.CellsAround(User.Position, RadiusAt(Level), User.Map).Where(cell => cell != User.Position).ToList();
+        }
+
+        protected override void ShowVisuals(IntVec3 target, List<IntVec3> cells)
+        {
+            GenSpawn.Spawn(FireShot.Make<FirePillar>(FruitDefOf.RimPieceFirePillar, 0f, 0f, 1f, Level), User.Position, User.Map);
+        }
+
+        public override void OnGizmoUpdate()
+        {
+            base.OnGizmoUpdate();
+            if (User.Spawned) GenDraw.DrawFieldEdges(CellsFor(User.Position));
+        }
+
+        public override string ExtraTooltipPart()
+        {
+            return $"{base.ExtraTooltipPart()}\nRadius: {RadiusAt(Level):0.#} tiles";
+        }
+    }
+
     public class CompAbilityHotarubi : CompAbilityFruit
     {
         private const float Radius = 4.9f;
@@ -170,7 +338,6 @@ namespace RimPiece.DevilFruits.Abilities
 
             foreach (var enemy in enemies)
             {
-                // Replaced instead of added again, so the time starts over
                 var old = HediffFireflies.On(enemy);
                 if (old != null) enemy.health.RemoveHediff(old);
 
@@ -186,7 +353,6 @@ namespace RimPiece.DevilFruits.Abilities
                 .Where(pawn => CanFollow(pawn, center)).ToList();
         }
 
-        // Someone who isn't an enemy, such as a wild animal, has to be the target itself
         private bool CanFollow(Pawn pawn, IntVec3 center)
         {
             if (pawn == User || pawn.Dead || pawn.Position.Fogged(pawn.Map) || pawn.IsPsychologicallyInvisible()) return false;
@@ -215,7 +381,6 @@ namespace RimPiece.DevilFruits.Abilities
         public int hits = 1;
     }
 
-    /// <summary>Makes all of the user's fireflies strike at once, wherever they are on the map.</summary>
     public class CompAbilityHidaruma : CompAbilityFruit
     {
         private CompPropertiesAbilityHidaruma HidarumaProps => (CompPropertiesAbilityHidaruma)props;
@@ -239,13 +404,12 @@ namespace RimPiece.DevilFruits.Abilities
             var marked = Marked();
             if (marked.Count == 0 || !Fruit.Stamina.TrySpend(Cost)) return 0f;
 
-            // Counted first, because the fire could kill them
             var xp = marked.Sum(pawn => FruitUtility.XpFor(User, pawn));
             var damage = MeraMera.DamageAt(HidarumaProps.damage, Fruit.Level);
             foreach (var pawn in marked)
             {
                 pawn.health.RemoveHediff(HediffFireflies.On(pawn));
-                FleckMaker.Static(pawn.DrawPos, pawn.Map, FleckDefOf.ExplosionFlash, 5f);
+                GenSpawn.Spawn(FireShot.Make<FireflyBurst>(FruitDefOf.RimPieceFireflyBurst, 0f, 0f, 1f, Fruit.Level), pawn.Position, pawn.Map);
                 for (var i = 0; i < HidarumaProps.hits && !pawn.Dead; i++)
                 {
                     pawn.TakeDamage(new DamageInfo(DamageDefOf.Flame, damage, HidarumaProps.armorPenetration, -1f, User));
@@ -267,7 +431,6 @@ namespace RimPiece.DevilFruits.Abilities
         public ThingDef projectile;
     }
 
-    /// <summary>Shoots one bullet of fire, which gives the XP when it hits.</summary>
     public class CompAbilityFireGun : CompAbilityFruit
     {
         protected override float Use(LocalTargetInfo target)
@@ -304,7 +467,6 @@ namespace RimPiece.DevilFruits.Abilities
         }
     }
 
-    /// <summary>Raises a line of flames across the way to the target.</summary>
     public class CompAbilityFireWall : CompAbilityFruit
     {
         private const int HalfLength = 3;
@@ -316,7 +478,6 @@ namespace RimPiece.DevilFruits.Abilities
 
             foreach (var cell in cells)
             {
-                // Two fires never share a tile
                 foreach (var fire in cell.GetThingList(User.Map).OfType<Fire>().Where(fire => fire.parent == null).ToList()) fire.Destroy();
 
                 var flames = (WallFlames)ThingMaker.MakeThing(FruitDefOf.RimPieceWallFlames);
@@ -324,7 +485,6 @@ namespace RimPiece.DevilFruits.Abilities
                 GenSpawn.Spawn(flames, cell, User.Map);
             }
 
-            // The flames give XP when they burn someone
             return 0f;
         }
 
@@ -339,7 +499,6 @@ namespace RimPiece.DevilFruits.Abilities
             var cells = new List<IntVec3>();
             for (var side = -1; side <= 1; side += 2)
             {
-                // From the middle outwards, so that a wall in the way ends the line
                 for (var i = side < 0 ? 0 : 1; i <= HalfLength; i++)
                 {
                     var cell = MeraMera.StepFrom(target, across, i * side);
@@ -370,10 +529,6 @@ namespace RimPiece.DevilFruits.Abilities
         }
     }
 
-    /// <summary>
-    /// One tile of the wall of fire. It is a kind of Fire, so that pawns avoid it and firefoam puts it out,
-    /// but it needs nothing to burn and goes out by itself.
-    /// </summary>
     public class WallFlames : Fire
     {
         public const int Lifetime = 900;

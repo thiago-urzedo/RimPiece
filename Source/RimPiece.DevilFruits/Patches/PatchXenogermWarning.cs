@@ -5,7 +5,6 @@ using Verse;
 
 namespace RimPiece.DevilFruits.Patches
 {
-    /// <summary>Warns before a xenogerm that would give someone a second fruit. The game's own confirmation comes after it.</summary>
     [HarmonyPatch(typeof(Xenogerm), nameof(Xenogerm.SetTargetPawn))]
     public static class PatchXenogermWarning
     {

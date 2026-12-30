@@ -7,17 +7,11 @@ using Verse;
 
 namespace RimPiece.DevilFruits.Zoan
 {
-    /// <summary>
-    /// Switches the pawn to one of its Zoan forms. The pawn is always in exactly one, so changing to a form ends the other.
-    /// Without a hediff in its ToggleExtension, it is the human form.
-    /// A click starts the change, which takes a moment. The pawn can move and fight meanwhile.
-    /// </summary>
     public class AbilityForm : AbilityToggle
     {
         private const float LeastStamina = 10f;
         private const int ChangeTicks = 60;
 
-        // Above 0 while the pawn is changing to this form
         private int _ticksLeft;
         private Effecter _progressBar;
 
@@ -50,7 +44,6 @@ namespace RimPiece.DevilFruits.Zoan
                    ?? (FruitUtility.FruitOf(pawn).Stamina.Current < LeastStamina ? $"Not enough fruit stamina: needs {LeastStamina:F0}" : null);
         }
 
-        /// <summary>Starts the change. A second click cancels it, and a click on the current form returns to human.</summary>
         public override void Toggle()
         {
             var form = Active ? HumanForm : this;
@@ -58,7 +51,6 @@ namespace RimPiece.DevilFruits.Zoan
 
             var wasChanging = form.Changing;
 
-            // Only one change at a time
             foreach (var other in Forms) other.StopChange();
             if (!wasChanging && !form.Active && form.CanCast.Accepted) form._ticksLeft = ChangeTicks;
         }
@@ -78,7 +70,6 @@ namespace RimPiece.DevilFruits.Zoan
             base.AbilityTick();
             if (!Changing) return;
 
-            // Things can happen during the change, such as falling into water
             if (Active || !CanCast.Accepted)
             {
                 StopChange();

@@ -4,7 +4,6 @@ using Verse;
 
 namespace RimPiece.DevilFruits.Hediffs
 {
-    /// <summary>The small fireballs of Hotarubi that float around an enemy.</summary>
     public class HediffFireflies : HediffWithComps
     {
         private const int GlowInterval = 8;
@@ -29,7 +28,6 @@ namespace RimPiece.DevilFruits.Hediffs
             if (!position.ShouldSpawnMotesAt(pawn.Map)) return;
 
             var firefly = FleckMaker.GetDataStatic(position, pawn.Map, FruitDefOf.RimPieceFirefly, Rand.Range(0.25f, 0.4f));
-            // Sideways, so that they seem to circle around the pawn
             firefly.velocityAngle = angle + 90f;
             firefly.velocitySpeed = 0.4f;
             pawn.Map.flecks.CreateFleck(firefly);

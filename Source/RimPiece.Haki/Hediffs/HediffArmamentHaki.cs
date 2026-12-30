@@ -4,7 +4,6 @@ using RimPiece.Haki.Components;
 
 namespace RimPiece.Haki.Hediffs
 {
-    /// <summary>Present while the Hardening toggle is on.</summary>
     public class HediffArmamentHaki : HediffWithComps
     {
         public override UnityEngine.Color LabelColor => UnityEngine.Color.cyan;

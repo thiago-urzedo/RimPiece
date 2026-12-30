@@ -14,7 +14,6 @@ namespace RimPiece.Haki.Components
         private const float LessonXpPerLevelAhead = 800f;
         private const int MaxLevelsPerLesson = 2;
 
-        // Rolled once per human, the first time they appear on a map
         private const float ConquerorChance = 0.003f;
         
         private readonly LevelTrack _armament = new LevelTrack();
@@ -58,7 +57,6 @@ namespace RimPiece.Haki.Components
         public float ObservationXp => _observation.Xp;
         public float ObservationMaxXp => _observation.MaxXp;
 
-        // Read live, not remembered, so gaining or losing the trait or gene during play counts right away
         public bool IsHakiUser => parent is Pawn p && p.story != null && p.story.traits.HasTrait(HakiUserTrait);
         public bool IsConqueror => parent is Pawn p && p.genes != null && p.genes.HasActiveGene(ConqGeneDef);
 
@@ -98,10 +96,8 @@ namespace RimPiece.Haki.Components
             }
         }
 
-        /// <summary>What a lesson teaches, in each Haki the teacher is better at.</summary>
         public void LearnFrom(CompHaki teacher)
         {
-            // Added directly, because the limits in GainArmamentXp and GainObservationXp are meant for single hits
             AddArmamentXp(LessonXp(ArmamentLevel, ArmamentXp, teacher.ArmamentLevel));
             AddObservationXp(LessonXp(ObservationLevel, ObservationXp, teacher.ObservationLevel));
         }
@@ -111,7 +107,6 @@ namespace RimPiece.Haki.Components
             var ahead = teacherLevel - level;
             if (ahead <= 0) return 0f;
 
-            // Never more than 2 levels at once, and never past the teacher
             var limit = -xp;
             for (var i = 0; i < Mathf.Min(ahead, MaxLevelsPerLesson); i++) limit += LevelTrack.XpToNextLevel(level + i);
 
@@ -292,6 +287,13 @@ namespace RimPiece.Haki.Components
                     }
                 };
                 
+                yield return new Command_Action
+                {
+                    defaultLabel = "[DEV] Reset signature move",
+                    icon = TexCommand.Attack,
+                    action = ResetSignature
+                };
+
                 yield return new Command_Action
                 {
                     defaultLabel = "[DEV] Reset Haki",

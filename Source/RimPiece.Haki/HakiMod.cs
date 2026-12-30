@@ -14,6 +14,7 @@ namespace RimPiece.Haki
             var harmony = new Harmony("com.urzedo.rimpiece.haki");
             harmony.PatchAll(Assembly.GetExecutingAssembly());
             HakiHits.Check = PatchDamage.CarriesHaki;
+            HakiHits.Strike = PatchMeleeStrike.Strike;
         }
     }
 }

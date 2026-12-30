@@ -6,10 +6,8 @@ using Verse;
 
 namespace RimPiece.Haki.Components
 {
-    // Stamina, and which abilities the pawn can spend it on.
     public partial class CompHaki
     {
-        // Per second
         private const float ArmamentDrain = 1f;
         private const float FocusDrain = 5f;
         private const float InfusionDrain = 2.5f;
@@ -17,7 +15,6 @@ namespace RimPiece.Haki.Components
 
         private EnergyPool _stamina;
 
-        /// <summary>Null for pawns without Haki.</summary>
         public EnergyPool Stamina
         {
             get
@@ -27,7 +24,6 @@ namespace RimPiece.Haki.Components
             }
         }
 
-        /// <summary>Gives and takes abilities, so they always match the pawn's trait, gene and levels.</summary>
         private void UpdateAbilities(Pawn p, bool announceAwakening = true)
         {
             if (p.abilities == null) return;
@@ -42,9 +38,9 @@ namespace RimPiece.Haki.Components
                 "has awakened Conqueror's Haki!");
             PowerUtility.UpdateAbility(p, HakiDefOf.RimPieceInfusionToggle, conqueror && ConquerorLevel >= InfusionLevel,
                 "mastered Conqueror's Infusion!");
+            UpdateSignature(p, conqueror);
         }
 
-        /// <summary>Drains stamina while a toggle is on, and refills it otherwise. Runs once a second.</summary>
         private void ManageEnergy(Pawn p)
         {
             var hediffSet = p.health.hediffSet;
@@ -61,7 +57,6 @@ namespace RimPiece.Haki.Components
 
             var isPlayer = p.Faction != null && p.Faction.IsPlayer;
 
-            // Only the player drafts pawns; enemies go through UpdateEnemyPowers
             if (!p.Drafted && isPlayer) TurnOffToggles(p);
 
             if (Stamina.TrySpend(drain)) return;

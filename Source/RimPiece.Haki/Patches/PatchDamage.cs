@@ -5,13 +5,10 @@ using RimPiece.Haki.Components;
 
 namespace RimPiece.Haki.Patches
 {
-    /// <summary>
-    /// Applies Armament Haki and Conqueror's Infusion to a hit. It has to happen here, at the start of TakeDamage:
-    /// later steps only get a copy of the hit, so changing it there does nothing.
-    /// </summary>
     [HarmonyPatch(typeof(Thing), nameof(Thing.TakeDamage))]
     public static class PatchDamage
     {
+        // Must stay on TakeDamage: later steps only get a copy of the hit, so changing it there does nothing
         public static void Prefix(Thing __instance, ref DamageInfo dinfo)
         {
             if (dinfo.Def == null || !dinfo.Def.harmsHealth || dinfo.Amount <= 0f || __instance.Destroyed) return;
@@ -21,7 +18,6 @@ namespace RimPiece.Haki.Patches
             if (attacker == __instance) attacker = null;
             if (victim == null && attacker == null) return;
 
-            // Surgery and executions are not attacks
             if (dinfo.Def == DamageDefOf.SurgicalCut || dinfo.Def.execution) return;
             if (victim != null && (victim.Dead || !dinfo.Def.ExternalViolenceFor(victim))) return;
 
@@ -44,11 +40,11 @@ namespace RimPiece.Haki.Patches
             return kind != HitKind.Other && attackerHaki != null && (attackerHaki.IsHardened || attackerHaki.IsInfused);
         }
 
-        /// <summary>Whether the attacker's Haki is in this hit. Other modules ask this through Core's HakiHits.</summary>
         public static bool CarriesHaki(DamageInfo dinfo, Thing victim)
         {
             var attacker = dinfo.Instigator as Pawn;
             if (attacker == null || attacker == victim) return false;
+            if (HakiStrike.IsStriking(attacker, victim)) return true;
             return IsEmpowered(KindOf(dinfo, attacker, victim), attacker.GetComp<CompHaki>());
         }
 

@@ -5,7 +5,6 @@ using Verse;
 
 namespace RimPiece.DevilFruits.Patches
 {
-    /// <summary>Animals that ate a dango can learn to guard and attack, even kinds that normally learn nothing.</summary>
     [HarmonyPatch(typeof(TrainableUtility), nameof(TrainableUtility.GetTrainability))]
     public static class PatchDangoTrainability
     {
@@ -16,7 +15,6 @@ namespace RimPiece.DevilFruits.Patches
         }
     }
 
-    /// <summary>The fruit user can be the master of their dango animals without the Animals skill for it.</summary>
     [HarmonyPatch(typeof(TrainableUtility), nameof(TrainableUtility.CanBeMaster))]
     public static class PatchDangoMaster
     {

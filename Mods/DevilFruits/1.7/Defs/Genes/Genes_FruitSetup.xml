@@ -6,12 +6,9 @@
         <displayPriorityInXenotype>789</displayPriorityInXenotype>
     </GeneCategoryDef>
 
-    <!-- Every fruit gene uses this, and adds a FruitGeneExtension -->
     <GeneDef Name="RimPieceFruitGene" Abstract="True">
-        <iconPath>UI/Icons/fruit</iconPath>
         <displayCategory>RimPieceDevilFruits</displayCategory>
         <geneClass>RimPiece.DevilFruits.Genes.GeneDevilFruit</geneClass>
-        <!-- Never in the random genepacks of traders and quests -->
         <canGenerateInGeneSet>false</canGenerateInGeneSet>
         <biostatCpx>3</biostatCpx>
         <biostatMet>0</biostatMet>

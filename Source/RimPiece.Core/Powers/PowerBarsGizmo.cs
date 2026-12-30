@@ -5,7 +5,6 @@ using Verse;
 
 namespace RimPiece.Core.Powers
 {
-    /// <summary>One paper card next to the ability buttons, with a labelled energy bar for each power the pawn has.</summary>
     public class PowerBarsGizmo : Gizmo
     {
         private const float Width = 172f;
@@ -15,7 +14,6 @@ namespace RimPiece.Core.Powers
 
         public PowerBarsGizmo()
         {
-            // Before the buttons, like the base game's own bars
             Order = -100f;
         }
 
@@ -41,7 +39,6 @@ namespace RimPiece.Core.Powers
         {
             Poster.Hover(row, power.PowerBarTooltip);
 
-            // The label's line, then the bar with the numbers in it
             var labelHeight = single ? 20f : 14f;
             var barHeight = single ? 22f : 16f;
             var gap = single ? 4f : 1f;

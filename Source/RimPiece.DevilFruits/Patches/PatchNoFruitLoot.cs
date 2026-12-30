@@ -7,9 +7,6 @@ using Verse;
 
 namespace RimPiece.DevilFruits.Patches
 {
-    /// <summary>
-    /// Keeps fruits out of the game's random loot, such as in ancient shrines, until it is decided how they appear in the world.
-    /// </summary>
     [HarmonyPatch(typeof(ThingSetMakerUtility), nameof(ThingSetMakerUtility.GetAllowedThingDefs))]
     public static class PatchNoFruitLoot
     {
@@ -24,7 +21,6 @@ namespace RimPiece.DevilFruits.Patches
         }
     }
 
-    /// <summary>The same for the list of all possible loot, from which the game also picks random food.</summary>
     [HarmonyPatch(typeof(ThingSetMakerUtility), nameof(ThingSetMakerUtility.CanGenerate))]
     public static class PatchNoFruitFood
     {

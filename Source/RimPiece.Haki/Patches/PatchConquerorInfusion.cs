@@ -4,11 +4,9 @@ using RimPiece.Haki.Components;
 
 namespace RimPiece.Haki.Patches
 {
-    /// <summary>Hits infused with Conqueror's Haki also wear down the victim's will and can knock out pawns nearby.</summary>
     [HarmonyPatch(typeof(Thing), nameof(Thing.TakeDamage))]
     public static class PatchConquerorInfusion
     {
-        // The hit could kill the victim, so remember where they were
         public static void Prefix(Thing __instance, out TargetInfo __state)
         {
             __state = __instance is Pawn ? new TargetInfo(__instance.Position, __instance.Map, true) : TargetInfo.Invalid;
@@ -27,7 +25,10 @@ namespace RimPiece.Haki.Patches
 
             haki.CrushWill(victim, kind);
             // One melee strike can deal damage more than once, so PatchMeleeStrike does this for those
-            if (kind != HitKind.Melee) haki.KnockOutNearby(__state.Cell, __state.Map, kind);
+            if (kind == HitKind.Melee) return;
+
+            haki.ThrowStrike(__state.Cell.ToVector3Shifted(), __state.Map, kind);
+            haki.KnockOutNearby(__state.Cell, __state.Map, kind);
         }
     }
 }

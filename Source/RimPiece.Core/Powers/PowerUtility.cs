@@ -7,7 +7,6 @@ namespace RimPiece.Core.Powers
 {
     public static class PowerUtility
     {
-        /// <summary>Every power the pawn has right now, in display order.</summary>
         public static List<IPower> PowersOf(Pawn pawn)
         {
             var powers = new List<IPower>();
@@ -30,7 +29,6 @@ namespace RimPiece.Core.Powers
             return powers;
         }
 
-        /// <summary>Gives or takes an ability, so that the pawn has it exactly when it is wanted. The announcement can be null.</summary>
         public static void UpdateAbility(Pawn p, AbilityDef def, bool wanted, string announcement)
         {
             if (p.abilities == null) return;

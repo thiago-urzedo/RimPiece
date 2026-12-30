@@ -6,7 +6,6 @@ using RimPiece.Haki.Components;
 
 namespace RimPiece.Haki.Patches
 {
-    /// <summary>Marks the damage of a hardened or infused pawn's melee strike as such, and adds what follows a strike that landed.</summary>
     [HarmonyPatch(typeof(Verb_MeleeAttackDamage), "ApplyMeleeDamageToTarget")]
     public static class PatchMeleeStrike
     {
@@ -19,21 +18,42 @@ namespace RimPiece.Haki.Patches
 
         public static bool IsStriking(Pawn attacker, Thing victim) => _attacker == attacker && _victim == victim;
 
+        public static void Strike(Pawn attacker, Thing victim, DamageInfo dinfo)
+        {
+            try
+            {
+                Begin(attacker, victim);
+                End(victim, victim.TakeDamage(dinfo));
+            }
+            finally
+            {
+                Clear();
+            }
+        }
+
         public static void Prefix(Verb __instance, LocalTargetInfo target)
         {
-            var attacker = __instance.CasterPawn;
+            Begin(__instance.CasterPawn, target.Thing);
+        }
+
+        public static void Postfix(LocalTargetInfo target, DamageWorker.DamageResult __result)
+        {
+            End(target.Thing, __result);
+        }
+
+        private static void Begin(Pawn attacker, Thing target)
+        {
             var haki = attacker?.GetComp<CompHaki>();
             if (haki == null || (!haki.IsHardened && !haki.IsInfused)) return;
 
             _attacker = attacker;
-            _victim = target.Thing;
-            // The strike could destroy the victim, so remember where it was
+            _victim = target;
             _place = new TargetInfo(_victim.Position, _victim.Map);
             _drawPos = _victim.DrawPos;
-            IsRyuo = haki.IsHardened && target.Thing is Pawn victim && haki.TryRyuo(victim.GetComp<CompHaki>());
+            IsRyuo = haki.IsHardened && target is Pawn victim && haki.TryRyuo(victim.GetComp<CompHaki>());
         }
 
-        public static void Postfix(LocalTargetInfo target, DamageWorker.DamageResult __result)
+        private static void End(Thing target, DamageWorker.DamageResult result)
         {
             if (_attacker == null) return;
 
@@ -45,11 +65,11 @@ namespace RimPiece.Haki.Patches
 
             if (haki.IsInfused)
             {
-                haki.ThrowStrike(_drawPos, place.Map, PatchMeleeClash.IsClash);
-                if (target.Thing is Pawn) haki.KnockOutNearby(place.Cell, place.Map, HitKind.Melee);
+                if (!PatchMeleeClash.IsClash) haki.ThrowStrike(_drawPos, place.Map, HitKind.Melee);
+                if (target is Pawn) haki.KnockOutNearby(place.Cell, place.Map, HitKind.Melee);
             }
 
-            if (haki.IsHardened && target.Thing is Pawn victim) haki.AfterStrike(victim, __result?.totalDamageDealt ?? 0f, ryuo);
+            if (haki.IsHardened && target is Pawn victim) haki.AfterStrike(victim, result?.totalDamageDealt ?? 0f, ryuo);
         }
 
         public static Exception Finalizer(Exception __exception)

@@ -3,10 +3,6 @@ using Verse;
 
 namespace RimPiece.DevilFruits.Hediffs
 {
-    /// <summary>
-    /// On an animal that ate a Kibi Dango. When its time runs out the animal stays for good or leaves.
-    /// If its master dies first, it goes berserk instead.
-    /// </summary>
     public class HediffKibiDango : HediffWithComps
     {
         private const float StayChance = 0.5f;
@@ -19,18 +15,14 @@ namespace RimPiece.DevilFruits.Hediffs
         private bool _masterDied;
         private bool _trained;
 
-        // Something else may have taken the animal in the meantime, such as a trader
         private bool StillOurs => !pawn.Dead && pawn.Faction != null && pawn.Faction.IsPlayer;
 
         public override void PostTickInterval(int delta)
         {
             base.PostTickInterval(delta);
-            // Off the map, there is nothing to attack yet
             if (!pawn.Spawned || !pawn.IsHashIntervalTick(250, delta)) return;
 
-            // The game may forget a pawn that has been dead for long
             if (master == null || master.Dead) GoBerserk();
-            // Animals fed before every animal could be trained
             else if (!_trained && StillOurs) Train();
         }
 
@@ -79,7 +71,6 @@ namespace RimPiece.DevilFruits.Hediffs
                 Messages.Message($"{pawn.LabelShortCap} has grown attached to {master?.LabelShort ?? "the colony"} and is now permanently tamed!",
                     pawn, MessageTypeDefOf.PositiveEvent);
 
-                // Keeps its training, and bonds unless the master can't bond, such as a psychopath
                 pawn.health.AddHediff(FruitDefOf.RimPieceKibiDangoLoyalty);
                 if (master != null && !master.Dead) RelationsUtility.TryDevelopBondRelation(master, pawn, BondChance);
                 return;

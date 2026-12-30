@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-    <!-- Changes to a Zoan form. Its ToggleExtension names the form's hediff; without one it is the human form. -->
     <AbilityDef Name="RimPieceZoanFormAbility" ParentName="RimPieceToggleAbility" Abstract="True">
         <abilityClass>RimPiece.DevilFruits.Zoan.AbilityForm</abilityClass>
         <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
         <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     </AbilityDef>
 
-    <!-- The way back to human form. The same for every Zoan, which only gives it a defName. -->
     <AbilityDef Name="RimPieceZoanHumanAbility" ParentName="RimPieceZoanFormAbility" Abstract="True">
         <label>Human form</label>
         <description>Return to human form. Stamina only recovers in this form.</description>
@@ -25,7 +23,7 @@
 
     <AbilityDef ParentName="RimPieceZoanFormAbility">
         <defName>RimPieceLeopardBigHybridAbility</defName>
-        <label>Big hybrid form</label>
+        <label>Strong hybrid form</label>
         <description>Turn half leopard and huge: much stronger blows and less damage taken. From level 10, wounds close quickly. Uses 1 stamina per second.</description>
         <iconPath>UI/RimPiece/LeopardBigHybrid</iconPath>
         <displayOrder>11</displayOrder>
@@ -54,7 +52,7 @@
     <AbilityDef ParentName="RimPieceZoanFormAbility">
         <defName>RimPieceLeopardLeanHybridAbility</defName>
         <label>Lean hybrid form</label>
-        <description>Turn half leopard, slim and quick: fast attacks, fast feet and good dodging, with weaker blows than the big form. Wounds close quickly. Uses 1.5 stamina per second.</description>
+        <description>Turn half leopard, slim and quick: fast attacks, fast feet and good dodging, with weaker blows than the strong form. Wounds close quickly. Uses 1.5 stamina per second.</description>
         <iconPath>UI/RimPiece/LeopardLeanHybrid</iconPath>
         <displayOrder>13</displayOrder>
         <modExtensions>

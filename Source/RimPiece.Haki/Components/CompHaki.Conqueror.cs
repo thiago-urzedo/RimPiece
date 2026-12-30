@@ -1,4 +1,5 @@
 using System.Linq;
+using RimPiece.Haki.Effects;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -6,7 +7,6 @@ using Verse.Sound;
 
 namespace RimPiece.Haki.Components
 {
-    // Conqueror's Haki. It can't be trained: it grows with the pawn's other Haki, so it has no XP of its own.
     public partial class CompHaki
     {
         public const int PressureLevel = 12;
@@ -16,11 +16,9 @@ namespace RimPiece.Haki.Components
         public const float PressureRadius = 15f;
         public const float PressureCostFraction = 1f / 3f;
 
-        // How strong a will is, for pawns without Haki: combat power divided by this, or their best fighting skill
         private const float CombatPowerPerWill = 6f;
 
         private const float MaxFaintChance = 0.9f;
-        // From ControlLevel on, friends can faint too, but less often and for half as long as enemies
         private const float FriendFaintFactor = 1f / 3f;
         private const float FriendFaintDurationFactor = 0.5f;
         private const float OutburstChance = 0.2f;
@@ -31,7 +29,6 @@ namespace RimPiece.Haki.Components
         private const float InfusionDamageBonus = 0.5f;
         private const float InfusionPenetration = 0.5f;
         private const float InfusionStunChance = 0.10f;
-        // Share of the usual faint chance that each infused hit has on everyone close to the impact
         private const float InfusionFaintFactor = 0.08f;
         private const float InfusionFaintRadius = 2f;
         private const float InfusionFaintRadiusPerLevel = 0.2f;
@@ -62,7 +59,6 @@ namespace RimPiece.Haki.Components
             return will;
         }
 
-        /// <summary>King's Pressure, as used on purpose.</summary>
         public void ReleasePressure()
         {
             ReleasePressure(ConquerorLevel, ConquerorLevel >= ControlLevel);
@@ -73,7 +69,7 @@ namespace RimPiece.Haki.Components
             var user = (Pawn)parent;
             if (!user.Spawned) return;
 
-            ThrowShockwave(user);
+            ConquerorPressure.Spawn(user, PressureRadius, Mathf.RoundToInt(will));
 
             var victims = user.Map.mapPawns.AllPawnsSpawned
                 .Where(other => other != user && !other.Dead && !other.Downed && other.RaceProps.IsFlesh
@@ -82,7 +78,6 @@ namespace RimPiece.Haki.Components
 
             foreach (var victim in victims)
             {
-                // What happened to an earlier victim can change a later one
                 if (victim.Dead || victim.Downed || !victim.Spawned) continue;
 
                 var gap = will - WillOf(victim);
@@ -93,13 +88,11 @@ namespace RimPiece.Haki.Components
             }
         }
 
-        // Wild creatures belong to nobody, so nothing holds the pressure back from them
         private static bool IsFriend(Pawn user, Pawn victim)
         {
             return victim.Faction != null && !victim.HostileTo(user);
         }
 
-        // No damage is dealt, so friends and visitors never take it as an attack
         private static void PressFriend(Pawn victim, float gap, bool controlled)
         {
             var isHakiUser = victim.GetComp<CompHaki>()?.IsHakiUser == true;
@@ -183,7 +176,6 @@ namespace RimPiece.Haki.Components
             if (gap <= 0f) user.stances?.stunner?.StunFor(ClashStunTicks, rival);
         }
 
-        /// <summary>Weakens a will to at least this severity.</summary>
         private static void Overwhelm(Pawn victim, float severity)
         {
             var hediff = victim.health.hediffSet.GetFirstHediffOfDef(HakiDefOf.RimPieceOverwhelmed);
@@ -198,7 +190,6 @@ namespace RimPiece.Haki.Components
             victim.health.AddHediff(hediff);
         }
 
-        /// <summary>Each infused hit wears down the victim's will a little more.</summary>
         public void CrushWill(Pawn victim, HitKind kind)
         {
             if (victim.Dead || !victim.RaceProps.IsFlesh || victim.IsMutant || victim.IsEntity) return;
@@ -212,30 +203,27 @@ namespace RimPiece.Haki.Components
             else AddOverwhelmed(victim, severity);
         }
 
-        /// <summary>Lightning on whatever an infused melee strike landed on, unless the clash already shows it.</summary>
-        public void ThrowStrike(Vector3 position, Map map, bool clash)
+        public void ThrowStrike(Vector3 position, Map map, HitKind kind)
         {
-            if (clash) return;
+            if (map == null) return;
+
+            var cell = position.ToIntVec3();
+            if (kind != HitKind.Melee && cell.InBounds(map) && cell.GetFirstThing<ConquerorStrike>(map) != null) return;
 
             var growth = Mathf.InverseLerp(InfusionLevel, MaxLevel * 2, ConquerorLevel);
-            ThrowEffect(HakiDefOf.RimPieceConquerorStrike, position, map, Mathf.Lerp(2.5f, 6.5f, growth));
+            var radius = Mathf.Lerp(2.1f, 3.4f, growth) * (kind == HitKind.Melee ? 1f : 0.65f);
+            ConquerorStrike.Spawn(position, map, radius, (position - parent.DrawPos).AngleFlat());
         }
 
-        /// <summary>Lightning between two Conquerors. The stronger they are together, the bigger it gets.</summary>
         public static void ThrowClash(Pawn attacker, Pawn rival)
         {
             if (!attacker.Spawned || !rival.Spawned) return;
 
             var levels = (attacker.GetComp<CompHaki>()?.ConquerorLevel ?? 0) + (rival.GetComp<CompHaki>()?.ConquerorLevel ?? 0);
-            var size = Mathf.Lerp(6f, 18f, Mathf.InverseLerp(PressureLevel * 2, MaxLevel * 4, levels));
-            var middle = (attacker.DrawPos + rival.DrawPos) / 2f;
-
-            ThrowEffect(HakiDefOf.RimPieceConquerorClash, middle, attacker.Map, size);
-            ThrowEffect(HakiDefOf.RimPieceConquerorFlash, middle, attacker.Map, size * 0.3f);
-            if (attacker.Map == Find.CurrentMap) Find.CameraDriver.shaker.DoShake(0.04f);
+            var radius = Mathf.Lerp(3f, 9f, Mathf.InverseLerp(PressureLevel * 2, MaxLevel * 4, levels));
+            ConquerorClash.Spawn((attacker.DrawPos + rival.DrawPos) / 2f, attacker.Map, radius);
         }
 
-        /// <summary>The will behind an infused hit can knock out weak-willed pawns close to the impact.</summary>
         public void KnockOutNearby(IntVec3 center, Map map, HitKind kind)
         {
             if (map == null) return;
@@ -257,7 +245,6 @@ namespace RimPiece.Haki.Components
             }
         }
 
-        /// <summary>Untrained Conquerors can burst out without meaning to when an enemy brings them down.</summary>
         private void TryOutburst()
         {
             if (!IsConqueror || ConquerorLevel >= PressureLevel) return;
@@ -281,30 +268,11 @@ namespace RimPiece.Haki.Components
                 p.HostileTo(Faction.OfPlayer) ? MessageTypeDefOf.ThreatSmall : MessageTypeDefOf.PositiveEvent, historical: false);
         }
 
-        /// <summary>Whether an enemy Conqueror should let it out now: against a group, or when hurt.</summary>
         private bool PressureIsWorthIt(Pawn p)
         {
             var foes = p.Map.mapPawns.AllPawnsSpawned.Count(other =>
                 !other.Downed && other.RaceProps.IsFlesh && other.Position.InHorDistOf(p.Position, PressureRadius) && other.HostileTo(p));
             return foes >= 2 || (foes == 1 && p.health.summaryHealth.SummaryHealthPercent < 0.6f);
-        }
-
-        private static void ThrowShockwave(Pawn source)
-        {
-            if (!source.Spawned) return;
-
-            ThrowEffect(HakiDefOf.RimPieceConquerorShockwave, source.DrawPos, source.Map, 1f);
-            if (source.Map == Find.CurrentMap) Find.CameraDriver.shaker.DoShake(0.1f);
-        }
-
-        // Turned at random, so no two of them look the same
-        private static void ThrowEffect(FleckDef def, Vector3 position, Map map, float size)
-        {
-            if (map == null || !position.ShouldSpawnMotesAt(map)) return;
-
-            var effect = FleckMaker.GetDataStatic(position, map, def, size);
-            effect.rotation = Rand.Range(0f, 360f);
-            map.flecks.CreateFleck(effect);
         }
 
         private static void ThrowPressureText(Pawn victim, string text, Color color)
@@ -339,6 +307,7 @@ namespace RimPiece.Haki.Components
         {
             Scribe_Values.Look(ref _outburst, "outburst", false);
             Scribe_Values.Look(ref _lastOutburstTick, "lastOutburstTick", -999999);
+            ExposeSignature();
         }
     }
 }

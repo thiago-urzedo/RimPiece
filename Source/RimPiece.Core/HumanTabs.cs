@@ -4,7 +4,6 @@ using Verse;
 
 namespace RimPiece.Core
 {
-    /// <summary>Lets any module add its own tab to the human inspect pane.</summary>
     public static class HumanTabs
     {
         public static void Add<T>() where T : InspectTabBase

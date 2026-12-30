@@ -6,7 +6,6 @@ using Verse;
 
 namespace RimPiece.Haki.Components
 {
-    // Observation Haki. The senses are always on and free; stamina is only spent when they save the pawn from a hit.
     public partial class CompHaki
     {
         public const int EvasionLevel = 6;
@@ -21,14 +20,12 @@ namespace RimPiece.Haki.Components
         private const float DullSensesFactor = 0.5f;
         private const float VitalSaveCost = 15f;
 
-        // Longer than the one second between scans, so a sensed enemy stays revealed while in range
         private const int RevealTicks = 90;
         private const int AlertCooldownTicks = GenDate.TicksPerDay;
 
         private static readonly AccessTools.FieldRef<HediffComp_Invisibility, int> LastDisrupted =
             AccessTools.FieldRefAccess<HediffComp_Invisibility, int>("lastDisrupted");
 
-        // Shared, so several Haki users don't all announce the same enemy
         private static readonly Dictionary<Pawn, int> LastAlertTick = new Dictionary<Pawn, int>();
         private static Game _alertGame;
 
@@ -36,7 +33,6 @@ namespace RimPiece.Haki.Components
 
         public bool IsFocused => parent is Pawn p && p.health.hediffSet.HasHediff(HakiDefOf.RimPieceObservationHaki);
 
-        /// <summary>How well the senses work right now: 1 normally, less when asleep or in a mental break, 0 when off.</summary>
         public float Awareness
         {
             get
@@ -51,7 +47,6 @@ namespace RimPiece.Haki.Components
             }
         }
 
-        /// <summary>Added to the melee dodge stat, which counts in points: 1 point is worth 1 Melee level.</summary>
         public float GetDodgePoints()
         {
             var points = (float)ObservationLevel;
@@ -59,7 +54,6 @@ namespace RimPiece.Haki.Components
             return points * Awareness;
         }
 
-        /// <summary>Added to melee hit chance and shooting accuracy: 1 point is worth 1 Melee or Shooting level.</summary>
         public float GetAccuracyPoints()
         {
             var points = ObservationLevel * AccuracyPointsPerLevel;
@@ -103,7 +97,6 @@ namespace RimPiece.Haki.Components
             return Mathf.Min(chance, MaxEvasionChance) * Awareness;
         }
 
-        /// <summary>Rolls to evade a projectile or a blast, paying the stamina if it works.</summary>
         public bool TryEvade(float chance, float damage, Thing instigator)
         {
             if (!Rand.Chance(chance) || !TrySpendStamina(Mathf.Clamp(damage * 0.5f, 5f, 30f))) return false;
@@ -113,7 +106,6 @@ namespace RimPiece.Haki.Components
             return true;
         }
 
-        /// <summary>Rolls to turn a hit to the brain or heart into a hit to the torso.</summary>
         public bool TrySaveVitals(DamageInfo dinfo)
         {
             if (!Rand.Chance(GetVitalSaveChance()) || !TrySpendStamina(VitalSaveCost)) return false;
@@ -132,7 +124,6 @@ namespace RimPiece.Haki.Components
             return true;
         }
 
-        /// <summary>Only real enemies teach anything, so colonists can't train on each other or on their own traps.</summary>
         public void GainXpFromThreat(float amount, Thing threat)
         {
             if (threat != null && parent.HostileTo(threat)) GainObservationXp(amount);
@@ -148,7 +139,6 @@ namespace RimPiece.Haki.Components
             if (parent.Spawned) MoteMaker.ThrowText(parent.DrawPos, parent.Map, text, Color.cyan);
         }
 
-        /// <summary>Keeps the Health tab entries on Haki users only.</summary>
         private void UpdateInfoHediffs(Pawn p)
         {
             UpdateInfoHediff(p, HakiDefOf.RimPieceArmamentMastery, IsHakiUser);
@@ -163,7 +153,6 @@ namespace RimPiece.Haki.Components
             else if (!wanted && hediff != null) p.health.RemoveHediff(hediff);
         }
 
-        /// <summary>Finds hostiles the player can't see, and forces invisible ones into view. Runs once a second.</summary>
         private void SensePresences(Pawn p)
         {
             _hiddenPresences.Clear();

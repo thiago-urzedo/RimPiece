@@ -8,10 +8,8 @@ using Verse;
 
 namespace RimPiece.DevilFruits.Abilities
 {
-    /// <summary>The rules of Kibi Dango, shared by the single dango and the Feast.</summary>
     public static class KibiDango
     {
-        // Calming manhunters comes with the dango itself, so it isn't in the gene's ability list
         public const int CalmLevel = 5;
 
         private const float MinCost = 20f;
@@ -20,7 +18,6 @@ namespace RimPiece.DevilFruits.Abilities
         private const float BaseDays = 10f;
         private const float DaysPerLevel = 0.05f;
 
-        /// <summary>Stronger animals need more stamina, so the strongest wait until the user has levelled up.</summary>
         public static float CostFor(Pawn animal)
         {
             return Mathf.Max(MinCost, animal.kindDef.combatPower * CostPerPower);
@@ -48,7 +45,6 @@ namespace RimPiece.DevilFruits.Abilities
             return animal.health.hediffSet.GetFirstHediffOfDef(FruitDefOf.RimPieceKibiDangoControl) as HediffKibiDango;
         }
 
-        /// <summary>A dango lets any animal learn to guard and attack, also after it decided to stay.</summary>
         public static bool MadeSmarter(Pawn animal)
         {
             var hediffs = animal?.health?.hediffSet;
@@ -56,7 +52,6 @@ namespace RimPiece.DevilFruits.Abilities
                                        || hediffs.HasHediff(FruitDefOf.RimPieceKibiDangoLoyalty));
         }
 
-        /// <summary>Why this pawn can't be given a dango, or null when it can. Stamina is checked separately.</summary>
         public static string WhyNot(GeneDevilFruit fruit, Pawn animal)
         {
             if (animal == null || animal.Dead || !animal.RaceProps.Animal) return "Must target an animal";
@@ -66,7 +61,6 @@ namespace RimPiece.DevilFruits.Abilities
             return null;
         }
 
-        /// <summary>Puts the animal under the user's control and returns the XP for it.</summary>
         public static float Feed(GeneDevilFruit fruit, Pawn animal)
         {
             var user = fruit.pawn;
@@ -75,7 +69,6 @@ namespace RimPiece.DevilFruits.Abilities
             if (animal.InMentalState) animal.MentalState.RecoverFromState();
             InteractionWorker_RecruitAttempt.DoRecruit(user, animal);
 
-            // Before the training, because the dango is what makes the animal able to learn it
             var control = (HediffKibiDango)animal.health.AddHediff(FruitDefOf.RimPieceKibiDangoControl);
             control.master = user;
             control.Train();
@@ -88,7 +81,6 @@ namespace RimPiece.DevilFruits.Abilities
         }
     }
 
-    /// <summary>Feeds one animal.</summary>
     public class CompAbilityKibiDango : CompAbilityFruit
     {
         public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
@@ -133,7 +125,6 @@ namespace RimPiece.DevilFruits.Abilities
         }
     }
 
-    /// <summary>Feeds every animal around the target, each for less stamina than a single dango.</summary>
     public class CompAbilityKibiFeast : CompAbilityFruit
     {
         private const float Radius = 5.9f;
@@ -144,7 +135,6 @@ namespace RimPiece.DevilFruits.Abilities
             var xp = 0f;
             foreach (var animal in Eligible(target.Cell))
             {
-                // Checked one by one, because each fed animal uses up a place and stamina
                 if (KibiDango.WhyNot(Fruit, animal) != null) continue;
                 if (!Fruit.Stamina.TrySpend(KibiDango.CostFor(animal) * CostFactor)) continue;
                 xp += KibiDango.Feed(Fruit, animal);
@@ -178,7 +168,6 @@ namespace RimPiece.DevilFruits.Abilities
         }
     }
 
-    /// <summary>Makes the user's dango animals fight harder for a while.</summary>
     public class CompAbilityKibiRally : CompAbilityFruit
     {
         private const float XpPerAnimal = 20f;
@@ -197,7 +186,6 @@ namespace RimPiece.DevilFruits.Abilities
 
             foreach (var animal in animals)
             {
-                // Replaced instead of added again, so the time starts over
                 var old = animal.health.hediffSet.GetFirstHediffOfDef(FruitDefOf.RimPieceKibiRally);
                 if (old != null) animal.health.RemoveHediff(old);
 
@@ -205,7 +193,6 @@ namespace RimPiece.DevilFruits.Abilities
                 FleckMaker.ThrowMicroSparks(animal.DrawPos, animal.Map);
             }
 
-            // Only a real fight teaches anything
             return GenHostility.AnyHostileActiveThreatToPlayer(User.Map) ? animals.Count * XpPerAnimal : 0f;
         }
     }

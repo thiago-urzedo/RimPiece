@@ -16,7 +16,6 @@ namespace RimPiece.Haki.Patches
             if (__instance == null || __instance.Destroyed) return true;
             if (!(hitThing is Pawn pawn) || pawn.Dead) return true;
 
-            // Blasts are handled when they damage the pawn, see PatchBlastEvasion
             if (__instance.def.projectile.explosionRadius > 0f) return true;
 
             var haki = pawn.GetComp<CompHaki>();

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <SoundDef>
+        <defName>RimPieceSoundFireGather</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>3</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Clip">
+                        <clipPath>Fire/Gather</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>70</volumeRange>
+                <pitchRange>0.94~1.06</pitchRange>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <SoundDef>
+        <defName>RimPieceSoundFistLaunch</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>3</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Clip">
+                        <clipPath>Fire/FistLaunch</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>70</volumeRange>
+                <pitchRange>0.94~1.06</pitchRange>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <SoundDef>
+        <defName>RimPieceSoundCrossLaunch</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>3</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Clip">
+                        <clipPath>Fire/CrossLaunch</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>70</volumeRange>
+                <pitchRange>0.94~1.06</pitchRange>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <SoundDef>
+        <defName>RimPieceSoundFirePass</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>3</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Clip">
+                        <clipPath>Fire/Pass</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>70</volumeRange>
+                <pitchRange>0.94~1.06</pitchRange>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <SoundDef>
+        <defName>RimPieceSoundFireHit</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>3</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Clip">
+                        <clipPath>Fire/Hit</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>70</volumeRange>
+                <pitchRange>0.94~1.06</pitchRange>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <SoundDef>
+        <defName>RimPieceSoundFireBurning</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>3</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Clip">
+                        <clipPath>Fire/Burning</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>70</volumeRange>
+                <pitchRange>0.94~1.06</pitchRange>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <SoundDef>
+        <defName>RimPieceSoundSunGather</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>3</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Clip">
+                        <clipPath>Fire/SunGather</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>70</volumeRange>
+                <pitchRange>0.94~1.06</pitchRange>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <SoundDef>
+        <defName>RimPieceSoundSunPass</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>3</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Clip">
+                        <clipPath>Fire/SunPass</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>70</volumeRange>
+                <pitchRange>0.94~1.06</pitchRange>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <SoundDef>
+        <defName>RimPieceSoundSunHit</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>3</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Clip">
+                        <clipPath>Fire/SunHit</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>70</volumeRange>
+                <pitchRange>0.94~1.06</pitchRange>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <SoundDef>
+        <defName>RimPieceSoundPillar</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>3</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Clip">
+                        <clipPath>Fire/Pillar</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>70</volumeRange>
+                <pitchRange>0.94~1.06</pitchRange>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <SoundDef>
+        <defName>RimPieceSoundFireflyPop</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>3</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Clip">
+                        <clipPath>Fire/FireflyPop</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>70</volumeRange>
+                <pitchRange>0.94~1.06</pitchRange>
+            </li>
+        </subSounds>
+    </SoundDef>
+</Defs>

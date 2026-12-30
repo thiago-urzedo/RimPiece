@@ -14,7 +14,6 @@ namespace RimPiece.Core.Abilities
         }
     }
 
-    /// <summary>The ability can't be used while the pawn has any of the listed hediffs.</summary>
     public class CompAbilityBlockedByHediff : AbilityComp
     {
         public override bool CanCast => BlockingHediff() == null;

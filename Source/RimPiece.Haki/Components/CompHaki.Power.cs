@@ -6,7 +6,6 @@ using Verse;
 
 namespace RimPiece.Haki.Components
 {
-    // How Haki appears in Core's shared bar panel and RimPiece tab.
     public partial class CompHaki : IPower
     {
         private static readonly Color StaminaColor = new Color(0.75f, 0.08f, 0.08f);

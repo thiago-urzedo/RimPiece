@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-    <!-- A Zoan form. Its stats are for the level that unlocks it, and perLevel is added for every level after that. -->
     <HediffDef Name="RimPieceZoanForm" Abstract="True">
         <hediffClass>RimPiece.DevilFruits.Zoan.HediffZoanForm</hediffClass>
         <defaultLabelColor>(0.95, 0.75, 0.35)</defaultLabelColor>
@@ -10,7 +9,7 @@
 
     <HediffDef ParentName="RimPieceZoanForm">
         <defName>RimPieceLeopardBigHybrid</defName>
-        <label>leopard hybrid (big)</label>
+        <label>leopard hybrid (strong)</label>
         <description>Half person, half leopard, and huge. Hits very hard and takes less damage.</description>
         <renderNodeProperties>
             <li>
@@ -69,17 +68,17 @@
                 <bodyType>Hulk</bodyType>
                 <fromLevel>0</fromLevel>
                 <staminaPerSecond>1</staminaPerSecond>
-                <healPerSecond>0.15</healPerSecond>
+                <healPerSecond>0.2</healPerSecond>
                 <healFromLevel>10</healFromLevel>
                 <factors>
                     <li>
                         <stat>MeleeDamageFactor</stat>
-                        <value>1.6</value>
+                        <value>1.8</value>
                         <perLevel>0.04</perLevel>
                     </li>
                     <li>
                         <stat>IncomingDamageFactor</stat>
-                        <value>0.75</value>
+                        <value>0.7</value>
                         <perLevel>-0.015</perLevel>
                     </li>
                 </factors>
@@ -148,34 +147,34 @@
                 <bodyType>Thin</bodyType>
                 <fromLevel>15</fromLevel>
                 <staminaPerSecond>1.5</staminaPerSecond>
-                <healPerSecond>0.15</healPerSecond>
+                <healPerSecond>0.2</healPerSecond>
                 <healFromLevel>10</healFromLevel>
                 <factors>
                     <li>
                         <stat>MeleeDamageFactor</stat>
-                        <value>1.4</value>
+                        <value>1.55</value>
                         <perLevel>0.04</perLevel>
                     </li>
                     <li>
                         <stat>MeleeCooldownFactor</stat>
-                        <value>0.7</value>
+                        <value>0.65</value>
                         <perLevel>-0.01</perLevel>
                     </li>
                     <li>
                         <stat>IncomingDamageFactor</stat>
-                        <value>0.85</value>
+                        <value>0.8</value>
                         <perLevel>-0.01</perLevel>
                     </li>
                 </factors>
                 <offsets>
                     <li>
                         <stat>MoveSpeed</stat>
-                        <value>1.8</value>
+                        <value>2.1</value>
                         <perLevel>0.1</perLevel>
                     </li>
                     <li>
                         <stat>MeleeDodgeChance</stat>
-                        <value>15</value>
+                        <value>18</value>
                         <perLevel>1</perLevel>
                     </li>
                 </offsets>
@@ -219,19 +218,19 @@
                 <factors>
                     <li>
                         <stat>MeleeDamageFactor</stat>
-                        <value>1</value>
+                        <value>1.15</value>
                         <perLevel>0.04</perLevel>
                     </li>
                 </factors>
                 <offsets>
                     <li>
                         <stat>MoveSpeed</stat>
-                        <value>3</value>
+                        <value>3.3</value>
                         <perLevel>0.1</perLevel>
                     </li>
                     <li>
                         <stat>MeleeDodgeChance</stat>
-                        <value>5</value>
+                        <value>7</value>
                         <perLevel>0.5</perLevel>
                     </li>
                 </offsets>
@@ -245,11 +244,12 @@
         <description>The awakened power of the fruit. Better than every other form at once and heals very fast, but it burns through stamina, and the user is exhausted when that runs out.</description>
         <renderNodeProperties>
             <li>
-                <workerClass>PawnRenderNodeWorker_Body</workerClass>
+                <nodeClass>RimPiece.DevilFruits.Zoan.PawnRenderNodeFlames</nodeClass>
+                <workerClass>RimPiece.DevilFruits.Zoan.PawnRenderNodeWorkerFlames</workerClass>
                 <texPath>Things/Zoan/Leopard/AwakenedTail</texPath>
                 <parentTagDef>Body</parentTagDef>
                 <shaderTypeDef>Transparent</shaderTypeDef>
-                <overrideMeshSize>(1.5, 1.5)</overrideMeshSize>
+                <overrideMeshSize>(1.96875, 1.96875)</overrideMeshSize>
                 <drawData>
                     <defaultData>
                         <layer>-4</layer>
@@ -266,33 +266,6 @@
                     </dataEast>
                     <dataWest>
                         <offset>(0.69, 0, -0.315)</offset>
-                    </dataWest>
-                </drawData>
-            </li>
-            <li>
-                <workerClass>PawnRenderNodeWorker_Body</workerClass>
-                <texPath>Things/Zoan/Leopard/AwakenedMane</texPath>
-                <parentTagDef>Body</parentTagDef>
-                <shaderTypeDef>Transparent</shaderTypeDef>
-                <overrideMeshSize>(1.5, 1.5)</overrideMeshSize>
-                <drawData>
-                    <defaultData>
-                        <layer>-3</layer>
-                    </defaultData>
-                    <dataSouth>
-                        <offset>(0, 0, 0.3)</offset>
-                    </dataSouth>
-                    <dataNorth>
-                        <offset>(0, 0, 0.195)</offset>
-                        <layer>64</layer>
-                    </dataNorth>
-                    <dataEast>
-                        <offset>(0.045, 0, 0.337)</offset>
-                        <layer>64</layer>
-                    </dataEast>
-                    <dataWest>
-                        <offset>(-0.045, 0, 0.337)</offset>
-                        <layer>64</layer>
                     </dataWest>
                 </drawData>
             </li>
@@ -319,9 +292,9 @@
                     </dataWest>
                 </drawData>
             </li>
-            <!-- The ribbon goes from behind the head to around the waist, so it is in front of the body but behind the face -->
             <li>
-                <workerClass>PawnRenderNodeWorker_Body</workerClass>
+                <nodeClass>RimPiece.DevilFruits.Zoan.PawnRenderNodeFlames</nodeClass>
+                <workerClass>RimPiece.DevilFruits.Zoan.PawnRenderNodeWorkerFlames</workerClass>
                 <texPath>Things/Zoan/Leopard/AwakenedRibbon</texPath>
                 <parentTagDef>Body</parentTagDef>
                 <shaderTypeDef>Transparent</shaderTypeDef>
@@ -368,40 +341,48 @@
                 <bodyPath>Things/Zoan/Leopard/Awakened</bodyPath>
                 <headPath>Things/Zoan/Leopard/AwakenedHead</headPath>
                 <scale>1.45</scale>
-                <hidesHair>true</hidesHair>
                 <bodyType>Male</bodyType>
                 <fromLevel>20</fromLevel>
                 <staminaPerSecond>8</staminaPerSecond>
-                <healPerSecond>1</healPerSecond>
+                <healPerSecond>1.25</healPerSecond>
                 <healFromLevel>20</healFromLevel>
-                <fleck>RimPieceDarkFlame</fleck>
                 <afterEffect>RimPieceZoanExhaustion</afterEffect>
                 <factors>
                     <li>
                         <stat>MeleeDamageFactor</stat>
-                        <value>2.8</value>
+                        <value>3.1</value>
                     </li>
                     <li>
                         <stat>MeleeCooldownFactor</stat>
-                        <value>0.6</value>
+                        <value>0.55</value>
                     </li>
                     <li>
                         <stat>IncomingDamageFactor</stat>
-                        <value>0.35</value>
+                        <value>0.3</value>
                     </li>
                 </factors>
                 <offsets>
                     <li>
                         <stat>MoveSpeed</stat>
-                        <value>3</value>
+                        <value>3.4</value>
                     </li>
                     <li>
                         <stat>MeleeDodgeChance</stat>
-                        <value>20</value>
+                        <value>25</value>
                     </li>
                 </offsets>
             </li>
         </modExtensions>
+    </HediffDef>
+
+    <HediffDef>
+        <defName>RimPieceZoanRecovery</defName>
+        <label>Zoan recovery</label>
+        <description>The strength of a Zoan fruit closes wounds quickly while its user is transformed.</description>
+        <hediffClass>RimPiece.DevilFruits.Zoan.HediffZoanRecovery</hediffClass>
+        <defaultLabelColor>(0.95, 0.75, 0.35)</defaultLabelColor>
+        <isBad>false</isBad>
+        <everCurableByItem>false</everCurableByItem>
     </HediffDef>
 
     <HediffDef>
@@ -433,7 +414,6 @@
         </stages>
     </HediffDef>
 
-    <!-- What the claws and teeth of a Zoan do: like a scratch, with twice the bleeding -->
     <HediffDef ParentName="InjuryBase">
         <defName>RimPieceMaulWound</defName>
         <label>mauling</label>
@@ -486,17 +466,4 @@
         <combatLogRulesMiss>Maneuver_Scratch_MeleeMiss</combatLogRulesMiss>
         <combatLogRulesDodge>Maneuver_Scratch_MeleeDodge</combatLogRulesDodge>
     </ManeuverDef>
-
-    <FleckDef ParentName="FleckBase_Thrown">
-        <defName>RimPieceDarkFlame</defName>
-        <graphicData>
-            <texPath>Things/Motes/DarkFlame</texPath>
-            <shaderType>Transparent</shaderType>
-        </graphicData>
-        <altitudeLayer>MoteOverhead</altitudeLayer>
-        <fadeInTime>0.1</fadeInTime>
-        <solidTime>0.3</solidTime>
-        <fadeOutTime>0.5</fadeOutTime>
-        <growthRate>-0.3</growthRate>
-    </FleckDef>
 </Defs>

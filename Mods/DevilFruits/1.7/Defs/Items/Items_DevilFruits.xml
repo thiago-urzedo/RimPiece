@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-    <!-- Every fruit uses this, and adds a FruitItemExtension. Only eaten when the player orders it. -->
     <ThingDef Name="RimPieceDevilFruit" ParentName="OrganicProductBase" Abstract="True">
         <thingClass>RimPiece.DevilFruits.Items.DevilFruit</thingClass>
         <graphicData>
@@ -10,7 +9,6 @@
         <thingCategories>
             <li>Artifacts</li>
         </thingCategories>
-        <!-- Traders buy fruits but don't sell them, until it is decided how fruits appear in the world -->
         <tradeability>Sellable</tradeability>
         <statBases>
             <MarketValue>8500</MarketValue>
@@ -30,7 +28,7 @@
     <ThingDef ParentName="RimPieceDevilFruit">
         <defName>RimPieceFruitKibiKibi</defName>
         <label>Kibi Kibi no Mi</label>
-        <description>A mysterious purple fruit shaped like a cluster of dumplings. Eating it grants the power to tame beasts, but curse you with an inability to swim.</description>
+        <description>A round golden fruit made of plump millet grains, each with its own swirl. Eating it grants the power to tame beasts, but curses the eater with an inability to swim.</description>
         <graphicData>
             <texPath>Things/Icons/KibiKibiNoMi</texPath>
         </graphicData>
@@ -58,7 +56,7 @@
     <ThingDef ParentName="RimPieceDevilFruit">
         <defName>RimPieceFruitNekoLeopard</defName>
         <label>Neko Neko no Mi, Model: Leopard</label>
-        <description>A spotted yellow fruit covered in swirls. Eating it lets the body turn into a leopard, fully or halfway, but curses the eater with an inability to swim.</description>
+        <description>A spotted yellow fruit shaped like the head of a leopard, with swirls inside its ears. Eating it lets the body turn into a leopard, fully or halfway, but curses the eater with an inability to swim.</description>
         <graphicData>
             <texPath>Things/Icons/NekoLeopardNoMi</texPath>
         </graphicData>

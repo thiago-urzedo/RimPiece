@@ -9,15 +9,12 @@ namespace RimPiece.Haki.Components
 {
     public enum HitKind
     {
-        // Explosions, fire and anything else Haki can't be put into
         Other,
         Melee,
-        // Bows and thrown weapons, which carry Haki as well as a fist does
         Thrown,
         Gun
     }
 
-    // Armament Haki. A weak guard is always on and free; the Hardening toggle adds the real power, for stamina.
     public partial class CompHaki
     {
         public const int EmissionLevel = 10;
@@ -30,10 +27,8 @@ namespace RimPiece.Haki.Components
         private const float InternalDamageFactor = 0.4f;
         private const int PushStunTicks = 60;
 
-        // Each level of difference in a clash costs the weaker side this much of its bonus
         private const float ClashLossPerLevel = 0.1f;
 
-        // Enemies stop hardening this long after the fight, or when this low on stamina, so they don't exhaust themselves
         private const int CalmDownTicks = 600;
         private const float HardenMinStamina = 20f;
         private const float ReleaseStamina = 5f;
@@ -47,13 +42,11 @@ namespace RimPiece.Haki.Components
         public bool IsHardened =>
             parent is Pawn p && p.health.hediffSet.HasHediff(HakiDefOf.RimPieceArmamentHaki) && IsHakiUser;
 
-        /// <summary>Share of damage the always-on guard stops.</summary>
         public float GetGuardReduction()
         {
             return (0.05f + ArmamentLevel * 0.005f) * Awareness;
         }
 
-        /// <summary>Share of the remaining damage that Hardening stops, on top of its armor.</summary>
         public float GetHardeningReduction()
         {
             return 0.10f + ArmamentLevel * 0.01f;
@@ -94,14 +87,12 @@ namespace RimPiece.Haki.Components
             return ArmamentLevel < RyuoLevel ? 0f : 0.20f + (ArmamentLevel - RyuoLevel) * 0.025f;
         }
 
-        /// <summary>How much of this pawn's Hardening holds against the other's: 1 unless the other is hardened and stronger.</summary>
         public float GetClashStrength(CompHaki other)
         {
             if (other == null || !other.IsHardened) return 1f;
             return Mathf.Clamp01(1f - (other.ArmamentLevel - ArmamentLevel) * ClashLossPerLevel);
         }
 
-        /// <summary>Strengthens a hit this hardened or infused pawn is dealing.</summary>
         public void EmpowerHit(ref DamageInfo dinfo, HitKind kind, bool ryuo, Pawn victim, CompHaki victimHaki)
         {
             var amount = dinfo.Amount;
@@ -119,7 +110,6 @@ namespace RimPiece.Haki.Components
                 var unarmed = dinfo.Weapon == null || !dinfo.Weapon.IsWeapon;
                 if (kind == HitKind.Melee && unarmed) amount += GetUnarmedBonusDamage() * strength;
 
-                // A stronger user's hit also breaks through the armor that Hardening gives
                 if (victimHaki != null && victimHaki.IsHardened)
                 {
                     penetration += victimHaki.GetArmorBonus() * (1f - victimHaki.GetClashStrength(this));
@@ -138,7 +128,6 @@ namespace RimPiece.Haki.Components
             if (ryuo) dinfo.SetIgnoreArmor(true);
         }
 
-        /// <summary>Weakens a hit this pawn is taking.</summary>
         public void GuardHit(ref DamageInfo dinfo, CompHaki attackerHaki)
         {
             var hardened = IsHardened;
@@ -149,13 +138,11 @@ namespace RimPiece.Haki.Components
             dinfo.SetAmount(dinfo.Amount * factor);
         }
 
-        /// <summary>Rolled once per melee strike that lands, before its damage.</summary>
         public bool TryRyuo(CompHaki victimHaki)
         {
             return Rand.Chance(GetRyuoChance() * GetClashStrength(victimHaki)) && TrySpendStamina(RyuoCost);
         }
 
-        /// <summary>What follows a hardened melee strike that landed.</summary>
         public void AfterStrike(Pawn victim, float damageDealt, bool ryuo)
         {
             if (ryuo)
@@ -181,7 +168,7 @@ namespace RimPiece.Haki.Components
             var dinfo = new DamageInfo(DamageDefOf.Blunt, Mathf.Max(2f, damageDealt * InternalDamageFactor), 0f, -1f, parent, organ);
             dinfo.SetIgnoreArmor(true);
             dinfo.SetAllowDamagePropagation(false);
-            victim.TakeDamage(dinfo);
+            HakiStrike.Deal(victim, dinfo);
         }
 
         private void TryPush(Pawn victim)
@@ -193,23 +180,27 @@ namespace RimPiece.Haki.Components
             var step = new IntVec3(Mathf.Clamp(offset.x, -1, 1), 0, Mathf.Clamp(offset.z, -1, 1));
             if (step == IntVec3.Zero || !TrySpendStamina(EmissionCost)) return;
 
-            var destination = victim.Position;
-            for (var i = 0; i < GetEmissionDistance(); i++)
-            {
-                if (!CanBePushedTo(destination, step, victim.Map)) break;
-                destination += step;
-            }
-
-            if (destination != victim.Position)
-            {
-                victim.Position = destination;
-                // Keeping the drawn position makes them slide there instead of jumping
-                victim.Notify_Teleported(endCurrentJob: true, resetTweenedPos: false);
-            }
-
+            Push(victim, step, GetEmissionDistance());
             victim.stances?.stunner?.StunFor(PushStunTicks, attacker, addBattleLog: false);
             FleckMaker.ThrowDustPuff(victim.DrawPos, victim.Map, 1.2f);
             ThrowArmamentText(victim, "Emission!");
+        }
+
+        private static int Push(Pawn victim, IntVec3 step, int distance)
+        {
+            var destination = victim.Position;
+            var pushed = 0;
+            while (pushed < distance && CanBePushedTo(destination, step, victim.Map))
+            {
+                destination += step;
+                pushed++;
+            }
+
+            if (pushed == 0) return 0;
+
+            victim.Position = destination;
+            victim.Notify_Teleported(endCurrentJob: true, resetTweenedPos: false);
+            return pushed;
         }
 
         private static bool CanBePushedTo(IntVec3 from, IntVec3 step, Map map)
@@ -217,11 +208,9 @@ namespace RimPiece.Haki.Components
             var cell = from + step;
             if (!cell.InBounds(map) || !cell.Standable(map) || cell.GetDoor(map) != null || cell.GetFirstPawn(map) != null) return false;
 
-            // Not through the corner between two walls
             return new IntVec3(from.x + step.x, 0, from.z).Walkable(map) && new IntVec3(from.x, 0, from.z + step.z).Walkable(map);
         }
 
-        /// <summary>Only real enemies teach anything, and stronger ones teach more.</summary>
         private void GainArmamentXpFrom(Thing enemy, float amount)
         {
             if (!IsHakiUser || enemy == null || !parent.HostileTo(enemy)) return;
@@ -236,7 +225,6 @@ namespace RimPiece.Haki.Components
             GainArmamentXp(amount);
         }
 
-        /// <summary>Pawns the player doesn't control use their Haki by themselves when a fight starts. Runs once a second.</summary>
         private void UpdateEnemyPowers(Pawn p)
         {
             if (p.Faction != null && p.Faction.IsPlayer) return;
@@ -244,7 +232,11 @@ namespace RimPiece.Haki.Components
             if (InFight(p)) _lastDangerTick = Find.TickManager.TicksGame;
 
             // First, because the toggles would otherwise eat up its cost
-            if (IsConqueror) UseEnemyPressure(p);
+            if (IsConqueror)
+            {
+                UseEnemyPressure(p);
+                UseEnemySignature(p);
+            }
 
             UpdateEnemyToggle(p, HakiDefOf.RimPieceArmamentToggle, HardenMinStamina, ReleaseStamina);
             if (IsConqueror)

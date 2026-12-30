@@ -5,7 +5,6 @@ using Verse;
 
 namespace RimPiece.DevilFruits.Items
 {
-    /// <summary>A Devil Fruit to eat. Which one it is comes from its FruitItemExtension; the gene does everything else.</summary>
     public class DevilFruit : ThingWithComps
     {
         protected override void PostIngested(Pawn ingester)
@@ -20,13 +19,11 @@ namespace RimPiece.DevilFruits.Items
                 return;
             }
 
-            // In the implanted genes, so children don't inherit it
             ingester.genes.AddGene(gene, xenogene: true);
 
             if (ingester.needs?.food != null) ingester.needs.food.CurLevel = ingester.needs.food.MaxLevel;
             ingester.needs?.mood?.thoughts?.memories?.TryGainMemory(FruitDefOf.RimPieceAteDevilFruit);
 
-            // Nothing to draw on while travelling in a caravan
             if (!ingester.Spawned) return;
 
             var type = gene.GetModExtension<FruitGeneExtension>().fruitType;

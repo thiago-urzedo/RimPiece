@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-    <!-- Costs, limits and durations are in KibiDango.cs. The staminaCost of the dango and the Feast is only the least they need. -->
     <AbilityDef ParentName="RimPieceTargetedAbility">
         <defName>RimPieceKibiDangoAbility</defName>
         <label>Kibi Dango</label>

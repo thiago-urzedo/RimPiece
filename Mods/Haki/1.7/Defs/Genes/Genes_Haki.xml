@@ -4,7 +4,7 @@
         <defName>RimPieceConquerorsGene</defName>
         <label>Conqueror's Will</label>
         <description>One in a million. This person possesses the qualities of a king.</description>
-        <iconPath>UI/Icons/conquerorg</iconPath> 
+        <iconPath>UI/RimPiece/ConquerorGene</iconPath>
         <biostatCpx>5</biostatCpx>
         <biostatMet>0</biostatMet>
         <forcedTraits>

@@ -3,28 +3,19 @@ using Verse;
 
 namespace RimPiece.Core.UI
 {
-    /// <summary>
-    /// The poster's own fonts. The game can't load a font file, so each font is a picture of its letters,
-    /// 16 to a row, twice as large as they are normally drawn.
-    /// </summary>
     [StaticConstructorOnStartup]
     public sealed class PosterFont
     {
         private const int PerRow = 16;
 
-        /// <summary>Barlow Bold, for headings.</summary>
         public static readonly PosterFont Large = new PosterFont("LettersLarge", PosterLetters.Large, 36f, 48f, 4f, GameFont.Small);
 
-        /// <summary>Barlow Bold, for levels and names.</summary>
         public static readonly PosterFont Medium = new PosterFont("LettersMedium", PosterLetters.Medium, 28f, 48f, 4f, GameFont.Small);
 
-        /// <summary>Barlow Semi Condensed, for everything small.</summary>
         public static readonly PosterFont Small = new PosterFont("LettersSmall", PosterLetters.Small, 27f, 48f, 4f, GameFont.Tiny);
 
-        // Bona Nova SC Bold with its dark edge, for the pawn's name
         private static readonly PosterFont Name = new PosterFont("LettersName", PosterLetters.Name, 90f, 128f, 12f, GameFont.Medium);
 
-        // In parts of the name font's size
         private const float NameCapHeight = 0.68f;
         private const float NameMiddle = 0.71f;
 
@@ -50,12 +41,10 @@ namespace RimPiece.Core.UI
             return Measure(text, out var width) ? width / 2f : Verse.Text.CalcSize(text).x;
         }
 
-        /// <summary>Draws one line in the current colour, narrower if it doesn't fit.</summary>
         public void Label(Rect rect, string text, TextAnchor anchor = TextAnchor.MiddleLeft)
         {
             if (!Measure(text, out var width))
             {
-                // It has a letter that isn't in the picture, such as a Cyrillic one
                 Poster.GameLabel(rect, text, _fallback, anchor);
                 return;
             }
@@ -65,11 +54,9 @@ namespace RimPiece.Core.UI
                 : anchor == TextAnchor.MiddleCenter ? rect.center.x - width * scale.x / 2f
                 : rect.x;
 
-            // On whole pixels, or the letters get blurry
             DrawLetters(text, Mathf.Round(x), Mathf.Round(rect.center.y - _cell * scale.y / 2f), scale);
         }
 
-        /// <summary>The pawn's name in poster lettering, stretched like on a real poster.</summary>
         public static void PawnName(Rect rect, string text)
         {
             if (!Name.Measure(text, out var width))
@@ -82,7 +69,6 @@ namespace RimPiece.Core.UI
 
             var scale = new Vector2(0f, rect.height / (Name._size * NameCapHeight));
             scale.x = Mathf.Min(scale.y * 1.25f, rect.width / Mathf.Max(width, 1f));
-            // A very long name also gets lower, so that it stays readable
             scale.y = Mathf.Min(scale.y, scale.x * 2f);
 
             GUI.color = Color.white;

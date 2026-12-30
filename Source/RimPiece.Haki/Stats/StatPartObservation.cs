@@ -4,7 +4,6 @@ using RimPiece.Haki.Components;
 
 namespace RimPiece.Haki.Stats
 {
-    /// <summary>For stats that count in points, where 1 point is worth 1 level of the matching skill.</summary>
     public abstract class StatPartObservationPoints : StatPart
     {
         protected abstract float PointsFrom(CompHaki haki);
@@ -32,7 +31,6 @@ namespace RimPiece.Haki.Stats
         protected override float PointsFrom(CompHaki haki) => haki.GetDodgePoints();
     }
 
-    // Used by both melee hit chance and shooting accuracy
     public class StatPartObservationAccuracy : StatPartObservationPoints
     {
         protected override float PointsFrom(CompHaki haki) => haki.GetAccuracyPoints();

@@ -3,24 +3,20 @@ using Verse;
 
 namespace RimPiece.Haki.Components
 {
-    // Colonists without Haki have a small chance to awaken it when an enemy nearly kills them.
     public partial class CompHaki
     {
         private const float DownedAwakenChance = 0.10f;
         private const float BadlyHurtAwakenChance = 0.05f;
         private const float BadlyHurtHealth = 0.6f;
 
-        // One roll a day for being badly hurt, or every further hit would roll again
         private const int BadlyHurtCooldownTicks = GenDate.TicksPerDay;
 
-        // Falling this soon after an enemy's hit counts too, such as from blood loss
         private const int DownedByEnemyTicks = GenDate.TicksPerHour;
 
         private int _lastEnemyHitTick = -999999;
         private int _lastBadlyHurtRollTick = -999999;
         private bool _awakening;
 
-        // Runs before the damage is dealt, so that a hit that downs the pawn is already counted
         public override void PostPreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
         {
             base.PostPreApplyDamage(ref dinfo, out absorbed);
@@ -45,7 +41,6 @@ namespace RimPiece.Haki.Components
             base.Notify_Downed();
             if (!(parent is Pawn p)) return;
 
-            // Put to sleep for surgery after the fight, not beaten
             if (p.health.hediffSet.HasHediff(HediffDefOf.Anesthetic)) return;
 
             TurnOffToggles(p);

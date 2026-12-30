@@ -14,7 +14,6 @@
         <li>
             <packageId>Urzedo.RimPiece</packageId>
             <displayName>Rim Piece - Core</displayName>
-            <!-- Swap for the Steam page once Core is on the Workshop -->
             <downloadUrl>https://github.com/thiago-urzedo/rimpiece</downloadUrl>
         </li>
     </modDependencies>
