@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <GeneDef ParentName="RimPieceFruitGene">
+        <defName>RimPieceGeneNekoLeopard</defName>
+        <label>Neko Neko no Mi, Model: Leopard Power</label>
+        <description>Carries the power of the Neko Neko no Mi, Model: Leopard. The user can turn into a leopard, or into something between leopard and human.</description>
+        <iconPath>Things/Icons/NekoLeopardNoMi</iconPath>
+        <modExtensions>
+            <li Class="RimPiece.DevilFruits.Defs.FruitGeneExtension">
+                <fruitType>Zoan</fruitType>
+                <fruitName>Neko Neko no Mi, Model: Leopard</fruitName>
+                <abilities>
+                    <li>
+                        <ability>RimPieceLeopardHumanAbility</ability>
+                        <level>0</level>
+                    </li>
+                    <li>
+                        <ability>RimPieceLeopardBigHybridAbility</ability>
+                        <level>0</level>
+                    </li>
+                    <li>
+                        <ability>RimPieceLeopardBeastAbility</ability>
+                        <level>0</level>
+                    </li>
+                    <li>
+                        <ability>RimPieceLeopardPounceAbility</ability>
+                        <level>5</level>
+                    </li>
+                    <li>
+                        <ability>RimPieceLeopardLeanHybridAbility</ability>
+                        <level>15</level>
+                    </li>
+                    <li>
+                        <ability>RimPieceLeopardAwakenedAbility</ability>
+                        <level>20</level>
+                    </li>
+                </abilities>
+                <passives>
+                    <li>
+                        <label>Zoan recovery</label>
+                        <description>Wounds close quickly while in a hybrid form, and even faster in the awakened form. The Health tab shows how much.</description>
+                        <level>10</level>
+                        <iconPath>UI/RimPiece/ZoanRecovery</iconPath>
+                        <hediff>RimPieceZoanRecovery</hediff>
+                    </li>
+                </passives>
+            </li>
+        </modExtensions>
+    </GeneDef>
+</Defs>

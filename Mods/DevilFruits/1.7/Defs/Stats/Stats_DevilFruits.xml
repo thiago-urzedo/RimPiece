@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <StatDef>
+        <defName>RimPieceMaxFruit</defName>
+        <label>Max fruit stamina</label>
+        <defaultBaseValue>100</defaultBaseValue>
+        <alwaysHide>true</alwaysHide>
+        <parts>
+            <li Class="RimPiece.DevilFruits.Stats.StatPartFruitLevel">
+                <perLevel>45</perLevel>
+            </li>
+        </parts>
+    </StatDef>
+
+    <StatDef>
+        <defName>RimPieceFireFistRange</defName>
+        <label>Fire Fist range</label>
+        <defaultBaseValue>12.9</defaultBaseValue>
+        <alwaysHide>true</alwaysHide>
+        <parts>
+            <li Class="RimPiece.DevilFruits.Stats.StatPartFruitLevel">
+                <perLevel>0.3</perLevel>
+            </li>
+        </parts>
+    </StatDef>
+
+    <StatDef>
+        <defName>RimPieceJujikaRange</defName>
+        <label>Jujika range</label>
+        <defaultBaseValue>17.9</defaultBaseValue>
+        <alwaysHide>true</alwaysHide>
+        <parts>
+            <li Class="RimPiece.DevilFruits.Stats.StatPartFruitLevel">
+                <perLevel>0.3</perLevel>
+            </li>
+        </parts>
+    </StatDef>
+
+    <StatDef>
+        <defName>RimPieceFlameEmperorRange</defName>
+        <label>Flame Emperor range</label>
+        <defaultBaseValue>24.9</defaultBaseValue>
+        <alwaysHide>true</alwaysHide>
+        <parts>
+            <li Class="RimPiece.DevilFruits.Stats.StatPartFruitLevel">
+                <perLevel>0.3</perLevel>
+            </li>
+        </parts>
+    </StatDef>
+</Defs>

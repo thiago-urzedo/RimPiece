@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <StatDef>
+        <defName>RimPieceMaxHaki</defName>
+        <label>Max Haki</label>
+        <defaultBaseValue>100</defaultBaseValue>
+        <alwaysHide>true</alwaysHide>
+        <parts>
+            <li Class="RimPiece.Haki.Stats.StatHakiEnergyGrowth" />
+        </parts>
+    </StatDef>
+</Defs>

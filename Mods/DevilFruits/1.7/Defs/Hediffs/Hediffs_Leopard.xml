@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <HediffDef Name="RimPieceZoanForm" Abstract="True">
+        <hediffClass>RimPiece.DevilFruits.Zoan.HediffZoanForm</hediffClass>
+        <defaultLabelColor>(0.95, 0.75, 0.35)</defaultLabelColor>
+        <isBad>false</isBad>
+        <everCurableByItem>false</everCurableByItem>
+    </HediffDef>
+
+    <HediffDef ParentName="RimPieceZoanForm">
+        <defName>RimPieceLeopardBigHybrid</defName>
+        <label>leopard hybrid (strong)</label>
+        <description>Half person, half leopard, and huge. Hits very hard and takes less damage.</description>
+        <renderNodeProperties>
+            <li>
+                <workerClass>PawnRenderNodeWorker_Body</workerClass>
+                <texPath>Things/Zoan/Leopard/HybridTail</texPath>
+                <parentTagDef>Body</parentTagDef>
+                <overrideMeshSize>(1.5, 1.5)</overrideMeshSize>
+                <drawData>
+                    <defaultData>
+                        <layer>-4</layer>
+                    </defaultData>
+                    <dataSouth>
+                        <offset>(-0.315, 0, -0.255)</offset>
+                    </dataSouth>
+                    <dataNorth>
+                        <offset>(0.045, 0, -0.255)</offset>
+                        <layer>90</layer>
+                    </dataNorth>
+                    <dataEast>
+                        <offset>(-0.81, 0, -0.36)</offset>
+                    </dataEast>
+                    <dataWest>
+                        <offset>(0.81, 0, -0.36)</offset>
+                    </dataWest>
+                </drawData>
+            </li>
+            <li>
+                <workerClass>PawnRenderNodeWorker</workerClass>
+                <texPath>Things/Zoan/Leopard/HybridEars</texPath>
+                <parentTagDef>Head</parentTagDef>
+                <overrideMeshSize>(1.5, 1.5)</overrideMeshSize>
+                <drawData>
+                    <defaultData>
+                        <layer>66</layer>
+                    </defaultData>
+                    <dataSouth>
+                        <offset>(0, 0, 0)</offset>
+                    </dataSouth>
+                    <dataNorth>
+                        <offset>(0, 0, 0)</offset>
+                    </dataNorth>
+                    <dataEast>
+                        <offset>(0, 0, 0)</offset>
+                    </dataEast>
+                    <dataWest>
+                        <offset>(0, 0, 0)</offset>
+                    </dataWest>
+                </drawData>
+            </li>
+        </renderNodeProperties>
+        <modExtensions>
+            <li Class="RimPiece.DevilFruits.Zoan.ZoanFormExtension">
+                <bodyPath>Things/Zoan/Leopard/BigHybrid</bodyPath>
+                <headPath>Things/Zoan/Leopard/HybridHead</headPath>
+                <scale>1.35</scale>
+                <bodyType>Hulk</bodyType>
+                <fromLevel>0</fromLevel>
+                <staminaPerSecond>1</staminaPerSecond>
+                <healPerSecond>0.2</healPerSecond>
+                <healFromLevel>10</healFromLevel>
+                <factors>
+                    <li>
+                        <stat>MeleeDamageFactor</stat>
+                        <value>1.8</value>
+                        <perLevel>0.04</perLevel>
+                    </li>
+                    <li>
+                        <stat>IncomingDamageFactor</stat>
+                        <value>0.7</value>
+                        <perLevel>-0.015</perLevel>
+                    </li>
+                </factors>
+            </li>
+        </modExtensions>
+    </HediffDef>
+
+    <HediffDef ParentName="RimPieceZoanForm">
+        <defName>RimPieceLeopardLeanHybrid</defName>
+        <label>leopard hybrid (lean)</label>
+        <description>Half person, half leopard, slim and quick. Attacks and moves fast, and dodges well.</description>
+        <renderNodeProperties>
+            <li>
+                <workerClass>PawnRenderNodeWorker_Body</workerClass>
+                <texPath>Things/Zoan/Leopard/HybridTail</texPath>
+                <parentTagDef>Body</parentTagDef>
+                <overrideMeshSize>(1.5, 1.5)</overrideMeshSize>
+                <drawData>
+                    <defaultData>
+                        <layer>-4</layer>
+                    </defaultData>
+                    <dataSouth>
+                        <offset>(-0.105, 0, -0.195)</offset>
+                    </dataSouth>
+                    <dataNorth>
+                        <offset>(0, 0, -0.225)</offset>
+                        <layer>90</layer>
+                    </dataNorth>
+                    <dataEast>
+                        <offset>(-0.645, 0, -0.3)</offset>
+                    </dataEast>
+                    <dataWest>
+                        <offset>(0.645, 0, -0.3)</offset>
+                    </dataWest>
+                </drawData>
+            </li>
+            <li>
+                <workerClass>PawnRenderNodeWorker</workerClass>
+                <texPath>Things/Zoan/Leopard/HybridEars</texPath>
+                <parentTagDef>Head</parentTagDef>
+                <overrideMeshSize>(1.5, 1.5)</overrideMeshSize>
+                <drawData>
+                    <defaultData>
+                        <layer>66</layer>
+                    </defaultData>
+                    <dataSouth>
+                        <offset>(0, 0, 0)</offset>
+                    </dataSouth>
+                    <dataNorth>
+                        <offset>(0, 0, 0)</offset>
+                    </dataNorth>
+                    <dataEast>
+                        <offset>(0, 0, 0)</offset>
+                    </dataEast>
+                    <dataWest>
+                        <offset>(0, 0, 0)</offset>
+                    </dataWest>
+                </drawData>
+            </li>
+        </renderNodeProperties>
+        <modExtensions>
+            <li Class="RimPiece.DevilFruits.Zoan.ZoanFormExtension">
+                <bodyPath>Things/Zoan/Leopard/LeanHybrid</bodyPath>
+                <headPath>Things/Zoan/Leopard/HybridHead</headPath>
+                <scale>1.1</scale>
+                <bodyType>Thin</bodyType>
+                <fromLevel>15</fromLevel>
+                <staminaPerSecond>1.5</staminaPerSecond>
+                <healPerSecond>0.2</healPerSecond>
+                <healFromLevel>10</healFromLevel>
+                <factors>
+                    <li>
+                        <stat>MeleeDamageFactor</stat>
+                        <value>1.55</value>
+                        <perLevel>0.04</perLevel>
+                    </li>
+                    <li>
+                        <stat>MeleeCooldownFactor</stat>
+                        <value>0.65</value>
+                        <perLevel>-0.01</perLevel>
+                    </li>
+                    <li>
+                        <stat>IncomingDamageFactor</stat>
+                        <value>0.8</value>
+                        <perLevel>-0.01</perLevel>
+                    </li>
+                </factors>
+                <offsets>
+                    <li>
+                        <stat>MoveSpeed</stat>
+                        <value>2.1</value>
+                        <perLevel>0.1</perLevel>
+                    </li>
+                    <li>
+                        <stat>MeleeDodgeChance</stat>
+                        <value>18</value>
+                        <perLevel>1</perLevel>
+                    </li>
+                </offsets>
+            </li>
+        </modExtensions>
+    </HediffDef>
+
+    <HediffDef ParentName="RimPieceZoanForm">
+        <defName>RimPieceLeopardBeast</defName>
+        <label>full leopard</label>
+        <description>A complete leopard. The fastest form, with claws and teeth that leave heavily bleeding wounds. It can't work or use weapons.</description>
+        <comps>
+            <li Class="HediffCompProperties_VerbGiver">
+                <tools>
+                    <li>
+                        <label>claws</label>
+                        <capacities>
+                            <li>RimPieceMaul</li>
+                        </capacities>
+                        <power>13</power>
+                        <cooldownTime>1.6</cooldownTime>
+                    </li>
+                    <li>
+                        <label>teeth</label>
+                        <capacities>
+                            <li>RimPieceMaul</li>
+                        </capacities>
+                        <power>16</power>
+                        <cooldownTime>2</cooldownTime>
+                    </li>
+                </tools>
+            </li>
+        </comps>
+        <modExtensions>
+            <li Class="RimPiece.DevilFruits.Zoan.ZoanFormExtension">
+                <bodyPath>Things/Zoan/Leopard/LeopardBeast</bodyPath>
+                <scale>1.53</scale>
+                <beast>true</beast>
+                <fromLevel>0</fromLevel>
+                <staminaPerSecond>0.8</staminaPerSecond>
+                <factors>
+                    <li>
+                        <stat>MeleeDamageFactor</stat>
+                        <value>1.15</value>
+                        <perLevel>0.04</perLevel>
+                    </li>
+                </factors>
+                <offsets>
+                    <li>
+                        <stat>MoveSpeed</stat>
+                        <value>3.3</value>
+                        <perLevel>0.1</perLevel>
+                    </li>
+                    <li>
+                        <stat>MeleeDodgeChance</stat>
+                        <value>7</value>
+                        <perLevel>0.5</perLevel>
+                    </li>
+                </offsets>
+            </li>
+        </modExtensions>
+    </HediffDef>
+
+    <HediffDef ParentName="RimPieceZoanForm">
+        <defName>RimPieceLeopardAwakened</defName>
+        <label>awakened leopard</label>
+        <description>The awakened power of the fruit. Better than every other form at once and heals very fast, but it burns through stamina, and the user is exhausted when that runs out.</description>
+        <renderNodeProperties>
+            <li>
+                <nodeClass>RimPiece.DevilFruits.Zoan.PawnRenderNodeFlames</nodeClass>
+                <workerClass>RimPiece.DevilFruits.Zoan.PawnRenderNodeWorkerFlames</workerClass>
+                <texPath>Things/Zoan/Leopard/AwakenedTail</texPath>
+                <parentTagDef>Body</parentTagDef>
+                <shaderTypeDef>Transparent</shaderTypeDef>
+                <overrideMeshSize>(1.96875, 1.96875)</overrideMeshSize>
+                <drawData>
+                    <defaultData>
+                        <layer>-4</layer>
+                    </defaultData>
+                    <dataSouth>
+                        <offset>(-0.12, 0, -0.255)</offset>
+                    </dataSouth>
+                    <dataNorth>
+                        <offset>(0.015, 0, -0.24)</offset>
+                        <layer>90</layer>
+                    </dataNorth>
+                    <dataEast>
+                        <offset>(-0.69, 0, -0.315)</offset>
+                    </dataEast>
+                    <dataWest>
+                        <offset>(0.69, 0, -0.315)</offset>
+                    </dataWest>
+                </drawData>
+            </li>
+            <li>
+                <workerClass>PawnRenderNodeWorker</workerClass>
+                <texPath>Things/Zoan/Leopard/HybridEars</texPath>
+                <parentTagDef>Head</parentTagDef>
+                <overrideMeshSize>(1.5, 1.5)</overrideMeshSize>
+                <drawData>
+                    <defaultData>
+                        <layer>66</layer>
+                    </defaultData>
+                    <dataSouth>
+                        <offset>(0, 0, 0)</offset>
+                    </dataSouth>
+                    <dataNorth>
+                        <offset>(0, 0, 0)</offset>
+                    </dataNorth>
+                    <dataEast>
+                        <offset>(0, 0, 0)</offset>
+                    </dataEast>
+                    <dataWest>
+                        <offset>(0, 0, 0)</offset>
+                    </dataWest>
+                </drawData>
+            </li>
+            <li>
+                <nodeClass>RimPiece.DevilFruits.Zoan.PawnRenderNodeFlames</nodeClass>
+                <workerClass>RimPiece.DevilFruits.Zoan.PawnRenderNodeWorkerFlames</workerClass>
+                <texPath>Things/Zoan/Leopard/AwakenedRibbon</texPath>
+                <parentTagDef>Body</parentTagDef>
+                <shaderTypeDef>Transparent</shaderTypeDef>
+                <overrideMeshSize>(1.83, 1.83)</overrideMeshSize>
+                <drawData>
+                    <defaultData>
+                        <layer>65</layer>
+                    </defaultData>
+                    <dataSouth>
+                        <offset>(0, 0, 0.105)</offset>
+                        <layer>45</layer>
+                    </dataSouth>
+                    <dataNorth>
+                        <offset>(0, 0, 0.105)</offset>
+                        <layer>89</layer>
+                    </dataNorth>
+                    <dataEast>
+                        <offset>(0, 0, 0.105)</offset>
+                        <layer>65</layer>
+                    </dataEast>
+                    <dataWest>
+                        <offset>(0, 0, 0.105)</offset>
+                        <layer>65</layer>
+                    </dataWest>
+                </drawData>
+            </li>
+        </renderNodeProperties>
+        <comps>
+            <li Class="HediffCompProperties_VerbGiver">
+                <tools>
+                    <li>
+                        <label>claws</label>
+                        <capacities>
+                            <li>RimPieceMaul</li>
+                        </capacities>
+                        <power>15</power>
+                        <cooldownTime>1.6</cooldownTime>
+                    </li>
+                </tools>
+            </li>
+        </comps>
+        <modExtensions>
+            <li Class="RimPiece.DevilFruits.Zoan.ZoanFormExtension">
+                <bodyPath>Things/Zoan/Leopard/Awakened</bodyPath>
+                <headPath>Things/Zoan/Leopard/AwakenedHead</headPath>
+                <scale>1.45</scale>
+                <bodyType>Male</bodyType>
+                <awakened>true</awakened>
+                <fromLevel>20</fromLevel>
+                <staminaPerSecond>8</staminaPerSecond>
+                <healPerSecond>1.25</healPerSecond>
+                <healFromLevel>20</healFromLevel>
+                <afterEffect>RimPieceZoanExhaustion</afterEffect>
+                <factors>
+                    <li>
+                        <stat>MeleeDamageFactor</stat>
+                        <value>3.1</value>
+                    </li>
+                    <li>
+                        <stat>MeleeCooldownFactor</stat>
+                        <value>0.55</value>
+                    </li>
+                    <li>
+                        <stat>IncomingDamageFactor</stat>
+                        <value>0.3</value>
+                    </li>
+                </factors>
+                <offsets>
+                    <li>
+                        <stat>MoveSpeed</stat>
+                        <value>3.4</value>
+                    </li>
+                    <li>
+                        <stat>MeleeDodgeChance</stat>
+                        <value>25</value>
+                    </li>
+                </offsets>
+            </li>
+        </modExtensions>
+    </HediffDef>
+
+    <HediffDef>
+        <defName>RimPieceZoanRecovery</defName>
+        <label>Zoan recovery</label>
+        <description>The strength of a Zoan fruit closes wounds quickly while its user is transformed.</description>
+        <hediffClass>RimPiece.DevilFruits.Zoan.HediffZoanRecovery</hediffClass>
+        <defaultLabelColor>(0.95, 0.75, 0.35)</defaultLabelColor>
+        <isBad>false</isBad>
+        <everCurableByItem>false</everCurableByItem>
+    </HediffDef>
+
+    <HediffDef>
+        <defName>RimPieceZoanExhaustion</defName>
+        <label>awakening exhaustion</label>
+        <description>The awakened form used up everything this person had. They need time to recover.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(0.7, 0.6, 0.85)</defaultLabelColor>
+        <isBad>true</isBad>
+        <comps>
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>15000</disappearsAfterTicks>
+                <showRemainingTime>true</showRemainingTime>
+            </li>
+        </comps>
+        <stages>
+            <li>
+                <capMods>
+                    <li>
+                        <capacity>Consciousness</capacity>
+                        <offset>-0.15</offset>
+                    </li>
+                    <li>
+                        <capacity>Moving</capacity>
+                        <offset>-0.2</offset>
+                    </li>
+                </capMods>
+            </li>
+        </stages>
+    </HediffDef>
+
+    <HediffDef ParentName="InjuryBase">
+        <defName>RimPieceMaulWound</defName>
+        <label>mauling</label>
+        <labelNoun>a mauling wound</labelNoun>
+        <description>A deep tear from the claws or teeth of a beast. It bleeds heavily.</description>
+        <comps>
+            <li Class="HediffCompProperties_TendDuration">
+                <labelTendedWell>bandaged</labelTendedWell>
+                <labelTendedWellInner>sutured</labelTendedWellInner>
+                <labelSolidTendedWell>set</labelSolidTendedWell>
+            </li>
+            <li Class="HediffCompProperties_Infecter">
+                <infectionChance>0.2</infectionChance>
+            </li>
+            <li Class="HediffCompProperties_GetsPermanent">
+                <permanentLabel>claw scar</permanentLabel>
+            </li>
+        </comps>
+        <injuryProps>
+            <painPerSeverity>0.0125</painPerSeverity>
+            <averagePainPerSeverityPermanent>0.00625</averagePainPerSeverityPermanent>
+            <bleedRate>0.12</bleedRate>
+            <canMerge>false</canMerge>
+            <destroyedLabel>Torn off</destroyedLabel>
+            <destroyedOutLabel>Torn out</destroyedOutLabel>
+        </injuryProps>
+    </HediffDef>
+
+    <DamageDef ParentName="Scratch">
+        <defName>RimPieceMaul</defName>
+        <label>maul</label>
+        <hediff>RimPieceMaulWound</hediff>
+    </DamageDef>
+
+    <ToolCapacityDef>
+        <defName>RimPieceMaul</defName>
+        <label>maul</label>
+    </ToolCapacityDef>
+
+    <ManeuverDef>
+        <defName>RimPieceMaul</defName>
+        <requiredCapacity>RimPieceMaul</requiredCapacity>
+        <verb>
+            <verbClass>Verb_MeleeAttackDamage</verbClass>
+            <meleeDamageDef>RimPieceMaul</meleeDamageDef>
+        </verb>
+        <logEntryDef>MeleeAttack</logEntryDef>
+        <combatLogRulesHit>Maneuver_Scratch_MeleeHit</combatLogRulesHit>
+        <combatLogRulesDeflect>Maneuver_Scratch_MeleeDeflect</combatLogRulesDeflect>
+        <combatLogRulesMiss>Maneuver_Scratch_MeleeMiss</combatLogRulesMiss>
+        <combatLogRulesDodge>Maneuver_Scratch_MeleeDodge</combatLogRulesDodge>
+    </ManeuverDef>
+</Defs>

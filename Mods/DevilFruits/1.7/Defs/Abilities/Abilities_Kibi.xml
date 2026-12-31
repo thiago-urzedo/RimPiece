@@ -1,35 +1,65 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-    <TaranMagicFramework.AbilityDef>
-        <defName>RimPieceAbilityKibiDango</defName>
+    <AbilityDef ParentName="RimPieceTargetedAbility">
+        <defName>RimPieceKibiDangoAbility</defName>
         <label>Kibi Dango</label>
-        <description>Pinch a dango from your cheek and feed it to a animal to tame it.</description>
-        <uiSkillIcon>UI/Icons/Abilities/KibiPinch</uiSkillIcon>
-        <abilityClass>RimPiece.DevilFruits.Abilities.AbilityKibiDango</abilityClass>
-        <abilityModGroup>RimPieceModGroup</abilityModGroup>
-        <abilityTrees>
-            <li>RimPieceDevilFruitTree</li>
-        </abilityTrees>
-        <abilityTiers>
-            <li>RimPieceKibiDango1</li>
-        </abilityTiers>
-        <showWhenDrafted>true</showWhenDrafted>
-        <showWhenNotDrafted>true</showWhenNotDrafted>
-    </TaranMagicFramework.AbilityDef>
-    
-    <TaranMagicFramework.AbilityTierDef>
-        <defName>RimPieceKibiDango1</defName>
-        <label>Dango Pinch</label>
-        <iconTexPath>UI/Icons/Abilities/KibiPinch</iconTexPath>
-        <cooldownTicks>60000</cooldownTicks>
-        <castDurationTicks>60</castDurationTicks>
-        <energyCost>0</energyCost>
-        <targetingParameters>
-            <canTargetPawns>true</canTargetPawns>
-            <canTargetBuildings>false</canTargetBuildings>
-            <canTargetSelf>false</canTargetSelf>
-        </targetingParameters>
-        <requireLineOfSight>true</requireLineOfSight>
-        <effectRadius>10</effectRadius>
-    </TaranMagicFramework.AbilityTierDef>
+        <description>Pinch a dango from your cheek and feed it to an animal, which will obey you for some days. Weak animals obey for longer. When the time is up, the animal either stays for good or returns to the wild. If you die first, it goes berserk. From fruit level 5, a dango also calms enraged animals.</description>
+        <iconPath>UI/RimPiece/KibiDango</iconPath>
+        <displayOrder>10</displayOrder>
+        <cooldownTicksRange>300</cooldownTicksRange>
+        <verbProperties>
+            <range>9.9</range>
+            <warmupTime>1</warmupTime>
+            <targetParams>
+                <canTargetSelf>false</canTargetSelf>
+                <canTargetBuildings>false</canTargetBuildings>
+                <canTargetHumans>false</canTargetHumans>
+                <canTargetMechs>false</canTargetMechs>
+                <canTargetAnimals>true</canTargetAnimals>
+            </targetParams>
+        </verbProperties>
+        <comps>
+            <li Class="RimPiece.DevilFruits.Abilities.CompPropertiesAbilityFruit">
+                <compClass>RimPiece.DevilFruits.Abilities.CompAbilityKibiDango</compClass>
+                <staminaCost>20</staminaCost>
+            </li>
+        </comps>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceTargetedAbility">
+        <defName>RimPieceKibiFeastAbility</defName>
+        <label>Kibi Feast</label>
+        <description>Throw a handful of dango. Every animal near the target that you can still control eats one, for less stamina than feeding them one by one.</description>
+        <iconPath>UI/RimPiece/KibiFeast</iconPath>
+        <displayOrder>11</displayOrder>
+        <cooldownTicksRange>2500</cooldownTicksRange>
+        <verbProperties>
+            <range>14.9</range>
+            <warmupTime>1.5</warmupTime>
+            <targetParams>
+                <canTargetLocations>true</canTargetLocations>
+            </targetParams>
+        </verbProperties>
+        <comps>
+            <li Class="RimPiece.DevilFruits.Abilities.CompPropertiesAbilityFruit">
+                <compClass>RimPiece.DevilFruits.Abilities.CompAbilityKibiFeast</compClass>
+                <staminaCost>12</staminaCost>
+            </li>
+        </comps>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceSelfAbility">
+        <defName>RimPieceKibiRallyAbility</defName>
+        <label>Kibi Rally</label>
+        <description>Call on every animal under your Kibi Dango control on this map. For about 30 seconds they move faster, bite harder and take less damage.</description>
+        <iconPath>UI/RimPiece/KibiRally</iconPath>
+        <displayOrder>12</displayOrder>
+        <cooldownTicksRange>3600</cooldownTicksRange>
+        <comps>
+            <li Class="RimPiece.DevilFruits.Abilities.CompPropertiesAbilityFruit">
+                <compClass>RimPiece.DevilFruits.Abilities.CompAbilityKibiRally</compClass>
+                <staminaCost>120</staminaCost>
+            </li>
+        </comps>
+    </AbilityDef>
 </Defs>

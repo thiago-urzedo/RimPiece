@@ -15,15 +15,8 @@ Shared base for the Rim Piece modules. It adds no gameplay by itself: enable it 
             <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl>
             <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases</downloadUrl>
         </li>
-        <li>
-            <packageId>Taranchuk.TaranMagicFramework</packageId>
-            <displayName>TaranMagicFramework</displayName>
-            <steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=3527502876</steamWorkshopUrl>
-            <downloadUrl>https://github.com/Taranchuk/TaranMagicFramework</downloadUrl>
-        </li>
     </modDependencies>
     <loadAfter>
         <li>brrainz.harmony</li>
-        <li>Taranchuk.TaranMagicFramework</li>
     </loadAfter>
 </ModMetaData>

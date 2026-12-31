@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- Started by DevilFruitWorld, about once a year -->
+    <IncidentDef>
+        <defName>RimPieceStrangeFruit</defName>
+        <label>strange fruit</label>
+        <category>Misc</category>
+        <targetTags>
+            <li>Map_PlayerHome</li>
+        </targetTags>
+        <workerClass>RimPiece.DevilFruits.World.IncidentWorkerStrangeFruit</workerClass>
+        <baseChance>0</baseChance>
+        <letterLabel>Strange fruit</letterLabel>
+        <letterText>Swirls have spread over an ordinary fruit. It has become a Devil Fruit: {FRUIT}.\n\nWhoever eats it gains its power, and is hated by the sea forever.</letterText>
+        <letterDef>PositiveEvent</letterDef>
+    </IncidentDef>
+</Defs>

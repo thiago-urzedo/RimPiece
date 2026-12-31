@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <HediffDef>
+        <defName>RimPieceKibiDangoControl</defName>
+        <label>Kibi Dango Controlled</label>
+        <description>This creature is under the influence of the Kibi Kibi no Mi. It is loyal to the one who fed it the dango. If the master dies, the creature will fly into a berserk rage.</description>
+        <hediffClass>RimPiece.DevilFruits.Hediffs.HediffKibiDango</hediffClass>
+        <defaultLabelColor>(0.8, 0.4, 0.8)</defaultLabelColor>
+        <isBad>false</isBad>
+        <comps>
+            <li Class="HediffCompProperties_Disappears">
+                <showRemainingTime>true</showRemainingTime>
+            </li>
+        </comps>
+        <stages>
+            <li>
+                <!-- Pen animals never attack for a master, so they stop being pen animals -->
+                <removeRoamMtb>true</removeRoamMtb>
+            </li>
+        </stages>
+    </HediffDef>
+
+    <HediffDef>
+        <defName>RimPieceKibiDangoLoyalty</defName>
+        <label>Kibi Dango loyalty</label>
+        <description>The dango wore off, but this animal chose to stay. It can still guard and attack, whatever its kind can normally learn.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(0.8, 0.4, 0.8)</defaultLabelColor>
+        <isBad>false</isBad>
+        <stages>
+            <li>
+                <!-- Pen animals never attack for a master, so they stop being pen animals -->
+                <removeRoamMtb>true</removeRoamMtb>
+            </li>
+        </stages>
+    </HediffDef>
+
+    <HediffDef>
+        <defName>RimPieceKibiRally</defName>
+        <label>Kibi Rally</label>
+        <description>Fired up by its Kibi Kibi no Mi master. It moves faster, bites harder and takes less damage.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(0.8, 0.4, 0.8)</defaultLabelColor>
+        <isBad>false</isBad>
+        <comps>
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>1800</disappearsAfterTicks>
+                <showRemainingTime>true</showRemainingTime>
+            </li>
+        </comps>
+        <stages>
+            <li>
+                <statFactors>
+                    <MoveSpeed>1.25</MoveSpeed>
+                    <MeleeDamageFactor>1.5</MeleeDamageFactor>
+                    <IncomingDamageFactor>0.7</IncomingDamageFactor>
+                </statFactors>
+            </li>
+        </stages>
+    </HediffDef>
+</Defs>

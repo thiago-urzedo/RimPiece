@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <AbilityCategoryDef>
+        <defName>RimPieceAbilities</defName>
+        <label>Rim Piece</label>
+        <displayOrder>50</displayOrder>
+    </AbilityCategoryDef>
+
+    <AbilityDef Name="RimPieceSelfAbility" Abstract="True">
+        <category>RimPieceAbilities</category>
+        <targetRequired>false</targetRequired>
+        <groupAbility>true</groupAbility>
+        <hostile>false</hostile>
+        <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+        <verbProperties>
+            <verbClass>Verb_CastAbility</verbClass>
+            <drawAimPie>false</drawAimPie>
+            <requireLineOfSight>false</requireLineOfSight>
+            <nonInterruptingSelfCast>true</nonInterruptingSelfCast>
+            <violent>false</violent>
+            <targetable>false</targetable>
+            <targetParams>
+                <canTargetSelf>true</canTargetSelf>
+            </targetParams>
+        </verbProperties>
+    </AbilityDef>
+
+    <AbilityDef Name="RimPieceTargetedAbility" Abstract="True">
+        <category>RimPieceAbilities</category>
+        <hostile>false</hostile>
+        <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+        <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+        <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+        <verbProperties>
+            <verbClass>Verb_CastAbility</verbClass>
+            <violent>false</violent>
+        </verbProperties>
+    </AbilityDef>
+
+    <AbilityDef Name="RimPieceToggleAbility" ParentName="RimPieceSelfAbility" Abstract="True">
+        <abilityClass>RimPiece.Core.Abilities.AbilityToggle</abilityClass>
+        <gizmoClass>RimPiece.Core.Abilities.CommandToggleAbility</gizmoClass>
+    </AbilityDef>
+</Defs>

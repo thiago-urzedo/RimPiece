@@ -1,65 +1,45 @@
+using RimPiece.DevilFruits.Defs;
+using RimPiece.DevilFruits.Genes;
+using RimPiece.DevilFruits.World;
+using UnityEngine;
 using RimWorld;
 using Verse;
-using UnityEngine;
 
 namespace RimPiece.DevilFruits.Items
 {
-    public abstract class DevilFruit : ThingWithComps
+    public class DevilFruit : ThingWithComps
     {
-        public abstract FruitType Type { get; }
+        public override void SpawnSetup(Map map, bool respawningAfterLoad)
+        {
+            base.SpawnSetup(map, respawningAfterLoad);
+            DevilFruitWorld.Current?.Track(def, this);
+        }
 
         protected override void PostIngested(Pawn ingester)
         {
             base.PostIngested(ingester);
+            if (ingester?.genes == null || !ingester.RaceProps.Humanlike) return;
 
-            if (ingester == null || !ingester.RaceProps.Humanlike) return;
-
-            if (IsAlreadyFruitUser(ingester))
+            var gene = def.GetModExtension<FruitItemExtension>()?.gene;
+            if (gene == null)
             {
-                TriggerGreedExplosion(ingester);
+                Log.Error($"[Rim Piece] {def.defName} needs a FruitItemExtension with a gene.");
                 return;
             }
 
-            var extension = def.GetModExtension<Defs.DevilFruitExtension>();
-            if (extension != null && extension.geneToGrant != null)
+            if (ingester.genes.AddGene(gene, xenogene: true) is GeneDevilFruit power)
             {
-                GrantGene(ingester, extension.geneToGrant);
-            }
-            else
-            {
-                Log.Error($"[RimPiece] Fruit {def.defName} is missing DevilFruitExtension or geneToGrant!");
+                power.MakeOriginal();
+                DevilFruitWorld.Current?.Track(def, ingester);
             }
 
-            ingester.health.AddHediff(HediffDef.Named("RimPieceCurseOfTheSea"));
-            
-            if (ingester.needs?.food != null) 
-                ingester.needs.food.CurLevel = ingester.needs.food.MaxLevel;
-            
-            ingester.needs?.mood?.thoughts?.memories?.TryGainMemory(ThoughtDef.Named("RimPieceAteDevilFruit"));
+            if (ingester.needs?.food != null) ingester.needs.food.CurLevel = ingester.needs.food.MaxLevel;
+            ingester.needs?.mood?.thoughts?.memories?.TryGainMemory(FruitDefOf.RimPieceAteDevilFruit);
 
-            MoteMaker.ThrowText(ingester.DrawPos, ingester.Map, $"{Type} Power!", Color.cyan);
-        }
+            if (!ingester.Spawned) return;
 
-        private void GrantGene(Pawn p, GeneDef gene)
-        {
-            if (p.genes != null)
-            {
-                p.genes.AddGene(gene, xenogene: true);
-            }
-        }
-
-        private bool IsAlreadyFruitUser(Pawn p)
-        {
-            return p.health.hediffSet.HasHediff(HediffDef.Named("RimPieceCurseOfTheSea"));
-        }
-
-        private void TriggerGreedExplosion(Pawn p)
-        {
-            MoteMaker.ThrowText(p.DrawPos, p.Map, "GREED KILLS!", Color.red);
-            GenExplosion.DoExplosion(p.Position, p.Map, 2f, DamageDefOf.Bomb, p, 50, 2f);
-            if (!p.Dead) p.Kill(null, null);
+            var type = gene.GetModExtension<FruitGeneExtension>().fruitType;
+            MoteMaker.ThrowText(ingester.DrawPos, ingester.Map, $"{type} Power!", Color.cyan);
         }
     }
-
-    public enum FruitType { Paramecia, Zoan, Logia }
 }

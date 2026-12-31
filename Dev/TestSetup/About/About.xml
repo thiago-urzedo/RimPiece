@@ -10,6 +10,6 @@
         <li>Urzedo.RimPiece</li>
         <li>Urzedo.RimPiece.Haki</li>
         <li>Urzedo.RimPiece.DevilFruits</li>
-        <li>Urzedo.RimPiece.Items</li>
+        <li>Urzedo.RimPiece.Armory</li>
     </loadAfter>
 </ModMetaData>

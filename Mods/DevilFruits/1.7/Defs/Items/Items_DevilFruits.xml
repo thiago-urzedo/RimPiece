@@ -1,27 +1,74 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-    <ThingDef ParentName="OrganicProductBase">
-        <defName>RimPieceFruitKibiKibi</defName>
-        <label>Kibi Kibi no Mi</label>
-        <description>A mysterious purple fruit shaped like a cluster of dumplings. Eating it grants the power to tame beasts, but curse you with an inability to swim.</description>
-        <thingClass>RimPiece.DevilFruits.Items.ParameciaFruit</thingClass>
+    <ThingDef Name="RimPieceDevilFruit" ParentName="OrganicProductBase" Abstract="True">
+        <thingClass>RimPiece.DevilFruits.Items.DevilFruit</thingClass>
         <graphicData>
-            <texPath>Things/Icons/KibiKibiNoMi</texPath>
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
+        <stackLimit>1</stackLimit>
+        <thingCategories>
+            <li>Artifacts</li>
+        </thingCategories>
+        <tradeability>All</tradeability>
         <statBases>
-            <MarketValue>8500</MarketValue>
+            <MarketValue>17000</MarketValue>
             <Mass>0.5</Mass>
             <Nutrition>1.0</Nutrition>
         </statBases>
         <ingestible>
             <foodType>Processed</foodType>
-            <preferability>DesperateOnly</preferability>
+            <preferability>NeverForNutrition</preferability>
+            <maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
+            <defaultNumToIngestAtOnce>1</defaultNumToIngestAtOnce>
+            <humanlikeOnly>true</humanlikeOnly>
+            <canAutoSelectAsFoodForCaravan>false</canAutoSelectAsFoodForCaravan>
         </ingestible>
+    </ThingDef>
+
+    <ThingDef ParentName="RimPieceDevilFruit">
+        <defName>RimPieceFruitKibiKibi</defName>
+        <statBases>
+            <MarketValue>10000</MarketValue>
+        </statBases>
+        <label>Kibi Kibi no Mi</label>
+        <description>A round golden fruit made of plump millet grains, each with its own swirl. Eating it grants the power to tame beasts, but curses the eater with an inability to swim.</description>
+        <graphicData>
+            <texPath>Things/Icons/KibiKibiNoMi</texPath>
+        </graphicData>
         <modExtensions>
-            <li Class="RimPiece.DevilFruits.Defs.DevilFruitExtension">
-                <geneToGrant>RimPieceGeneKibiKibi</geneToGrant>
-                <fruitType>Paramecia</fruitType>
+            <li Class="RimPiece.DevilFruits.Defs.FruitItemExtension">
+                <gene>RimPieceGeneKibiKibi</gene>
+            </li>
+        </modExtensions>
+    </ThingDef>
+
+    <ThingDef ParentName="RimPieceDevilFruit">
+        <defName>RimPieceFruitMeraMera</defName>
+        <statBases>
+            <MarketValue>24000</MarketValue>
+        </statBases>
+        <label>Mera Mera no Mi</label>
+        <description>An orange fruit shaped like a cluster of flames. Eating it turns the body into fire that ordinary attacks pass through, but curses the eater with an inability to swim.</description>
+        <graphicData>
+            <texPath>Things/Icons/MeraMeraNoMi</texPath>
+        </graphicData>
+        <modExtensions>
+            <li Class="RimPiece.DevilFruits.Defs.FruitItemExtension">
+                <gene>RimPieceGeneMeraMera</gene>
+            </li>
+        </modExtensions>
+    </ThingDef>
+
+    <ThingDef ParentName="RimPieceDevilFruit">
+        <defName>RimPieceFruitNekoLeopard</defName>
+        <label>Neko Neko no Mi, Model: Leopard</label>
+        <description>A spotted yellow fruit shaped like the head of a leopard, with swirls inside its ears. Eating it lets the body turn into a leopard, fully or halfway, but curses the eater with an inability to swim.</description>
+        <graphicData>
+            <texPath>Things/Icons/NekoLeopardNoMi</texPath>
+        </graphicData>
+        <modExtensions>
+            <li Class="RimPiece.DevilFruits.Defs.FruitItemExtension">
+                <gene>RimPieceGeneNekoLeopard</gene>
             </li>
         </modExtensions>
     </ThingDef>

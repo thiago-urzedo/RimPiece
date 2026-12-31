@@ -3,7 +3,6 @@
         <ModFolder>Haki</ModFolder>
     </PropertyGroup>
 
-    <!-- Private=false: the game loads Core from its own mod, so don't copy its DLL here -->
     <ItemGroup>
         <ProjectReference Include="../RimPiece.Core/RimPiece.Core.csproj" Private="false"/>
     </ItemGroup>

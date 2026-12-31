@@ -6,10 +6,12 @@
         <subSounds>
             <li>
                 <grains>
-                    <li Class="AudioGrain_Clip">
+                    <li Class="RimPiece.Core.Effects.AudioGrain_LoudClip">
                         <clipPath>Haki/conquerors</clipPath>
+                        <gain>1.22</gain>
                     </li>
                 </grains>
+                <volumeRange>70</volumeRange>
             </li>
         </subSounds>
     </SoundDef>
@@ -20,10 +22,12 @@
         <subSounds>
             <li>
                 <grains>
-                    <li Class="AudioGrain_Clip">
+                    <li Class="RimPiece.Core.Effects.AudioGrain_LoudClip">
                         <clipPath>Haki/armament</clipPath>
+                        <gain>2.37</gain>
                     </li>
                 </grains>
+                <volumeRange>70</volumeRange>
             </li>
         </subSounds>
     </SoundDef>
@@ -34,10 +38,12 @@
         <subSounds>
             <li>
                 <grains>
-                    <li Class="AudioGrain_Clip">
+                    <li Class="RimPiece.Core.Effects.AudioGrain_LoudClip">
                         <clipPath>Haki/observation</clipPath>
+                        <gain>2.07</gain>
                     </li>
                 </grains>
+                <volumeRange>70</volumeRange>
             </li>
         </subSounds>
     </SoundDef>
@@ -52,6 +58,129 @@
                         <clipPath>Haki/infusion</clipPath>
                     </li>
                 </grains>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <SoundDef>
+        <defName>RimPieceSoundConquerorClash</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>2</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="RimPiece.Core.Effects.AudioGrain_ShortClips">
+                        <clipFolderPath>Ambience/Thunder/OnMap</clipFolderPath>
+                        <seconds>1.4</seconds>
+                        <fadeSeconds>0.8</fadeSeconds>
+                        <speed>4</speed>
+                        <cutBelowHertz>250</cutBelowHertz>
+                    </li>
+                </grains>
+                <volumeRange>70</volumeRange>
+                <pitchRange>1.35~1.5</pitchRange>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <SoundDef>
+        <defName>RimPieceSoundConquerorStrike</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>2</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="RimPiece.Core.Effects.AudioGrain_ShortClips">
+                        <clipFolderPath>Ambience/Thunder/OnMap</clipFolderPath>
+                        <seconds>0.75</seconds>
+                        <fadeSeconds>0.55</fadeSeconds>
+                        <speed>4</speed>
+                        <cutBelowHertz>250</cutBelowHertz>
+                    </li>
+                </grains>
+                <volumeRange>35</volumeRange>
+                <pitchRange>1.6~1.85</pitchRange>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <SoundDef>
+        <defName>RimPieceSoundRaimeiHakke</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>2</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="RimPiece.Core.Effects.AudioGrain_ShortClips">
+                        <clipFolderPath>Ambience/Thunder/OnMap</clipFolderPath>
+                        <seconds>60</seconds>
+                        <fadeSeconds>1</fadeSeconds>
+                    </li>
+                </grains>
+                <volumeRange>80</volumeRange>
+                <pitchRange>1</pitchRange>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <SoundDef>
+        <defName>RimPieceSoundGalaxyImpact</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>2</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Clip">
+                        <clipPath>Haki/galaxyimpact</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>80</volumeRange>
+                <pitchRange>0.97~1.03</pitchRange>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <SoundDef>
+        <defName>RimPieceSoundKamusari</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>2</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Clip">
+                        <clipPath>Haki/kamusari</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>80</volumeRange>
+                <pitchRange>0.97~1.03</pitchRange>
+            </li>
+            <li>
+                <grains>
+                    <li Class="RimPiece.Core.Effects.AudioGrain_ShortClips">
+                        <clipFolderPath>Ambience/Thunder/OnMap</clipFolderPath>
+                        <seconds>4</seconds>
+                        <fadeSeconds>2.5</fadeSeconds>
+                    </li>
+                </grains>
+                <volumeRange>80</volumeRange>
+                <pitchRange>1</pitchRange>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <SoundDef>
+        <defName>RimPieceSoundKamusariDraw</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>2</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Clip">
+                        <clipPath>Haki/kamusaridraw</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>60</volumeRange>
+                <pitchRange>0.97~1.03</pitchRange>
             </li>
         </subSounds>
     </SoundDef>

@@ -1,43 +1,39 @@
-using HarmonyLib;
 using Verse;
-using RimWorld;
-using UnityEngine;
 using RimPiece.Haki.Components;
 
 namespace RimPiece.Haki.Patches
 {
     public static class FutureSightLogic
     {
+        // One impact can pass through several patched methods, when a projectile's Impact calls its parent's.
+        // These remember the last roll so that each impact gets only one.
+        private static Projectile _lastProjectile;
+        private static Thing _lastTarget;
+        private static int _lastTick;
+
         public static bool Prefix(Projectile __instance, Thing hitThing)
         {
             if (__instance == null || __instance.Destroyed) return true;
-            
-            if (hitThing is Pawn pawn && !pawn.Dead)
-            {
-                var haki = pawn.GetComp<CompHaki>();
-                var isObservationActive = pawn.health.hediffSet.HasHediff(HediffDef.Named("RimPieceObservationHaki"));
+            if (!(hitThing is Pawn pawn) || pawn.Dead) return true;
 
-                if (haki == null || (__instance.def.projectile.explosionRadius > 0f && haki.ObservationLevel < 12)) return true;
-                
-                if (isObservationActive)
-                {
-                    if (Rand.Value < haki.GetFutureSightChance())
-                    {
-                        MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, "Future Sight!", Color.cyan);
-                        
-                        var threat = __instance.DamageAmount;
-                        if (threat < 0) threat = 0;
-                        
-                        var xpToGain = threat * 1.2f; 
-                        
-                        haki.GainObservationXp(xpToGain);
+            if (__instance.def.projectile.explosionRadius > 0f) return true;
 
-                        __instance.Destroy();
-                        return false; 
-                    }
-                }
-            }
-            return true;
+            var haki = pawn.GetComp<CompHaki>();
+            if (haki == null) return true;
+
+            var damageDef = __instance.DamageDef;
+            if (damageDef == null || !damageDef.harmsHealth || damageDef.consideredHelpful) return true;
+
+            var tick = Find.TickManager.TicksGame;
+            if (_lastProjectile == __instance && _lastTarget == pawn && _lastTick == tick) return true;
+            _lastProjectile = __instance;
+            _lastTarget = pawn;
+            _lastTick = tick;
+
+            if (!haki.TryEvade(haki.GetEvasionChance(), __instance.DamageAmount, __instance.Launcher)) return true;
+
+            __instance.Destroy();
+            return false;
         }
     }
 }

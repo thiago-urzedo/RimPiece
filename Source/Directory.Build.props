@@ -1,6 +1,4 @@
 <Project>
-    <!-- Settings shared by every Rim Piece module. A module's csproj only needs its ModFolder,
-         the name of its folder under Mods/, plus a reference to Core. -->
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
         <OutputType>Library</OutputType>
@@ -11,25 +9,11 @@
         <Copyright>Copyright © 2026 Urzedo</Copyright>
         <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
         <DebugType>portable</DebugType>
-        <!-- Keeps the .deps.json files out of the mod folders -->
         <GenerateDependencyFile>false</GenerateDependencyFile>
     </PropertyGroup>
 
-    <!-- TaranMagicFramework has no 1.7 build yet, so this uses its 1.6 one.
-         Steam library that holds the TaranMagicFramework workshop mod.
-         To use another one, build with -p:SteamLibrary=/path or set a SteamLibrary environment variable. -->
-    <PropertyGroup>
-        <SteamLibrary Condition="'$(SteamLibrary)' == ''">$(HOME)/.local/share/Steam</SteamLibrary>
-        <TaranMagicFrameworkDir>$(SteamLibrary)/steamapps/workshop/content/294100/3527502876/1.6/Assemblies</TaranMagicFrameworkDir>
-    </PropertyGroup>
-
-    <!-- Compile-time only: the game and the Harmony mod provide these at runtime -->
     <ItemGroup>
         <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5041" ExcludeAssets="runtime" PrivateAssets="all"/>
         <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.11" ExcludeAssets="runtime" PrivateAssets="all"/>
-        <Reference Include="TaranMagicFramework">
-            <HintPath>$(TaranMagicFrameworkDir)/TaranMagicFramework.dll</HintPath>
-            <Private>false</Private>
-        </Reference>
     </ItemGroup>
 </Project>

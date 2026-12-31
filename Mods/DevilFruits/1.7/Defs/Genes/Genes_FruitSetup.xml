@@ -5,4 +5,12 @@
         <label>Devil Fruits</label>
         <displayPriorityInXenotype>789</displayPriorityInXenotype>
     </GeneCategoryDef>
+
+    <GeneDef Name="RimPieceFruitGene" Abstract="True">
+        <displayCategory>RimPieceDevilFruits</displayCategory>
+        <geneClass>RimPiece.DevilFruits.Genes.GeneDevilFruit</geneClass>
+        <canGenerateInGeneSet>false</canGenerateInGeneSet>
+        <biostatCpx>3</biostatCpx>
+        <biostatMet>0</biostatMet>
+    </GeneDef>
 </Defs>

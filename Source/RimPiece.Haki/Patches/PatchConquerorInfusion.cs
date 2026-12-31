@@ -1,69 +1,34 @@
 using HarmonyLib;
-using RimWorld;
 using Verse;
 using RimPiece.Haki.Components;
-using UnityEngine;
 
 namespace RimPiece.Haki.Patches
 {
-    [HarmonyPatch(typeof(Thing), "TakeDamage")]
-    public class PatchConquerorInfusion
+    [HarmonyPatch(typeof(Thing), nameof(Thing.TakeDamage))]
+    public static class PatchConquerorInfusion
     {
-        public static void Postfix(Thing __instance, DamageInfo dinfo)
+        public static void Prefix(Thing __instance, out TargetInfo __state)
         {
-            if (!(__instance is Pawn victim)) return;
-            if (!(dinfo.Instigator is Pawn attacker)) return;
-            
-            if (victim.Dead || !victim.Spawned) return;
-            if (victim.RaceProps.IsMechanoid || victim.RaceProps.Animal || victim.IsMutant || victim.IsEntity) return; 
-            
-            if (!attacker.health.hediffSet.HasHediff(HediffDef.Named("RimPieceConquerorInfusion"))) return;
+            __state = __instance is Pawn ? new TargetInfo(__instance.Position, __instance.Map, true) : TargetInfo.Invalid;
+        }
 
-            var attackerHaki = attacker.GetComp<CompHaki>();
-            var victimHaki = victim.GetComp<CompHaki>();
-            var severityToAdd = 0.15f;
+        public static void Postfix(Thing __instance, DamageInfo dinfo, TargetInfo __state)
+        {
+            if (!(__instance is Pawn victim) || !(dinfo.Instigator is Pawn attacker) || attacker == victim) return;
+            if (dinfo.Def == null || !dinfo.Def.harmsHealth) return;
 
-            if (victimHaki != null)
-            {
-                if (victimHaki.IsConqueror) return;
-                var victimWill = victimHaki.ArmamentLevel + victimHaki.ObservationLevel;
+            var haki = attacker.GetComp<CompHaki>();
+            if (haki == null || !haki.IsInfused) return;
 
-                if (victimWill > 8 && victimWill < 12)
-                {
-                    severityToAdd -= 0.05f;
-                }
-                else if (victimWill > 12 && victimWill < 16)
-                {
-                    severityToAdd -= 0.075f;
-                }
-                else if (victimWill > 16)
-                {
-                    severityToAdd -= 0.1f;
-                }
-            }
-            
-            if (attackerHaki != null)
-            {
-                var attackerWill = attackerHaki.ArmamentLevel + attackerHaki.ObservationLevel;
-                if (attackerWill >= 24)
-                {
-                    severityToAdd += 0.1f; 
-                }
-            }
+            var kind = PatchDamage.KindOf(dinfo, attacker, victim);
+            if (kind == HitKind.Other) return;
 
-            var hediffDef = HediffDef.Named("RimPieceOverwhelmed");
-            var existingHediff = victim.health.hediffSet.GetFirstHediffOfDef(hediffDef);
+            haki.CrushWill(victim, kind);
+            // One melee strike can deal damage more than once, so PatchMeleeStrike does this for those
+            if (kind == HitKind.Melee) return;
 
-            if (existingHediff != null)
-            {
-                existingHediff.Severity += severityToAdd;
-            }
-            else
-            {
-                var newHediff = HediffMaker.MakeHediff(hediffDef, victim);
-                newHediff.Severity = severityToAdd;
-                victim.health.AddHediff(newHediff);
-            }
+            haki.ThrowStrike(__state.Cell.ToVector3Shifted(), __state.Map, kind);
+            haki.KnockOutNearby(__state.Cell, __state.Map, kind);
         }
     }
 }

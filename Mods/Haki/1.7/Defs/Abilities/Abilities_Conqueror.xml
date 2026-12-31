@@ -1,65 +1,149 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-    <TaranMagicFramework.AbilityDef>
+    <AbilityDef ParentName="RimPieceSelfAbility">
         <defName>RimPieceConquerorBlast</defName>
         <label>King's Pressure</label>
-        <description>Unleash your will to knock out weak-willed opponents.</description>
-        <uiSkillIcon>UI/Icons/conquerrors</uiSkillIcon>
-        <abilityClass>RimPiece.Haki.Abilities.AbilityKingsPressure</abilityClass>
-        <abilityModGroup>RimPieceModGroup</abilityModGroup>
-        <abilityTrees>
-            <li>RimPieceConquerorHakiTree</li>
-        </abilityTrees>
-        <abilityTiers>
-            <li>RimPieceConquerorBlastTier1</li>
-        </abilityTiers>
-        <showWhenDrafted>true</showWhenDrafted>
-        <showWhenNotDrafted>false</showWhenNotDrafted>
-    </TaranMagicFramework.AbilityDef>
+        <description>Unleash your will on everyone within 15 tiles. Weak-willed enemies faint, stronger ones are stunned or shaken, and equals resist. Wild animals are affected like enemies. Friends and tame animals are briefly stunned too. From combined level 20, friends are usually only shaken, though weak-willed ones can faint for a shorter time, and enraged animals calm down. Costs a third of maximum stamina.</description>
+        <iconPath>UI/RimPiece/KingsPressure</iconPath>
+        <displayOrder>3</displayOrder>
+        <cooldownTicksRange>15000</cooldownTicksRange>
+        <comps>
+            <li Class="RimPiece.Core.Abilities.CompPropertiesAbilityBlockedByHediff">
+                <hediffs>
+                    <li>RimPieceHakiExhaustion</li>
+                </hediffs>
+            </li>
+            <li Class="RimPiece.Haki.Abilities.CompPropertiesKingsPressure">
+                <sound>RimPieceSoundConquerorBlast</sound>
+            </li>
+        </comps>
+    </AbilityDef>
 
-    <TaranMagicFramework.AbilityTierDef>
-        <defName>RimPieceConquerorBlastTier1</defName>
-        <label>King's Pressure</label>
-        <iconTexPath>UI/Icons/conquerrors</iconTexPath>
-        <cooldownTicks>5400</cooldownTicks>
-        <castDurationTicks>60</castDurationTicks>
-        <effectRadius>15</effectRadius>
-        <energyCost>50</energyCost>
-        <soundOnCast>RimPieceSoundConquerorBlast</soundOnCast>
-        <cannotBeActiveWithHediffs>
-            <li>RimPieceHakiExhaustion</li>
-        </cannotBeActiveWithHediffs>
-    </TaranMagicFramework.AbilityTierDef>
-
-    <TaranMagicFramework.AbilityDef>
-        <defName>RimPieceConquerorInfusion</defName>
+    <AbilityDef ParentName="RimPieceToggleAbility">
+        <defName>RimPieceInfusionToggle</defName>
         <label>Conqueror's Infusion</label>
-        <description>Coat your attacks in Conqueror's Haki. Massive damage boost.</description>
-        <uiSkillIcon>UI/Icons/coating</uiSkillIcon>
-        <abilityClass>TaranMagicFramework.Ability_Toggleable</abilityClass>
-        <abilityModGroup>RimPieceModGroup</abilityModGroup>
-        <abilityTrees>
-            <li>RimPieceConquerorHakiTree</li>
-        </abilityTrees>
-        <abilityTiers>
-            <li>RimPieceConquerorInfusionTier1</li>
-        </abilityTiers>
-        <showWhenDrafted>true</showWhenDrafted>
-        <showWhenNotDrafted>false</showWhenNotDrafted>
-    </TaranMagicFramework.AbilityDef>
+        <description>Coat your body and attacks in Conqueror's Haki, with or without Hardening. Attacks deal more damage and pierce armor, and every hit slows and weakens the victim, with a small chance to knock out weak-willed pawns nearby, friends included. Drains stamina quickly, and running out causes Haki exhaustion.</description>
+        <iconPath>UI/RimPiece/Infusion</iconPath>
+        <displayOrder>4</displayOrder>
+        <cooldownTicksRange>120</cooldownTicksRange>
+        <comps>
+            <li Class="RimPiece.Core.Abilities.CompPropertiesAbilityBlockedByHediff">
+                <hediffs>
+                    <li>RimPieceHakiExhaustion</li>
+                </hediffs>
+            </li>
+        </comps>
+        <modExtensions>
+            <li Class="RimPiece.Core.Abilities.ToggleExtension">
+                <hediff>RimPieceConquerorInfusion</hediff>
+                <soundOn>RimPieceSoundCoCInfusion</soundOn>
+            </li>
+        </modExtensions>
+    </AbilityDef>
 
-    <TaranMagicFramework.AbilityTierDef>
-        <defName>RimPieceConquerorInfusionTier1</defName>
-        <label>Conqueror's Infusion</label>
-        <iconTexPath>UI/Icons/coating</iconTexPath>
-        <cooldownTicks>120</cooldownTicks>
-        <castDurationTicks>0</castDurationTicks>
-        <soundOnCast>RimPieceSoundCoCInfusion</soundOnCast>
-        <hediffProps>
-            <hediff>RimPieceConquerorInfusion</hediff>
-        </hediffProps>
-        <cannotBeActiveWithHediffs>
-            <li>RimPieceHakiExhaustion</li>
-        </cannotBeActiveWithHediffs>
-    </TaranMagicFramework.AbilityTierDef>
+    <AbilityDef ParentName="RimPieceTargetedAbility">
+        <defName>RimPieceRaimeiHakke</defName>
+        <label>Raimei Hakke</label>
+        <description>Thunder Bagua. Cross the distance in a flash of black lightning and strike one target with everything, throwing them back. Weak-willed targets can be knocked out, and hitting a wall hurts more. Future Sight can halve the damage, and so does a rival with Conqueror's Infusion active. Needs a blunt melee weapon. Already coated in both kinds of Haki, so Hardening and Infusion add nothing to it. Costs 40% of maximum stamina.</description>
+        <iconPath>UI/RimPiece/RaimeiHakke</iconPath>
+        <displayOrder>5</displayOrder>
+        <hostile>true</hostile>
+        <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+        <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+        <cooldownTicksRange>15000</cooldownTicksRange>
+        <verbProperties Class="RimPiece.Core.Abilities.VerbPropertiesLeap">
+            <verbClass>RimPiece.Core.Abilities.VerbLeap</verbClass>
+            <flyer>RimPieceDash</flyer>
+            <violent>true</violent>
+            <range>12.9</range>
+            <warmupTime>0.8</warmupTime>
+            <requireLineOfSight>true</requireLineOfSight>
+            <targetParams>
+                <canTargetSelf>false</canTargetSelf>
+                <canTargetPawns>true</canTargetPawns>
+                <canTargetBuildings>false</canTargetBuildings>
+            </targetParams>
+        </verbProperties>
+        <comps>
+            <li Class="RimPiece.Core.Abilities.CompPropertiesAbilityBlockedByHediff">
+                <hediffs>
+                    <li>RimPieceHakiExhaustion</li>
+                </hediffs>
+            </li>
+            <li Class="RimPiece.Haki.Abilities.CompPropertiesRaimeiHakke" />
+        </comps>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceTargetedAbility">
+        <defName>RimPieceGalaxyImpact</defName>
+        <label>Galaxy Impact</label>
+        <description>Gather both kinds of Haki in one fist, leap and slam it into the ground. A giant shockwave throws back and crushes everyone around, friends included, and breaks walls and furniture. It is strongest in the center and weaker toward the edge. Only the user is safe. Future Sight can halve the damage, and so does a rival with Conqueror's Infusion active. Needs bare hands. Hardening and Infusion add nothing to it. Costs half of maximum stamina.</description>
+        <iconPath>UI/RimPiece/GalaxyImpact</iconPath>
+        <displayOrder>5</displayOrder>
+        <hostile>true</hostile>
+        <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+        <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+        <warmupStartSound>RimPieceSoundCoCInfusion</warmupStartSound>
+        <cooldownTicksRange>60000</cooldownTicksRange>
+        <verbProperties Class="RimPiece.Core.Abilities.VerbPropertiesLeap">
+            <verbClass>RimPiece.Core.Abilities.VerbLeap</verbClass>
+            <soundCast>Longjump_Jump</soundCast>
+            <flyer>RimPieceGalaxyLeap</flyer>
+            <violent>true</violent>
+            <range>20.9</range>
+            <warmupTime>2</warmupTime>
+            <requireLineOfSight>true</requireLineOfSight>
+            <targetParams>
+                <canTargetSelf>false</canTargetSelf>
+                <canTargetPawns>false</canTargetPawns>
+                <canTargetBuildings>false</canTargetBuildings>
+                <canTargetLocations>true</canTargetLocations>
+            </targetParams>
+        </verbProperties>
+        <comps>
+            <li Class="RimPiece.Core.Abilities.CompPropertiesAbilityBlockedByHediff">
+                <hediffs>
+                    <li>RimPieceHakiExhaustion</li>
+                </hediffs>
+            </li>
+            <li Class="RimPiece.Haki.Abilities.CompPropertiesGalaxyImpact" />
+        </comps>
+    </AbilityDef>
+
+    <AbilityDef ParentName="RimPieceTargetedAbility">
+        <defName>RimPieceKamusari</defName>
+        <label>Kamusari</label>
+        <description>Divine Departure. Hold the blade back for a moment, then swing with everything the user's will can give. The arc cuts and throws back everyone in front of them, friends included, and breaks walls. The burst of will around the user can knock out anyone nearby: weak-willed enemies faint, stronger ones are stunned or shaken, and friends are usually only shaken. Future Sight can dodge the blade, and a rival with Conqueror's Infusion active halves the damage. Needs a blade, like a sword or an axe. Hardening and Infusion add nothing to it. Costs half of maximum stamina.</description>
+        <iconPath>UI/RimPiece/Kamusari</iconPath>
+        <displayOrder>5</displayOrder>
+        <hostile>true</hostile>
+        <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+        <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+        <warmupStartSound>RimPieceSoundKamusariDraw</warmupStartSound>
+        <cooldownTicksRange>60000</cooldownTicksRange>
+        <verbProperties>
+            <violent>true</violent>
+            <range>5.5</range>
+            <warmupTime>1</warmupTime>
+            <requireLineOfSight>true</requireLineOfSight>
+            <targetParams>
+                <canTargetSelf>false</canTargetSelf>
+                <canTargetPawns>true</canTargetPawns>
+                <canTargetBuildings>false</canTargetBuildings>
+                <canTargetLocations>true</canTargetLocations>
+            </targetParams>
+        </verbProperties>
+        <comps>
+            <li Class="RimPiece.Core.Abilities.CompPropertiesAbilityBlockedByHediff">
+                <hediffs>
+                    <li>RimPieceHakiExhaustion</li>
+                </hediffs>
+            </li>
+            <li Class="RimPiece.Haki.Abilities.CompPropertiesKamusari" />
+        </comps>
+    </AbilityDef>
 </Defs>
+

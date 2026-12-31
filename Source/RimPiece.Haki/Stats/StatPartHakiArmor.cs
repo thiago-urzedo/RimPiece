@@ -6,9 +6,6 @@ namespace RimPiece.Haki.Stats
 {
     public class StatPartHakiArmor : StatPart
     {
-        private const float ArmorPerLevel = 0.03f; 
-        private const float CoCArmorPerLevel = 0.05f;
-
         public override void TransformValue(StatRequest req, ref float val)
         {
             if (!req.HasThing) return;
@@ -19,15 +16,15 @@ namespace RimPiece.Haki.Stats
             var haki = p.GetComp<CompHaki>();
             if (haki == null) return;
             
-            if (p.health.hediffSet.HasHediff(HediffDef.Named("RimPieceArmamentHaki")))
+            if (haki.IsHardened)
             {
-                var bonus = haki.ArmamentLevel * ArmorPerLevel;
+                var bonus = haki.GetArmorBonus();
                 val += bonus; 
             }
             
-            if (p.health.hediffSet.HasHediff(HediffDef.Named("RimPieceConquerorInfusion")))
+            if (haki.IsInfused)
             {
-                var bonus = (haki.ArmamentLevel * 0.75f) * CoCArmorPerLevel;
+                var bonus = haki.GetInfusionArmor();
                 val += bonus; 
             }
         }
@@ -44,15 +41,15 @@ namespace RimPiece.Haki.Stats
             
             var text = "";
             
-            if (p.health.hediffSet.HasHediff(HediffDef.Named("RimPieceArmamentHaki")))
+            if (haki.IsHardened)
             {
-                var bonus = haki.ArmamentLevel * ArmorPerLevel;
+                var bonus = haki.GetArmorBonus();
                 text += $"Armament Haki (Lv {haki.ArmamentLevel}): +{bonus.ToStringPercent()}\n";
             }
             
-            if (p.health.hediffSet.HasHediff(HediffDef.Named("RimPieceConquerorInfusion")))
+            if (haki.IsInfused)
             {
-                var bonus = (haki.ArmamentLevel * 0.75f) * CoCArmorPerLevel;
+                var bonus = haki.GetInfusionArmor();
                 text += $"Conqueror's Haki: +{bonus.ToStringPercent()}\n";
             }
             

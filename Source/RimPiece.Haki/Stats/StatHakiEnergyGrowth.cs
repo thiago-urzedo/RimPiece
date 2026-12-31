@@ -40,7 +40,7 @@ namespace RimPiece.Haki.Stats
             var totalLevels = haki.ArmamentLevel + haki.ObservationLevel;
             if (totalLevels > 0)
             {
-                text += $"Haki stamina: +{totalLevels * 10}\n";
+                text += $"Haki stamina: +{totalLevels * 20}\n";
             }
 
             if (haki.IsConqueror)

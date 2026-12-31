@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <ModFolder>Armory</ModFolder>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../RimPiece.Core/RimPiece.Core.csproj" Private="false"/>
+    </ItemGroup>
+</Project>

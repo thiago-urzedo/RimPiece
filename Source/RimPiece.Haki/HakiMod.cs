@@ -1,8 +1,9 @@
 using System.Reflection;
 using HarmonyLib;
+using RimPiece.Core.Powers;
+using RimPiece.Haki.Components;
+using RimPiece.Haki.Patches;
 using Verse;
-using RimPiece.Core;
-using RimPiece.Haki.UI;
 
 namespace RimPiece.Haki
 {
@@ -13,8 +14,12 @@ namespace RimPiece.Haki
         {
             var harmony = new Harmony("com.urzedo.rimpiece.haki");
             harmony.PatchAll(Assembly.GetExecutingAssembly());
-
-            HumanTabs.Add<ITabPawnHaki>();
+            HakiHits.Check = PatchDamage.CarriesHaki;
+            HakiHits.Strike = PatchMeleeStrike.Strike;
+            Ryuo.KnowsCheck = CompHaki.KnowsRyuo;
+            Ryuo.CanSpendCheck = CompHaki.HasStaminaFor;
+            Ryuo.SpendCheck = CompHaki.SpendStaminaShare;
+            HakiWill.Check = CompHaki.SelfControlOf;
         }
     }
 }

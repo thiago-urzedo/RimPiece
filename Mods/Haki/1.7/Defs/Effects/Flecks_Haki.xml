@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <ThingDef ParentName="EtherealThingBase">
+        <defName>RimPieceClash</defName>
+        <label>haki clash</label>
+        <thingClass>RimPiece.Haki.Effects.ConquerorClash</thingClass>
+        <tickerType>Normal</tickerType>
+        <altitudeLayer>ItemImportant</altitudeLayer>
+        <drawerType>RealtimeOnly</drawerType>
+        <drawOffscreen>true</drawOffscreen>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Clash/Bolt</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <loop>true</loop>
+        </graphicData>
+    </ThingDef>
+
+    <ThingDef ParentName="EtherealThingBase">
+        <defName>RimPiecePressure</defName>
+        <label>king's pressure</label>
+        <thingClass>RimPiece.Haki.Effects.ConquerorPressure</thingClass>
+        <tickerType>Normal</tickerType>
+        <altitudeLayer>ItemImportant</altitudeLayer>
+        <drawerType>RealtimeOnly</drawerType>
+        <drawOffscreen>true</drawOffscreen>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Clash/Bolt</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <loop>true</loop>
+        </graphicData>
+    </ThingDef>
+
+    <ThingDef ParentName="EtherealThingBase">
+        <defName>RimPieceInfusedStrike</defName>
+        <label>infused strike</label>
+        <thingClass>RimPiece.Haki.Effects.ConquerorStrike</thingClass>
+        <tickerType>Normal</tickerType>
+        <altitudeLayer>ItemImportant</altitudeLayer>
+        <drawerType>RealtimeOnly</drawerType>
+        <drawOffscreen>true</drawOffscreen>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Clash/Bolt</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <loop>true</loop>
+        </graphicData>
+    </ThingDef>
+
+    <ThingDef ParentName="EtherealThingBase">
+        <defName>RimPieceRaimeiHakkeFlash</defName>
+        <label>raimei hakke</label>
+        <thingClass>RimPiece.Haki.Effects.RaimeiHakkeFlash</thingClass>
+        <tickerType>Normal</tickerType>
+        <altitudeLayer>ItemImportant</altitudeLayer>
+        <drawerType>RealtimeOnly</drawerType>
+        <drawOffscreen>true</drawOffscreen>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Clash/Bolt</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <loop>true</loop>
+        </graphicData>
+    </ThingDef>
+
+    <ThingDef ParentName="EtherealThingBase">
+        <defName>RimPieceGalaxyImpactBlast</defName>
+        <label>galaxy impact</label>
+        <thingClass>RimPiece.Haki.Effects.GalaxyImpactBlast</thingClass>
+        <tickerType>Normal</tickerType>
+        <altitudeLayer>ItemImportant</altitudeLayer>
+        <drawerType>RealtimeOnly</drawerType>
+        <drawOffscreen>true</drawOffscreen>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Clash/Bolt</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <loop>true</loop>
+        </graphicData>
+    </ThingDef>
+
+    <ThingDef ParentName="EtherealThingBase">
+        <defName>RimPieceKamusariSlash</defName>
+        <label>kamusari</label>
+        <thingClass>RimPiece.Haki.Effects.KamusariSlash</thingClass>
+        <tickerType>Normal</tickerType>
+        <altitudeLayer>ItemImportant</altitudeLayer>
+        <drawerType>RealtimeOnly</drawerType>
+        <drawOffscreen>true</drawOffscreen>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <texPath>Effects/Clash/Bolt</texPath>
+            <shaderType>TransparentPostLight</shaderType>
+            <loop>true</loop>
+        </graphicData>
+    </ThingDef>
+
+    <ThingDef ParentName="EtherealThingBase">
+        <defName>RimPieceDash</defName>
+        <label>dash</label>
+        <thingClass>PawnFlyer</thingClass>
+        <useHitPoints>false</useHitPoints>
+        <drawOffscreen>true</drawOffscreen>
+        <tickerType>Normal</tickerType>
+        <altitudeLayer>Pawn</altitudeLayer>
+        <drawerType>RealtimeOnly</drawerType>
+        <pawnFlyer>
+            <flightDurationMin>0.07</flightDurationMin>
+            <flightSpeed>110</flightSpeed>
+            <heightFactor>0</heightFactor>
+        </pawnFlyer>
+    </ThingDef>
+
+    <ThingDef ParentName="EtherealThingBase">
+        <defName>RimPieceGalaxyLeap</defName>
+        <label>leaping</label>
+        <thingClass>PawnFlyer</thingClass>
+        <useHitPoints>false</useHitPoints>
+        <drawOffscreen>true</drawOffscreen>
+        <tickerType>Normal</tickerType>
+        <altitudeLayer>Skyfaller</altitudeLayer>
+        <drawerType>RealtimeOnly</drawerType>
+        <pawnFlyer>
+            <flightDurationMin>0.35</flightDurationMin>
+            <flightSpeed>26</flightSpeed>
+            <heightFactor>2.5</heightFactor>
+        </pawnFlyer>
+    </ThingDef>
+
+    <FleckDef>
+        <defName>RimPieceClashArc</defName>
+        <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+        <altitudeLayer>ItemImportant</altitudeLayer>
+        <fadeInTime>0</fadeInTime>
+        <solidTime>0.1</solidTime>
+        <fadeOutTime>0.1</fadeOutTime>
+        <growthRate>0</growthRate>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+            <texPath>Effects/Clash/Arc</texPath>
+            <framesPerSecond>1</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceClashWave</defName>
+        <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+        <altitudeLayer>ItemImportant</altitudeLayer>
+        <fadeInTime>0</fadeInTime>
+        <solidTime>0.1</solidTime>
+        <fadeOutTime>0.1</fadeOutTime>
+        <growthRate>0</growthRate>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+            <texPath>Effects/Clash/Wave</texPath>
+            <framesPerSecond>1</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceClashCrescent</defName>
+        <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+        <altitudeLayer>ItemImportant</altitudeLayer>
+        <fadeInTime>0</fadeInTime>
+        <solidTime>0.1</solidTime>
+        <fadeOutTime>0.1</fadeOutTime>
+        <growthRate>0</growthRate>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+            <texPath>Effects/Clash/Crescent</texPath>
+            <framesPerSecond>1</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceClashCrackle</defName>
+        <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+        <altitudeLayer>ItemImportant</altitudeLayer>
+        <fadeInTime>0.01</fadeInTime>
+        <solidTime>0.1</solidTime>
+        <fadeOutTime>0.15</fadeOutTime>
+        <growthRate>0.4</growthRate>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+            <texPath>Effects/Clash/Crackle</texPath>
+            <framesPerSecond>14</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceClashStar</defName>
+        <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+        <altitudeLayer>ItemImportant</altitudeLayer>
+        <fadeInTime>0.01</fadeInTime>
+        <solidTime>0.08</solidTime>
+        <fadeOutTime>0.22</fadeOutTime>
+        <growthRate>4</growthRate>
+        <graphicData>
+            <graphicClass>Graphic_Fleck</graphicClass>
+            <shaderType>MoteGlow</shaderType>
+            <texPath>Effects/Clash/Star</texPath>
+        </graphicData>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceClashGlow</defName>
+        <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+        <altitudeLayer>ItemImportant</altitudeLayer>
+        <fadeInTime>0.01</fadeInTime>
+        <solidTime>0.04</solidTime>
+        <fadeOutTime>0.14</fadeOutTime>
+        <growthRate>1</growthRate>
+        <graphicData>
+            <graphicClass>Graphic_Fleck</graphicClass>
+            <shaderType>MoteGlow</shaderType>
+            <texPath>Effects/Clash/Glow</texPath>
+        </graphicData>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceClashRing</defName>
+        <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+        <altitudeLayer>ItemImportant</altitudeLayer>
+        <fadeInTime>0.01</fadeInTime>
+        <solidTime>0.05</solidTime>
+        <fadeOutTime>0.35</fadeOutTime>
+        <growthRate>26</growthRate>
+        <graphicData>
+            <graphicClass>Graphic_Fleck</graphicClass>
+            <shaderType>MoteGlow</shaderType>
+            <texPath>Effects/Clash/Ring</texPath>
+        </graphicData>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceClashDust</defName>
+        <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+        <altitudeLayer>ItemImportant</altitudeLayer>
+        <fadeInTime>0.02</fadeInTime>
+        <solidTime>0.1</solidTime>
+        <fadeOutTime>0.7</fadeOutTime>
+        <growthRate>7</growthRate>
+        <graphicData>
+            <graphicClass>Graphic_Fleck</graphicClass>
+            <shaderType>Mote</shaderType>
+            <texPath>Effects/Clash/Dust</texPath>
+        </graphicData>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceClashDirt</defName>
+        <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+        <altitudeLayer>ItemImportant</altitudeLayer>
+        <fadeInTime>0.01</fadeInTime>
+        <solidTime>0.2</solidTime>
+        <fadeOutTime>0.35</fadeOutTime>
+        <growthRate>0.5</growthRate>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <shaderType>Mote</shaderType>
+            <texPath>Effects/Clash/Dirt</texPath>
+            <framesPerSecond>0.01</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+    </FleckDef>
+
+    <FleckDef>
+        <defName>RimPieceClashCrack</defName>
+        <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+        <altitudeLayer>FloorEmplacement</altitudeLayer>
+        <fadeInTime>0.03</fadeInTime>
+        <solidTime>2.5</solidTime>
+        <fadeOutTime>1.5</fadeOutTime>
+        <growthRate>0</growthRate>
+        <graphicData Class="RimPiece.Core.Effects.FrameGraphicData">
+            <graphicClass>RimPiece.Core.Effects.Graphic_FleckFrames</graphicClass>
+            <shaderType>Mote</shaderType>
+            <texPath>Effects/Clash/Crack</texPath>
+            <drawSize>(0.39, 1)</drawSize>
+            <framesPerSecond>0.01</framesPerSecond>
+            <loop>true</loop>
+        </graphicData>
+    </FleckDef>
+</Defs>

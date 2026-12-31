@@ -4,7 +4,7 @@
     <HediffDef>
         <defName>RimPieceOverwhelmed</defName>
         <label>Conqueror's Pressure</label>
-        <description>This person's will is being crushed by a Conqueror's Haki. They feel an overwhelming urge to flee.</description>
+        <description>This person's will is being crushed by a Conqueror's Haki. Their body hesitates and their grip weakens.</description>
         <hediffClass>HediffWithComps</hediffClass>
         <defaultLabelColor>(0.6, 0.4, 0.8)</defaultLabelColor> <maxSeverity>1.0</maxSeverity>
         <isBad>true</isBad>
@@ -16,18 +16,73 @@
             <li>
                 <minSeverity>0.01</minSeverity>
                 <label>shaken</label>
+                <capMods>
+                    <li>
+                        <capacity>Moving</capacity>
+                        <offset>-0.05</offset>
+                    </li>
+                </capMods>
             </li>
             <li>
                 <minSeverity>0.40</minSeverity>
                 <label>trembling</label>
+                <capMods>
+                    <li>
+                        <capacity>Moving</capacity>
+                        <offset>-0.20</offset>
+                    </li>
+                    <li>
+                        <capacity>Manipulation</capacity>
+                        <offset>-0.15</offset>
+                    </li>
+                </capMods>
             </li>
             <li>
                 <minSeverity>0.80</minSeverity>
                 <label>terrified</label>
+                <capMods>
+                    <li>
+                        <capacity>Moving</capacity>
+                        <offset>-0.40</offset>
+                    </li>
+                    <li>
+                        <capacity>Manipulation</capacity>
+                        <offset>-0.30</offset>
+                    </li>
+                    <li>
+                        <capacity>Consciousness</capacity>
+                        <offset>-0.10</offset>
+                    </li>
+                </capMods>
             </li>
         </stages>
     </HediffDef>
     
+    <HediffDef>
+        <defName>RimPieceFainted</defName>
+        <label>fainted</label>
+        <description>This person's will was crushed by a Conqueror's Haki, and they lost consciousness.</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(0.6, 0.4, 0.8)</defaultLabelColor>
+        <isBad>true</isBad>
+        <comps>
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>2500~5000</disappearsAfterTicks>
+                <showRemainingTime>true</showRemainingTime>
+            </li>
+        </comps>
+        <stages>
+            <li>
+                <capMods>
+                    <li>
+                        <capacity>Consciousness</capacity>
+                        <setMax>0.10</setMax>
+                    </li>
+                </capMods>
+            </li>
+        </stages>
+    </HediffDef>
+
     <ThoughtDef>
         <defName>RimPieceOverwhelmedThought</defName>
         <workerClass>ThoughtWorker_Hediff</workerClass>
@@ -37,17 +92,17 @@
             <li>
                 <label>Intimidated by conqueror</label>
                 <description>Their presence... it's heavy. I can barely breathe.</description>
-                <baseMoodEffect>-10</baseMoodEffect>
+                <baseMoodEffect>-4</baseMoodEffect>
             </li>
             <li>
                 <label>Crushed by will</label>
                 <description>I can't win. I need to get out of here!</description>
-                <baseMoodEffect>-20</baseMoodEffect>
+                <baseMoodEffect>-10</baseMoodEffect>
             </li>
             <li>
                 <label>Conqueror's terror</label>
                 <description>RUN! JUST RUN!</description>
-                <baseMoodEffect>-35</baseMoodEffect>
+                <baseMoodEffect>-20</baseMoodEffect>
             </li>
         </stages>
     </ThoughtDef>

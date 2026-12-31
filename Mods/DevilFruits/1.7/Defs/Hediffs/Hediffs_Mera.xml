@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <HediffDef>
+        <defName>RimPieceFireflies</defName>
+        <label>fireflies</label>
+        <description>Small glowing fireballs float around this creature and make it hard to see. A Mera Mera no Mi user can make them all strike at once.</description>
+        <hediffClass>RimPiece.DevilFruits.Hediffs.HediffFireflies</hediffClass>
+        <defaultLabelColor>(0.8, 1, 0.3)</defaultLabelColor>
+        <isBad>true</isBad>
+        <comps>
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>1200</disappearsAfterTicks>
+                <showRemainingTime>true</showRemainingTime>
+            </li>
+        </comps>
+        <stages>
+            <li>
+                <capMods>
+                    <li>
+                        <capacity>Sight</capacity>
+                        <offset>-0.2</offset>
+                    </li>
+                </capMods>
+            </li>
+        </stages>
+    </HediffDef>
+
+    <FleckDef ParentName="FleckBase_Thrown">
+        <defName>RimPieceFirefly</defName>
+        <graphicData>
+            <texPath>Things/Motes/Firefly</texPath>
+            <shaderType>MoteGlow</shaderType>
+        </graphicData>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0.2</fadeInTime>
+        <solidTime>0.7</solidTime>
+        <fadeOutTime>0.4</fadeOutTime>
+    </FleckDef>
+</Defs>

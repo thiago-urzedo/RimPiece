@@ -2,27 +2,23 @@ using Verse;
 using RimWorld;
 using UnityEngine;
 using System.Collections.Generic;
-using System.Linq;
-using TaranMagicFramework;
-using AbilityDef = TaranMagicFramework.AbilityDef;
+using RimPiece.Core.Powers;
 
 namespace RimPiece.Haki.Components
 {
-    public class CompHaki: ThingComp
+    public partial class CompHaki: ThingComp
     {
-        private const int MaxLevel = 20;
-        private const float LevelScalingMultiplier = 2f;
+        private const int MaxLevel = LevelTrack.MaxLevel;
 
-        private const float ArmamentDrain = 1.0f;
-        private const float ObservationDrain = 1.0f;
-        private const float CoCInfusionDrain = 2.5f;
-        private const float PassiveRegen = 2f;
         private const int TrainingCooldownTicks = 420000;
+        private const float LessonXpPerLevelAhead = 800f;
+        private const int MaxLevelsPerLesson = 2;
+
+        private const float ConquerorChance = 0.003f;
+        private const int FullSelfControlLevel = 30;
         
-        private float _armamentXp;
-        private int _armamentLevel;
-        private float _observationXp;
-        private int _observationLevel;
+        private readonly LevelTrack _armament = new LevelTrack();
+        private readonly LevelTrack _observation = new LevelTrack();
         private bool _levelsInitialized = false;
         private int _lastTrainingTick = -999999;
         
@@ -41,7 +37,7 @@ namespace RimPiece.Haki.Components
         }
         
         private static GeneDef _conqGeneDef;
-        private static GeneDef ConqGeneDef
+        internal static GeneDef ConqGeneDef
         {
             get
             {
@@ -53,15 +49,23 @@ namespace RimPiece.Haki.Components
             }
         }
 
-        public int ArmamentLevel => _armamentLevel;
-        public float ArmamentXp => _armamentXp;
-        public float ArmamentMaxXp => Mathf.Min((_armamentLevel + 1) * 100f, 3000f);
-        public int ObservationLevel => _observationLevel;
-        public float ObservationXp => _observationXp;
-        public float ObservationMaxXp => Mathf.Min((_observationLevel + 1) * 100f, 3000f);
+        public LevelTrack Armament => _armament;
+        public LevelTrack Observation => _observation;
+        public int ArmamentLevel => _armament.Level;
+        public float ArmamentXp => _armament.Xp;
+        public float ArmamentMaxXp => _armament.MaxXp;
+        public int ObservationLevel => _observation.Level;
+        public float ObservationXp => _observation.Xp;
+        public float ObservationMaxXp => _observation.MaxXp;
 
-        public bool IsHakiUser { get; private set; }
-        public bool IsConqueror { get; private set; }
+        public bool IsHakiUser => parent is Pawn p && p.story != null && p.story.traits.HasTrait(HakiUserTrait);
+        public bool IsConqueror => parent is Pawn p && p.genes != null && p.genes.HasActiveGene(ConqGeneDef);
+
+        public static float SelfControlOf(Pawn pawn)
+        {
+            var haki = pawn.TryGetComp<CompHaki>();
+            return haki?.IsHakiUser == true ? Mathf.Clamp01((float)(haki.ArmamentLevel + haki.ObservationLevel) / FullSelfControlLevel) : 0f;
+        }
 
         public int GetMaxLevel()
         {
@@ -70,127 +74,53 @@ namespace RimPiece.Haki.Components
 
         public void GainArmamentXp(float rawInput)
         {
-            if (rawInput <= 0 || _armamentLevel >= MaxLevel) return;
-            
-            var effectiveInput = Mathf.Clamp(rawInput, 0f, 100f);
-            var levelPenalty = 1f - (_armamentLevel / 25f);
-            var finalXp = effectiveInput * levelPenalty *  LevelScalingMultiplier;
-            
-            AddArmamentXp(finalXp);
+            AnnounceLevels("Armament", _armament, _armament.Gain(rawInput));
         }
 
         private void AddArmamentXp(float amount)
         {
-            if (amount <= 0) return;
-
-            _armamentXp += amount;
-    
-            while (_armamentXp >= ArmamentMaxXp && _armamentLevel < MaxLevel)
-            {
-                _armamentXp -= ArmamentMaxXp;
-                _armamentLevel++;
-        
-                if (parent is Pawn p && p.Faction != null && p.Faction.IsPlayer)
-                {
-                    Messages.Message(
-                        $"{p.LabelShort} reached Armament Haki level {_armamentLevel}!",
-                        p,
-                        MessageTypeDefOf.PositiveEvent,
-                        historical: false
-                    );
-                }
-                
-            }
-
-            if (_armamentLevel >= MaxLevel) _armamentXp = 0;
+            AnnounceLevels("Armament", _armament, _armament.Add(amount));
         }
 
-        public float GetArmamentAPBonus()
-        {
-            return 1f + (_armamentLevel * 0.03f);
-        }
-
-        public float GetArmamentDamageFactor()
-        {
-            return 1f + (_armamentLevel * 0.03f);
-        }
-        
-        public float GetArmamentFlatDamage()
-        {
-            return 1f + (_armamentLevel * 0.7f);
-        }
-
-        public float GetIncomingDamageFactor()
-        {
-            return 1f - (_armamentLevel * 0.08f);
-        }
-        
-        public bool TriggerRyuoChance()
-        {
-            if (_armamentLevel < 14) return false;
-            
-            var chance = Mathf.Pow((_armamentLevel - 14) / 6f, 0.2f) * 0.4f;
-            return Rand.Value < chance;
-        }
-        
         public void GainObservationXp(float rawInput)
         {
-            if (_observationLevel >= MaxLevel || rawInput <= 0) return;
-
-            var effectiveInput = Mathf.Clamp(rawInput, 0f, 100f);
-            var levelPenalty = 1f - (_observationLevel / 25f);
-            var finalXp = effectiveInput * levelPenalty *  LevelScalingMultiplier;
-
-            AddObservationXp(finalXp);
+            AnnounceLevels("Observation", _observation, _observation.Gain(rawInput));
         }
 
         private void AddObservationXp(float amount)
         {
-            if (amount <= 0) return;
-            
-            _observationXp += amount;
+            AnnounceLevels("Observation", _observation, _observation.Add(amount));
+        }
 
-            while (_observationXp >= ObservationMaxXp && _observationLevel < MaxLevel)
+        private void AnnounceLevels(string haki, LevelTrack track, int gained)
+        {
+            if (gained <= 0 || !(parent is Pawn p) || p.Faction == null || !p.Faction.IsPlayer) return;
+
+            for (var level = track.Level - gained + 1; level <= track.Level; level++)
             {
-                _observationXp -= ObservationMaxXp;
-                _observationLevel++;
-                
-                if (parent is Pawn p && p.Faction != null && p.Faction.IsPlayer)
-                {
-                    Messages.Message(
-                        $"{p.LabelShort} reached Observation Haki level {_observationLevel}!",
-                        p,
-                        MessageTypeDefOf.PositiveEvent,
-                        historical: false
-                    );
-                }
+                Messages.Message($"{p.LabelShort} reached {haki} Haki level {level}!", p, MessageTypeDefOf.PositiveEvent,
+                    historical: false);
             }
-            
-            if (_observationLevel >= MaxLevel) _observationXp = 0;
-        }
-        
-        public float GetFutureSightChance()
-        {
-            return _observationLevel * 0.025f;
         }
 
-        public float GetDodgeBonus()
+        public void LearnFrom(CompHaki teacher)
         {
-            if (_observationLevel < 1) return 0f;
-            return (_observationLevel / (float)MaxLevel) * 0.60f;
+            AddArmamentXp(LessonXp(ArmamentLevel, ArmamentXp, teacher.ArmamentLevel));
+            AddObservationXp(LessonXp(ObservationLevel, ObservationXp, teacher.ObservationLevel));
         }
 
-        public float GetAimDelayFactor()
+        private static float LessonXp(int level, float xp, int teacherLevel)
         {
-            if (_observationLevel < 1) return 1f;
-            return 1f - ((_observationLevel / (float)MaxLevel) * 0.40f);
+            var ahead = teacherLevel - level;
+            if (ahead <= 0) return 0f;
+
+            var limit = -xp;
+            for (var i = 0; i < Mathf.Min(ahead, MaxLevelsPerLesson); i++) limit += LevelTrack.XpToNextLevel(level + i);
+
+            // The small extra keeps rounding from leaving the student just short of the level
+            return Mathf.Min(ahead * LessonXpPerLevelAhead, limit + 0.01f);
         }
 
-        public float GetTrapAvoidance()
-        {
-            return 0.10f + (_observationLevel * 0.04f);
-        }
-        
         public bool CanTrainOthers()
         {
             if (ArmamentLevel < 16 && ObservationLevel < 16) return false;
@@ -207,150 +137,6 @@ namespace RimPiece.Haki.Components
             _lastTrainingTick = Find.TickManager.TicksGame;
         }
         
-        private void CheckAndGrantAbilities(Pawn p)
-        {
-            if (!IsHakiUser) return;
-            
-            var compAbilities = p.GetComp<CompAbilities>();
-            if (compAbilities == null) return;
-
-            var hakiClassDef = DefDatabase<AbilityClassDef>.GetNamed("RimPieceHakiClass");
-            var hakiClass = compAbilities.GetAbilityClass(hakiClassDef);
-
-            if (hakiClass == null)
-            {
-                hakiClass = compAbilities.CreateAbilityClass(hakiClassDef, true);
-                if (p.Faction != null && p.Faction.IsPlayer)
-                {
-                    Messages.Message($"{p.LabelShort} awakened their Haki!", p, MessageTypeDefOf.PositiveEvent);
-                }
-            }
-            else if (!hakiClass.Unlocked)
-            {
-                hakiClass.Unlocked = true;
-            }
-
-            var armAbility = DefDatabase<AbilityDef>.GetNamed("RimPieceArmamentToggle");
-            if (!hakiClass.Learned(armAbility))
-            {
-                hakiClass.LearnAbility(armAbility, false, 0);
-            }
-
-            var obsAbility = DefDatabase<AbilityDef>.GetNamed("RimPieceObservationToggle");
-            if (!hakiClass.Learned(obsAbility))
-            {
-                hakiClass.LearnAbility(obsAbility, false, 0);
-            }
-            
-            if (IsConqueror)
-            {
-                var conqTree = DefDatabase<AbilityTreeDef>.GetNamed("RimPieceConquerorHakiTree");
-                if (!hakiClass.TreeUnlocked(conqTree))
-                {
-                    hakiClass.UnlockTree(conqTree);
-                }
-                
-                if (_armamentLevel + _observationLevel >= 12)
-                {
-                    var blast = DefDatabase<AbilityDef>.GetNamed("RimPieceConquerorBlast");
-                    if (!hakiClass.Learned(blast))
-                    {
-                        hakiClass.LearnAbility(blast, false, 0);
-                        if (p.Faction != null && p.Faction.IsPlayer)
-                        {
-                            Messages.Message($"{p.LabelShort} has awakened Conqueror's Haki!", p, MessageTypeDefOf.PositiveEvent);
-                        }
-                    }
-                }
-
-                if (_armamentLevel + _observationLevel >= 30)
-                {
-                    var infusion = DefDatabase<AbilityDef>.GetNamed("RimPieceConquerorInfusion");
-                    if (!hakiClass.Learned(infusion))
-                    {
-                        hakiClass.LearnAbility(infusion, false, 0);
-                        if (p.Faction != null && p.Faction.IsPlayer)
-                        {
-                            Messages.Message($"{p.LabelShort} mastered Conqueror's Infusion!", p, MessageTypeDefOf.PositiveEvent);
-                        }
-                    }
-                }
-            }
-        }
-        
-        private void ManageEnergy(Pawn p)
-        {
-            
-            var compAbilities = p.GetComp<CompAbilities>();
-            if (compAbilities == null) return;
-
-            var resourceDef = DefDatabase<AbilityResourceDef>.GetNamed("RimPieceHakiResource");
-            var resource = compAbilities.GetAbilityResource(resourceDef);
-            if (resource == null) return;
-            
-            var hediffSet = p.health.hediffSet;
-            var armActive = hediffSet.HasHediff(HediffDef.Named("RimPieceArmamentHaki"));
-            var obsActive = hediffSet.HasHediff(HediffDef.Named("RimPieceObservationHaki"));
-            var infActive = hediffSet.HasHediff(HediffDef.Named("RimPieceConquerorInfusion"));
-            var isExhausted = hediffSet.HasHediff(HediffDef.Named("RimPieceHakiExhaustion"));
-            
-            if (armActive || obsActive || infActive)
-            {
-                if (!p.Drafted) ForceDisableAbilities(p, compAbilities);
-                
-                var totalDrain = 0f;
-                if (armActive) totalDrain += ArmamentDrain;
-                if (obsActive) totalDrain += ObservationDrain;
-                if (infActive) totalDrain += CoCInfusionDrain;
-
-                if (resource.energy >= totalDrain)
-                {
-                    resource.energy -= totalDrain;
-                }
-                else
-                {
-                    resource.energy = 0;
-                    ForceDisableAbilities(p, compAbilities);
-                    if (!isExhausted)
-                    {
-                        var exhaustion = HediffMaker.MakeHediff(HediffDef.Named("RimPieceHakiExhaustion"), p);
-                        hediffSet.AddDirect(exhaustion);
-                    }
-                    if (p.Faction != null && p.Faction.IsPlayer)
-                    {
-                        Messages.Message($"{p.LabelShort} ran out of Haki!", p, MessageTypeDefOf.NegativeEvent);
-                    }
-                }
-            }
-            else if (resource.energy < resource.MaxEnergy)
-            {
-                resource.energy += PassiveRegen;
-                if (resource.energy > resource.MaxEnergy)
-                {
-                    resource.energy = resource.MaxEnergy;
-                }
-            }
-        }
-
-        private void ForceDisableAbilities(Pawn p, CompAbilities compAbilities)
-        {
-            DisableToggle(compAbilities, "RimPieceArmamentToggle");
-            DisableToggle(compAbilities, "RimPieceObservationToggle");
-            DisableToggle(compAbilities, "RimPieceConquerorInfusion");
-        }
-
-        private void DisableToggle(CompAbilities comp, string abilityDefName)
-        {
-            var abilityDef = DefDatabase<AbilityDef>.GetNamed(abilityDefName, false);
-            if (abilityDef == null) return;
-
-            foreach (var ability in comp.AllLearnedAbilities.Where(ability => ability.def == abilityDef && ability.Active))
-            {
-                ability.End();
-                break;
-            }
-        }
-        
         private void InitializeHakiData(Pawn p)
         {
             if (p == null || p.story == null) return;
@@ -359,15 +145,7 @@ namespace RimPiece.Haki.Components
 
             if (p.genes != null)
             {
-                var cocGeneDef = DefDatabase<GeneDef>.GetNamed("RimPieceConquerorsGene");
-                
-                if (cocGeneDef != null && !p.genes.HasActiveGene((cocGeneDef)))
-                {
-                    if (Rand.Value < 0.03f)
-                    {
-                        p.genes.AddGene(cocGeneDef, true);
-                    }
-                }
+                if (!p.genes.HasActiveGene(ConqGeneDef) && Rand.Chance(ConquerorChance)) p.genes.AddGene(ConqGeneDef, xenogene: false);
             }
 
             if (IsConqueror)
@@ -378,7 +156,7 @@ namespace RimPiece.Haki.Components
                 }
             }
 
-            if (IsHakiUser)
+            if (IsHakiUser && !p.DevelopmentalStage.Baby())
             {
                 var power = p.kindDef.combatPower;
                 
@@ -390,18 +168,9 @@ namespace RimPiece.Haki.Components
                 observationPotentialLevel += Rand.Range(-3, 3);
                 observationPotentialLevel = Mathf.Clamp(observationPotentialLevel, 0, MaxLevel);
 
-                _armamentLevel = armamentPotentialLevel;
-                _observationLevel = observationPotentialLevel;
-                
-                _armamentXp = Rand.Range(0, ArmamentMaxXp);
-                _observationXp = Rand.Range(0, ObservationMaxXp);
+                _armament.Set(armamentPotentialLevel, Rand.Range(0, LevelTrack.XpToNextLevel(armamentPotentialLevel)));
+                _observation.Set(observationPotentialLevel, Rand.Range(0, LevelTrack.XpToNextLevel(observationPotentialLevel)));
             }
-        }
-        
-        public void UpdateCachedVariables(Pawn p)
-        {
-            IsConqueror = p.genes != null && ConqGeneDef != null && p.genes.HasActiveGene(ConqGeneDef);
-            IsHakiUser = p.story != null && HakiUserTrait != null && p.story.traits.HasTrait(HakiUserTrait);
         }
         
         public override void PostSpawnSetup(bool respawningAfterLoad)
@@ -410,8 +179,6 @@ namespace RimPiece.Haki.Components
             
             if (parent is Pawn p)
             {
-                UpdateCachedVariables(p); 
-                
                 if (!respawningAfterLoad && !_levelsInitialized && p.Spawned) 
                 {
                     InitializeHakiData(p);
@@ -426,17 +193,24 @@ namespace RimPiece.Haki.Components
             // 1 second = 60 ticks
             if (parent is Pawn p && p.Spawned && p.IsHashIntervalTick(60))
             {
+                if (_awakening) FinishAwakening(p);
+                if (_outburst) FinishOutburst(p);
+
+                UpdateInfoHediffs(p);
+                UpdateAbilities(p);
+
                 if (IsHakiUser)
                 {
-                    CheckAndGrantAbilities(p);
                     ManageEnergy(p);
+                    UpdateEnemyPowers(p);
                     
+                    SensePresences(p);
+
                     // Gain little observation xp every second of combat, if engaging an enemy
                     // TODO - review this in the future
-                    var isObservationActive = p.health.hediffSet.HasHediff(HediffDef.Named("RimPieceObservationHaki"));
-                    if (isObservationActive && p.Drafted && p.TargetCurrentlyAimingAt != null)
+                    if (Awareness > 0f)
                     {
-                        GainObservationXp(1f); 
+                        GainXpFromThreat(1f, p.TargetCurrentlyAimingAt.Thing);
                     }
                     
                     // Gain little observation xp every second of meditation or hunting
@@ -454,6 +228,20 @@ namespace RimPiece.Haki.Components
 
             if (DebugSettings.godMode && IsHakiUser)
             {
+                yield return new Command_Action
+                {
+                    defaultLabel = "[DEV] Fill stamina",
+                    icon = TexCommand.Attack,
+                    action = () => Stamina.Fill()
+                };
+
+                yield return new Command_Action
+                {
+                    defaultLabel = "[DEV] Empty stamina",
+                    icon = TexCommand.Attack,
+                    action = () => Stamina.Empty()
+                };
+
                 yield return new Command_Action
                 {
                     defaultLabel = "[DEV] +100 Armament XP",
@@ -500,15 +288,20 @@ namespace RimPiece.Haki.Components
                 
                 yield return new Command_Action
                 {
+                    defaultLabel = "[DEV] Reset signature move",
+                    icon = TexCommand.Attack,
+                    action = ResetSignature
+                };
+
+                yield return new Command_Action
+                {
                     defaultLabel = "[DEV] Reset Haki",
                     defaultDesc = "Resets all levels to 0.",
                     icon = TexCommand.Attack,
                     action = () => 
                     {
-                        _armamentLevel = 0;
-                        _armamentXp = 0;
-                        _observationLevel = 0;
-                        _observationXp = 0;
+                        _armament.Set(0, 0f);
+                        _observation.Set(0, 0f);
                         Messages.Message("Haki levels reset.", MessageTypeDefOf.TaskCompletion, false);
                     }
                 };
@@ -518,12 +311,13 @@ namespace RimPiece.Haki.Components
         public override void PostExposeData()
         {
             base.PostExposeData();
-            Scribe_Values.Look(ref _armamentXp, "armamentXP", 0f);
-            Scribe_Values.Look(ref _armamentLevel, "armamentLevel", 0);
-            Scribe_Values.Look(ref _observationXp, "observationXP", 0f);
-            Scribe_Values.Look(ref _observationLevel, "observationLevel", 0);
+            _armament.Expose("armamentLevel", "armamentXP");
+            _observation.Expose("observationLevel", "observationXP");
             Scribe_Values.Look(ref _levelsInitialized, "levelsInitialized", false);
             Scribe_Values.Look(ref _lastTrainingTick, "lastTrainingTick", -999999);
+            ExposeStamina();
+            ExposeAwakening();
+            ExposeConqueror();
         }
     }
 }

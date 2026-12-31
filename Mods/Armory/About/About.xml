@@ -1,0 +1,20 @@
+<ModMetaData>
+    <name>Rim Piece - Armory</name>
+    <author>Urzedo</author>
+    <packageId>Urzedo.RimPiece.Armory</packageId>
+    <supportedVersions>
+        <li>1.7</li>
+    </supportedVersions>
+    <description>Weapons, clothing and special materials. Kairoseki, the sea prism stone of Wano, can be made into melee weapons, rounds and handcuffs that weaken Devil Fruit users.</description>
+    <modDependencies>
+        <li>
+            <packageId>Urzedo.RimPiece</packageId>
+            <displayName>Rim Piece - Core</displayName>
+            <downloadUrl>https://github.com/thiago-urzedo/rimpiece</downloadUrl>
+        </li>
+    </modDependencies>
+    <loadAfter>
+        <li>brrainz.harmony</li>
+        <li>Urzedo.RimPiece</li>
+    </loadAfter>
+</ModMetaData>
