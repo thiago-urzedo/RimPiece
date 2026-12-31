@@ -47,7 +47,7 @@ namespace RimPiece.DevilFruits.UI
             for (var i = 0; i < entries.Count; i++)
             {
                 var place = new Rect(rect.x + i % 2 * (width + ColumnGap), rect.y + LevelHeight + i / 2 * height, width, height);
-                DrawEntry(place, entries[i], fruit.Level);
+                DrawEntry(place, entries[i], fruit);
             }
         }
 
@@ -55,11 +55,14 @@ namespace RimPiece.DevilFruits.UI
         {
             Poster.Line(rect.x, rect.y, rect.width);
             rect.yMin += 1f;
-            Poster.Hover(rect, "Gain XP by using the fruit's abilities. Stronger targets give more, and a use that affects nothing gives none.");
+            Poster.Hover(rect, "Gain XP by using the fruit's abilities. Stronger targets give more, and a use that affects nothing gives none."
+                + (fruit.IsCopy
+                    ? "\n\nThis power is a copy. It stops at level 19, can never awaken, and is gone when its user dies."
+                    : "\n\nThis is the original power, the only one in the world. When its user dies, the Devil Fruit is reborn."));
 
             var type = fruit.Fruit.fruitType;
             Poster.Progress(new Rect(rect.x + 3f, rect.y + 9f, rect.width - 6f, 34f), fruit.Fruit.fruitName, PosterFont.Medium,
-                $"{type}, level {fruit.Level}", fruit.Track, ColorOf(type));
+                $"{type}{(fruit.IsCopy ? " copy" : "")}, level {fruit.Level}", fruit.Track, ColorOf(type));
         }
 
         private static List<Entry> EntriesOf(GeneDevilFruit fruit)
@@ -93,9 +96,9 @@ namespace RimPiece.DevilFruits.UI
             return entries;
         }
 
-        private static void DrawEntry(Rect rect, Entry entry, int level)
+        private static void DrawEntry(Rect rect, Entry entry, GeneDevilFruit fruit)
         {
-            var locked = level < entry.Level;
+            var locked = fruit.Level < entry.Level;
             Poster.Hover(rect.ContractedBy(0f, 2f), entry.Tooltip);
 
             var size = Mathf.Min(IconSize, rect.height - 8f);
@@ -106,7 +109,7 @@ namespace RimPiece.DevilFruits.UI
             var text = new Rect(icon.xMax + 11f, Mathf.Round(rect.center.y) - 18f, rect.xMax - icon.xMax - 14f, 18f);
             Poster.Label(text, entry.Label, PosterFont.Medium);
             text.y += 18f;
-            Poster.Label(text, locked ? $"Unlocks at level {entry.Level}" : entry.Passive ? "Always on" : "Unlocked", PosterFont.Small, faded: true);
+            Poster.Label(text, locked ? entry.Level > fruit.Track.Highest ? "Original only" : $"Unlocks at level {entry.Level}" : entry.Passive ? "Always on" : "Unlocked", PosterFont.Small, faded: true);
         }
 
         private static Texture2D IconOf(FruitType type)

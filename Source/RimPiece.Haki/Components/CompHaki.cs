@@ -15,6 +15,7 @@ namespace RimPiece.Haki.Components
         private const int MaxLevelsPerLesson = 2;
 
         private const float ConquerorChance = 0.003f;
+        private const int FullSelfControlLevel = 30;
         
         private readonly LevelTrack _armament = new LevelTrack();
         private readonly LevelTrack _observation = new LevelTrack();
@@ -36,7 +37,7 @@ namespace RimPiece.Haki.Components
         }
         
         private static GeneDef _conqGeneDef;
-        private static GeneDef ConqGeneDef
+        internal static GeneDef ConqGeneDef
         {
             get
             {
@@ -59,6 +60,12 @@ namespace RimPiece.Haki.Components
 
         public bool IsHakiUser => parent is Pawn p && p.story != null && p.story.traits.HasTrait(HakiUserTrait);
         public bool IsConqueror => parent is Pawn p && p.genes != null && p.genes.HasActiveGene(ConqGeneDef);
+
+        public static float SelfControlOf(Pawn pawn)
+        {
+            var haki = pawn.TryGetComp<CompHaki>();
+            return haki?.IsHakiUser == true ? Mathf.Clamp01((float)(haki.ArmamentLevel + haki.ObservationLevel) / FullSelfControlLevel) : 0f;
+        }
 
         public int GetMaxLevel()
         {
@@ -138,15 +145,7 @@ namespace RimPiece.Haki.Components
 
             if (p.genes != null)
             {
-                var cocGeneDef = DefDatabase<GeneDef>.GetNamed("RimPieceConquerorsGene");
-                
-                if (cocGeneDef != null && !p.genes.HasActiveGene((cocGeneDef)))
-                {
-                    if (Rand.Value < ConquerorChance)
-                    {
-                        p.genes.AddGene(cocGeneDef, true);
-                    }
-                }
+                if (!p.genes.HasActiveGene(ConqGeneDef) && Rand.Chance(ConquerorChance)) p.genes.AddGene(ConqGeneDef, xenogene: false);
             }
 
             if (IsConqueror)
@@ -157,7 +156,7 @@ namespace RimPiece.Haki.Components
                 }
             }
 
-            if (IsHakiUser)
+            if (IsHakiUser && !p.DevelopmentalStage.Baby())
             {
                 var power = p.kindDef.combatPower;
                 

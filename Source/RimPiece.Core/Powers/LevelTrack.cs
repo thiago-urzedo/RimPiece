@@ -15,7 +15,8 @@ namespace RimPiece.Core.Powers
         public int Level => _level;
         public float Xp => _xp;
         public float MaxXp => XpToNextLevel(_level);
-        public bool IsMax => _level >= MaxLevel;
+        public int Highest { get; set; } = MaxLevel;
+        public bool IsMax => _level >= Highest;
 
         public static float XpToNextLevel(int level)
         {
@@ -50,7 +51,7 @@ namespace RimPiece.Core.Powers
 
         public void Set(int level, float xp)
         {
-            _level = Mathf.Clamp(level, 0, MaxLevel);
+            _level = Mathf.Clamp(level, 0, Highest);
             _xp = xp;
         }
 

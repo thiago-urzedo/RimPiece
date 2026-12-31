@@ -19,6 +19,7 @@ namespace RimPiece.DevilFruits.Zoan
         public BodyTypeDef bodyType;
 
         public bool beast;
+        public bool awakened;
 
         public int fromLevel;
         public List<FormStat> factors = new List<FormStat>();

@@ -3,6 +3,7 @@ using RimPiece.Core.Energy;
 using RimPiece.Core.Powers;
 using RimPiece.DevilFruits.Defs;
 using RimPiece.DevilFruits.UI;
+using RimPiece.DevilFruits.World;
 using RimPiece.DevilFruits.Zoan;
 using RimWorld;
 using UnityEngine;
@@ -14,6 +15,7 @@ namespace RimPiece.DevilFruits.Genes
     {
         private const int Second = 60;
         private const float RegenPerSecond = 1f;
+        private const int HighestCopyLevel = LevelTrack.MaxLevel - 1;
 
         private const float DryCurse = 0.1f;
         private const float WaterCurse = 0.5f;
@@ -25,15 +27,32 @@ namespace RimPiece.DevilFruits.Genes
         private EnergyPool _stamina;
         private float _savedStamina = -1f;
         private bool _exploding;
+        private bool _copy = true;
+
+        public int TimesControlled;
+        public int NextRiseTick;
 
         public LevelTrack Track => _track;
         public int Level => _track.Level;
+        public bool IsCopy => _copy;
+        public ThingDef Item => FruitUtility.ItemOf(def);
         public FruitGeneExtension Fruit => def.GetModExtension<FruitGeneExtension>();
 
         // Built when first needed, because a gene doesn't know its pawn yet while a save is loading
         public EnergyPool Stamina => _stamina ??= _savedStamina < 0f
             ? new EnergyPool(pawn, FruitDefOf.RimPieceMaxFruit)
             : new EnergyPool(pawn, FruitDefOf.RimPieceMaxFruit, _savedStamina);
+
+        public GeneDevilFruit()
+        {
+            _track.Highest = HighestCopyLevel;
+        }
+
+        public void MakeOriginal()
+        {
+            _copy = false;
+            _track.Highest = LevelTrack.MaxLevel;
+        }
 
         public override void PostAdd()
         {
@@ -73,6 +92,8 @@ namespace RimPiece.DevilFruits.Genes
             base.TickInterval(delta);
             if (pawn.Dead || !pawn.IsHashIntervalTick(Second, delta)) return;
 
+            if (!_copy) DevilFruitWorld.Current?.Track(Item, pawn);
+
             if (_exploding)
             {
                 foreach (var fruit in FruitUtility.FruitsOf(pawn)) fruit._exploding = false;
@@ -80,7 +101,7 @@ namespace RimPiece.DevilFruits.Genes
                 return;
             }
 
-            if (ZoanForms.Of(pawn) == null) Stamina.Refill(RegenPerSecond);
+            if (ZoanForms.Of(pawn) == null && Kairoseki.GripOn(pawn) <= 0f) Stamina.Refill(RegenPerSecond);
             UpdateCurse();
             UpdateAbilities(announce: true);
         }
@@ -146,6 +167,9 @@ namespace RimPiece.DevilFruits.Genes
             yield return DevButton("+100 fruit XP", () => AddXpDirectly(100f));
             yield return DevButton("+1000 fruit XP", () => AddXpDirectly(1000f));
             yield return DevButton("Reset fruit level", () => _track.Set(0, 0f));
+            if (ZoanForms.Of(pawn)?.Form.awakened != true) yield break;
+
+            yield return DevButton("Go berserk", () => ZoanBerserk.Start(pawn, null));
         }
 
         private void AddXpDirectly(float amount)
@@ -167,6 +191,10 @@ namespace RimPiece.DevilFruits.Genes
             if (Scribe.mode == LoadSaveMode.Saving && _stamina != null) _savedStamina = _stamina.Current;
             Scribe_Values.Look(ref _savedStamina, "fruitStamina", -1f);
             Scribe_Values.Look(ref _exploding, "exploding", false);
+            Scribe_Values.Look(ref TimesControlled, "timesControlled");
+            Scribe_Values.Look(ref NextRiseTick, "nextRiseTick");
+            Scribe_Values.Look(ref _copy, "copy", false);
+            if (Scribe.mode == LoadSaveMode.LoadingVars) _track.Highest = _copy ? HighestCopyLevel : LevelTrack.MaxLevel;
         }
 
         public bool HasPower => Active;

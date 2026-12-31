@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using HarmonyLib;
+using RimPiece.Core.Powers;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -33,6 +34,9 @@ namespace RimPiece.Haki.Components
 
         public bool IsFocused => parent is Pawn p && p.health.hediffSet.HasHediff(HakiDefOf.RimPieceObservationHaki);
 
+        // Below 1 while Kairoseki handcuffs hold a Devil Fruit user back
+        private float Restraint => Kairoseki.HakiFactor(parent as Pawn);
+
         public float Awareness
         {
             get
@@ -43,7 +47,7 @@ namespace RimPiece.Haki.Components
                 var awareness = 1f;
                 if (!p.Awake()) awareness *= DullSensesFactor;
                 if (p.InMentalState) awareness *= DullSensesFactor;
-                return awareness;
+                return awareness * Restraint;
             }
         }
 
@@ -223,7 +227,7 @@ namespace RimPiece.Haki.Components
         {
             var awareness = Awareness;
             var text = awareness <= 0f ? "Senses: off (downed or exhausted)"
-                : awareness < 1f ? $"Senses: dulled to {awareness:P0} (asleep or mental break)"
+                : awareness < 1f ? $"Senses: dulled to {awareness:P0} (asleep, mental break or Kairoseki)"
                 : "Senses: always on";
 
             text += $"\n\nMelee dodge: +{GetDodgePoints():F0} points";

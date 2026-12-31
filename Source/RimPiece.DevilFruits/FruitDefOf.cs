@@ -7,6 +7,8 @@ namespace RimPiece.DevilFruits
     public static class FruitDefOf
     {
         public static StatDef RimPieceMaxFruit;
+        public static IncidentDef RimPieceStrangeFruit;
+        public static MentalStateDef RimPieceZoanBerserk;
         public static HediffDef RimPieceCurseOfTheSea;
         public static ThoughtDef RimPieceAteDevilFruit;
         public static HediffDef RimPieceKibiDangoControl;

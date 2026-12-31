@@ -3,10 +3,12 @@
     <GeneDef>
         <defName>RimPieceConquerorsGene</defName>
         <label>Conqueror's Will</label>
-        <description>One in a million. This person possesses the qualities of a king.</description>
+        <description>One in a million. This person possesses the qualities of a king.\n\nA Conqueror is born, never made: a child may inherit this will from a parent, but it can't be extracted, copied or implanted.</description>
         <iconPath>UI/RimPiece/ConquerorGene</iconPath>
         <biostatCpx>5</biostatCpx>
         <biostatMet>0</biostatMet>
+        <canGenerateInGeneSet>false</canGenerateInGeneSet>
+        <passOnDirectly>false</passOnDirectly>
         <forcedTraits>
             <li>
                 <def>RimPieceHakiUser</def>

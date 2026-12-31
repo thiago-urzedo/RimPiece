@@ -9,9 +9,9 @@
         <thingCategories>
             <li>Artifacts</li>
         </thingCategories>
-        <tradeability>Sellable</tradeability>
+        <tradeability>All</tradeability>
         <statBases>
-            <MarketValue>8500</MarketValue>
+            <MarketValue>17000</MarketValue>
             <Mass>0.5</Mass>
             <Nutrition>1.0</Nutrition>
         </statBases>
@@ -27,6 +27,9 @@
 
     <ThingDef ParentName="RimPieceDevilFruit">
         <defName>RimPieceFruitKibiKibi</defName>
+        <statBases>
+            <MarketValue>10000</MarketValue>
+        </statBases>
         <label>Kibi Kibi no Mi</label>
         <description>A round golden fruit made of plump millet grains, each with its own swirl. Eating it grants the power to tame beasts, but curses the eater with an inability to swim.</description>
         <graphicData>
@@ -41,6 +44,9 @@
 
     <ThingDef ParentName="RimPieceDevilFruit">
         <defName>RimPieceFruitMeraMera</defName>
+        <statBases>
+            <MarketValue>24000</MarketValue>
+        </statBases>
         <label>Mera Mera no Mi</label>
         <description>An orange fruit shaped like a cluster of flames. Eating it turns the body into fire that ordinary attacks pass through, but curses the eater with an inability to swim.</description>
         <graphicData>

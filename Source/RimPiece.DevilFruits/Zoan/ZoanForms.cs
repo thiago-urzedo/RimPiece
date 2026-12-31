@@ -27,7 +27,8 @@ namespace RimPiece.DevilFruits.Zoan
         public static string WhyNot(Pawn pawn)
         {
             if (FruitUtility.FruitOf(pawn) == null) return "No Devil Fruit power";
-            if (FruitUtility.InWater(pawn)) return "The sea takes away the fruit's power";
+            var powerless = FruitUtility.WhyPowerless(pawn);
+            if (powerless != null) return powerless;
             if (pawn.Downed) return "Not possible while downed";
             return pawn.InBed() || !pawn.Awake() ? "Not possible while resting" : null;
         }

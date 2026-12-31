@@ -15,7 +15,7 @@ namespace RimPiece.TestSetup
 
             if (!pawn.genes.HasActiveGene(gene))
             {
-                pawn.genes.AddGene(gene, xenogene: true);
+                pawn.genes.AddGene(gene, xenogene: false);
             }
 
             Log.Message($"[Rim Piece Test] {pawn.LabelShort} starts with {gene.label}.");

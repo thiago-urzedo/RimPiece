@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators</xpath>
+        <value>
+            <li Class="RimPiece.DevilFruits.World.StockGeneratorDevilFruit">
+                <chance>0.10</chance>
+            </li>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/TraderKindDef[defName="Orbital_PirateMerchant"]/stockGenerators</xpath>
+        <value>
+            <li Class="RimPiece.DevilFruits.World.StockGeneratorDevilFruit">
+                <chance>0.05</chance>
+            </li>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+        <value>
+            <li Class="RimPiece.DevilFruits.World.StockGeneratorDevilFruit">
+                <chance>0.03</chance>
+            </li>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators</xpath>
+        <value>
+            <li Class="RimPiece.DevilFruits.World.StockGeneratorDevilFruit">
+                <chance>0.01</chance>
+            </li>
+        </value>
+    </Operation>
+</Patch>

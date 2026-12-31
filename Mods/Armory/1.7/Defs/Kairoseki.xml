@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <StuffCategoryDef>
+        <defName>RimPieceKairosekiStuff</defName>
+        <label>Kairoseki</label>
+        <noun>Kairoseki</noun>
+        <destroySoundSmall>BuildingDestroyed_Metal_Small</destroySoundSmall>
+        <destroySoundMedium>BuildingDestroyed_Metal_Medium</destroySoundMedium>
+        <destroySoundLarge>BuildingDestroyed_Metal_Big</destroySoundLarge>
+    </StuffCategoryDef>
+
+    <!-- Kept out of raw resources, so that traders and rewards don't hand it out as an ordinary metal -->
+    <ThingCategoryDef>
+        <defName>RimPieceKairosekiGoods</defName>
+        <label>Kairoseki</label>
+        <parent>Root</parent>
+    </ThingCategoryDef>
+
+    <ThingDef ParentName="ResourceBase">
+        <defName>RimPieceKairoseki</defName>
+        <label>Kairoseki</label>
+        <description>Sea prism stone, a dark metal from Wano as hard as diamond that gives off the same energy as the sea. Its touch weakens anyone who has eaten a Devil Fruit, and it can hurt bodies that ordinary attacks pass through.\n\nIt can't be found in the mountains, only bought. Working it takes Crafting 10. It can be made into melee weapons, handcuffs and rounds for ranged weapons.</description>
+        <graphicData>
+            <texPath>Things/Item/Kairoseki/Metal</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
+        </graphicData>
+        <soundInteract>Metal_Drop</soundInteract>
+        <soundDrop>Metal_Drop</soundDrop>
+        <useHitPoints>false</useHitPoints>
+        <healthAffectsPrice>false</healthAffectsPrice>
+        <generateCommonality>0</generateCommonality>
+        <preventSpawningInResourcePod>true</preventSpawningInResourcePod>
+        <tradeability>All</tradeability>
+        <statBases>
+            <MarketValue>40</MarketValue>
+            <Mass>0.6</Mass>
+            <SharpDamageMultiplier>1.1</SharpDamageMultiplier>
+            <BluntDamageMultiplier>1.1</BluntDamageMultiplier>
+        </statBases>
+        <thingCategories>
+            <li>RimPieceKairosekiGoods</li>
+        </thingCategories>
+        <burnableByRecipe>false</burnableByRecipe>
+        <smeltable>true</smeltable>
+        <stuffProps>
+            <categories>
+                <li>RimPieceKairosekiStuff</li>
+            </categories>
+            <appearance>Metal</appearance>
+            <commonality>0</commonality>
+            <allowedInStuffGeneration>false</allowedInStuffGeneration>
+            <constructEffect>ConstructMetal</constructEffect>
+            <color>(82,90,102)</color>
+            <soundImpactBullet>BulletImpact_Metal</soundImpactBullet>
+            <soundMeleeHitSharp>MeleeHit_Metal_Sharp</soundMeleeHitSharp>
+            <soundMeleeHitBlunt>MeleeHit_Metal_Blunt</soundMeleeHitBlunt>
+            <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Metal</soundImpactMelee>
+            <statFactors>
+                <MaxHitPoints>3.5</MaxHitPoints>
+                <Flammability>0</Flammability>
+                <WorkToMake>3</WorkToMake>
+            </statFactors>
+        </stuffProps>
+    </ThingDef>
+
+    <ThingDef ParentName="ResourceBase">
+        <defName>RimPieceKairosekiRounds</defName>
+        <label>Kairoseki rounds</label>
+        <description>A supply of bullets and arrowheads made of Kairoseki, enough to fit one ranged weapon for good.\n\nTo use them, right-click them with someone who has the weapon in their hands. From then on its shots hurt Logias, and each bullet that stays in the body of a Devil Fruit user weakens them until the wound is tended. The third shuts their power off. They don't fit weapons that fire explosives or beams.</description>
+        <graphicData>
+            <texPath>Things/Item/Kairoseki/Rounds</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <soundInteract>Metal_Drop</soundInteract>
+        <soundDrop>Metal_Drop</soundDrop>
+        <stackLimit>5</stackLimit>
+        <useHitPoints>false</useHitPoints>
+        <healthAffectsPrice>false</healthAffectsPrice>
+        <generateCommonality>0</generateCommonality>
+        <tradeability>Sellable</tradeability>
+        <statBases>
+            <Mass>2</Mass>
+            <WorkToMake>6000</WorkToMake>
+        </statBases>
+        <thingCategories>
+            <li>RimPieceKairosekiGoods</li>
+        </thingCategories>
+        <costList>
+            <RimPieceKairoseki>25</RimPieceKairoseki>
+        </costList>
+        <recipeMaker>
+            <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+            <workSkill>Crafting</workSkill>
+            <effectWorking>Smith</effectWorking>
+            <soundWorking>Recipe_Smith</soundWorking>
+            <researchPrerequisite>Smithing</researchPrerequisite>
+            <skillRequirements>
+                <Crafting>10</Crafting>
+            </skillRequirements>
+            <recipeUsers>
+                <li>ElectricSmithy</li>
+                <li>FueledSmithy</li>
+            </recipeUsers>
+        </recipeMaker>
+    </ThingDef>
+
+    <ThingDef ParentName="ApparelNoQualityBase">
+        <defName>RimPieceKairosekiHandcuffs</defName>
+        <label>Kairoseki handcuffs</label>
+        <description>Two thick bands of Kairoseki joined by a heavy chain, worn over the hands. A Devil Fruit user in them has no power at all, and only half of their Haki. The wearer can still walk, but does poorly at anything that needs hands, and tries to escape far less often.\n\nTo use them, right-click a prisoner, a slave or someone who is downed. The wearer can't take them off, but anyone in the colony can do it for them. Only someone who knows Ryuo can destroy them from the inside.</description>
+        <thingClass>RimPiece.Armory.SeaStone.Handcuffs</thingClass>
+        <graphicData>
+            <texPath>Things/Item/Kairoseki/Handcuffs</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <drawSize>(0.9,0.9)</drawSize>
+        </graphicData>
+        <generateCommonality>0</generateCommonality>
+        <tradeability>Sellable</tradeability>
+        <burnableByRecipe>false</burnableByRecipe>
+        <statBases>
+            <MaxHitPoints>400</MaxHitPoints>
+            <Flammability>0</Flammability>
+            <DeteriorationRate>0</DeteriorationRate>
+            <Mass>3</Mass>
+            <EquipDelay>2</EquipDelay>
+            <WorkToMake>9000</WorkToMake>
+        </statBases>
+        <costList>
+            <RimPieceKairoseki>20</RimPieceKairoseki>
+        </costList>
+        <thingCategories>
+            <li>RimPieceKairosekiGoods</li>
+        </thingCategories>
+        <recipeMaker>
+            <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+            <workSkill>Crafting</workSkill>
+            <effectWorking>Smith</effectWorking>
+            <soundWorking>Recipe_Smith</soundWorking>
+            <researchPrerequisite>Smithing</researchPrerequisite>
+            <skillRequirements>
+                <Crafting>10</Crafting>
+            </skillRequirements>
+            <recipeUsers>
+                <li>ElectricSmithy</li>
+                <li>FueledSmithy</li>
+            </recipeUsers>
+        </recipeMaker>
+        <apparel>
+            <countsAsClothingForNudity>false</countsAsClothingForNudity>
+            <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+            <careIfWornByCorpse>false</careIfWornByCorpse>
+            <careIfDamaged>false</careIfDamaged>
+            <wearPerDay>0</wearPerDay>
+            <bodyPartGroups>
+                <li>Hands</li>
+            </bodyPartGroups>
+            <layers>
+                <li>OnSkin</li>
+                <li>Middle</li>
+                <li>Shell</li>
+            </layers>
+            <renderNodeProperties>
+                <li>
+                    <debugLabel>Kairoseki handcuffs</debugLabel>
+                    <texPath>Things/Item/Kairoseki/HandcuffsWorn</texPath>
+                    <parentTagDef>Body</parentTagDef>
+                    <overrideMeshSize>(0.64, 0.64)</overrideMeshSize>
+                    <visibleFacing>
+                        <li>South</li>
+                        <li>East</li>
+                        <li>West</li>
+                    </visibleFacing>
+                    <drawData>
+                        <defaultData>
+                            <layer>88</layer>
+                            <offset>(0, 0, -0.24)</offset>
+                        </defaultData>
+                        <dataEast>
+                            <offset>(0.12, 0, -0.24)</offset>
+                        </dataEast>
+                        <dataWest>
+                            <offset>(-0.12, 0, -0.24)</offset>
+                        </dataWest>
+                    </drawData>
+                </li>
+            </renderNodeProperties>
+        </apparel>
+    </ThingDef>
+
+    <HediffDef>
+        <defName>RimPieceKairosekiTouch</defName>
+        <label>Kairoseki</label>
+        <description>Hit by a weapon of Kairoseki, which works on a Devil Fruit user like the sea itself. While weakened, their fruit stamina doesn't come back. The third hit shuts the fruit's power off.\n\nThe effect of a melee hit fades after a few seconds. Bullets stay in the body until the wound is tended, or for two hours.</description>
+        <hediffClass>RimPiece.Armory.SeaStone.HediffKairosekiTouch</hediffClass>
+        <defaultLabelColor>(0.6, 0.72, 0.85)</defaultLabelColor>
+        <isBad>true</isBad>
+        <initialSeverity>1</initialSeverity>
+        <maxSeverity>3</maxSeverity>
+        <stages>
+            <li>
+                <capMods>
+                    <li>
+                        <capacity>Moving</capacity>
+                        <postFactor>0.9</postFactor>
+                    </li>
+                </capMods>
+                <statFactors>
+                    <MeleeDamageFactor>0.9</MeleeDamageFactor>
+                </statFactors>
+            </li>
+            <li>
+                <minSeverity>2</minSeverity>
+                <capMods>
+                    <li>
+                        <capacity>Moving</capacity>
+                        <postFactor>0.8</postFactor>
+                    </li>
+                </capMods>
+                <statFactors>
+                    <MeleeDamageFactor>0.8</MeleeDamageFactor>
+                </statFactors>
+            </li>
+            <li>
+                <minSeverity>3</minSeverity>
+                <capMods>
+                    <li>
+                        <capacity>Moving</capacity>
+                        <postFactor>0.7</postFactor>
+                    </li>
+                </capMods>
+                <statFactors>
+                    <MeleeDamageFactor>0.7</MeleeDamageFactor>
+                </statFactors>
+            </li>
+        </stages>
+    </HediffDef>
+
+    <HediffDef>
+        <defName>RimPieceHandcuffed</defName>
+        <label>handcuffed</label>
+        <description>The hands are locked in Kairoseki handcuffs. A Devil Fruit user has no power while wearing them, and only half of their Haki.</description>
+        <hediffClass>Hediff</hediffClass>
+        <defaultLabelColor>(0.6, 0.72, 0.85)</defaultLabelColor>
+        <isBad>false</isBad>
+        <stages>
+            <li>
+                <capMods>
+                    <li>
+                        <capacity>Manipulation</capacity>
+                        <postFactor>0.4</postFactor>
+                    </li>
+                </capMods>
+                <statFactors>
+                    <MeleeDamageFactor>0.5</MeleeDamageFactor>
+                </statFactors>
+            </li>
+        </stages>
+    </HediffDef>
+
+    <JobDef>
+        <defName>RimPiecePutHandcuffs</defName>
+        <driverClass>RimPiece.Armory.Jobs.JobDriverPutHandcuffs</driverClass>
+        <reportString>handcuffing TargetA.</reportString>
+        <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    </JobDef>
+    <JobDef>
+        <defName>RimPieceTakeHandcuffs</defName>
+        <driverClass>RimPiece.Armory.Jobs.JobDriverTakeHandcuffs</driverClass>
+        <reportString>taking the handcuffs off TargetA.</reportString>
+    </JobDef>
+    <JobDef>
+        <defName>RimPieceLoadKairosekiRounds</defName>
+        <driverClass>RimPiece.Armory.Jobs.JobDriverLoadRounds</driverClass>
+        <reportString>loading TargetA.</reportString>
+    </JobDef>
+</Defs>

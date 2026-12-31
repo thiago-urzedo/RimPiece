@@ -27,7 +27,8 @@ namespace RimPiece.DevilFruits.Abilities
         {
             var fruit = Fruit;
             if (fruit == null) return "No Devil Fruit power";
-            if (FruitUtility.InWater(User)) return "The sea takes away the fruit's power";
+            var powerless = FruitUtility.WhyPowerless(User);
+            if (powerless != null) return powerless;
             return fruit.Stamina.Current < Cost ? $"Not enough fruit stamina: needs {Cost:F0}" : null;
         }
 

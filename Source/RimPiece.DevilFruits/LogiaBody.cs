@@ -32,11 +32,11 @@ namespace RimPiece.DevilFruits
             if (dinfo.Def == DamageDefOf.SurgicalCut || dinfo.Def.execution || !dinfo.Def.ExternalViolenceFor(victim)) return false;
 
             var fruit = FruitUtility.FruitOf(victim);
-            if (fruit == null || FruitUtility.InWater(victim)) return false;
+            if (fruit == null || FruitUtility.WhyPowerless(victim) != null) return false;
             if (fruit.Fruit.immuneTo.Contains(dinfo.Def)) return true;
 
             if (fruit.Fruit.fruitType != FruitType.Logia || victim.Downed || fruit.Stamina.Current <= 0f) return false;
-            if (HakiHits.CarriesHaki(dinfo, victim)) return false;
+            if (HakiHits.CarriesHaki(dinfo, victim) || Kairoseki.IsMadeOf(dinfo)) return false;
 
             var cost = Mathf.Max(MinCost, dinfo.Amount * CostFactor(fruit.Level));
             if (!fruit.Stamina.TrySpend(cost))
@@ -66,7 +66,7 @@ namespace RimPiece.DevilFruits
         {
             return "Attacks pass through this body and cost fruit stamina instead.\n\n" +
                    $"Cost: {CostFactor(fruit.Level):0.00} stamina for each point of damage\n\n" +
-                   "It doesn't work against attacks strengthened by Haki, in water, while downed, or without stamina.";
+                   "It doesn't work against attacks strengthened by Haki or made with Kairoseki, in water, while downed, or without stamina.";
         }
     }
 }

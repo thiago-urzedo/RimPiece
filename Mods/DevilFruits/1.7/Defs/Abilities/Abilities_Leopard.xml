@@ -66,7 +66,7 @@
     <AbilityDef ParentName="RimPieceZoanFormAbility">
         <defName>RimPieceLeopardAwakenedAbility</defName>
         <label>Awakened form</label>
-        <description>Awaken the fruit: better than every other form at once, and wounds close very fast. Uses 8 stamina per second, and leaves the user exhausted for hours if the stamina runs out.</description>
+        <description>Awaken the fruit: better than every other form at once, and wounds close very fast. Uses 8 stamina per second, and leaves the user exhausted for hours if the stamina runs out.\n\nThe beast may take over, and the user then attacks friend and foe until the stamina runs out. Every awakening kept under control makes the next one safer, and so does a strong will.</description>
         <iconPath>UI/RimPiece/LeopardAwakened</iconPath>
         <displayOrder>14</displayOrder>
         <modExtensions>

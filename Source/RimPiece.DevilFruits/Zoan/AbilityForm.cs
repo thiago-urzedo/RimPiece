@@ -27,18 +27,23 @@ namespace RimPiece.DevilFruits.Zoan
 
         public override bool Active => IsHuman ? ZoanForms.Of(pawn) == null : base.Active;
 
+        private bool IsAwakened => Settings.hediff?.GetModExtension<ZoanFormExtension>()?.awakened == true;
+
+        public override string Tooltip => IsAwakened ? base.Tooltip + "\n\n" + ZoanBerserk.Describe(pawn) : base.Tooltip;
+
         public bool Changing => _ticksLeft > 0;
 
         public override AcceptanceReport CanCast => Active || WhyNot() == null ? base.CanCast : false;
 
         public override bool GizmoDisabled(out string reason)
         {
-            reason = Active ? null : WhyNot();
+            reason = Active && !ZoanBerserk.Active(pawn) ? null : WhyNot();
             return reason != null || base.GizmoDisabled(out reason);
         }
 
         private string WhyNot()
         {
+            if (ZoanBerserk.Active(pawn)) return "The beast is in control";
             if (IsHuman) return null;
             return ZoanForms.WhyNot(pawn)
                    ?? (FruitUtility.FruitOf(pawn).Stamina.Current < LeastStamina ? $"Not enough fruit stamina: needs {LeastStamina:F0}" : null);
@@ -46,6 +51,8 @@ namespace RimPiece.DevilFruits.Zoan
 
         public override void Toggle()
         {
+            if (ZoanBerserk.Active(pawn)) return;
+
             var form = Active ? HumanForm : this;
             if (form == null) return;
 
@@ -110,7 +117,10 @@ namespace RimPiece.DevilFruits.Zoan
             if (Active || !CanCast.Accepted) return;
 
             ZoanForms.TurnHuman(pawn);
-            if (!IsHuman) base.TurnOn();
+            if (IsHuman) return;
+
+            base.TurnOn();
+            if (IsAwakened && Active) ZoanBerserk.OnAwakened(pawn);
         }
 
         public override void TurnOff()

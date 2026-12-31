@@ -46,6 +46,10 @@ namespace RimPiece.DevilFruits.Defs
         public FleckDef passThroughFleck;
     }
 
+    public class OrdinaryFruitExtension : DefModExtension
+    {
+    }
+
     public class FruitItemExtension : DefModExtension
     {
         public GeneDef gene;

@@ -49,32 +49,32 @@ namespace RimPiece.Haki.Components
 
         public float GetHardeningReduction()
         {
-            return 0.10f + ArmamentLevel * 0.01f;
+            return (0.10f + ArmamentLevel * 0.01f) * Restraint;
         }
 
         public float GetArmorBonus()
         {
-            return ArmamentLevel * 0.03f;
+            return ArmamentLevel * 0.03f * Restraint;
         }
 
         public float GetDamageBonus()
         {
-            return 0.10f + ArmamentLevel * 0.025f;
+            return (0.10f + ArmamentLevel * 0.025f) * Restraint;
         }
 
         public float GetUnarmedBonusDamage()
         {
-            return ArmamentLevel * 0.3f;
+            return ArmamentLevel * 0.3f * Restraint;
         }
 
         public float GetPenetrationBonus()
         {
-            return 0.10f + ArmamentLevel * 0.02f;
+            return (0.10f + ArmamentLevel * 0.02f) * Restraint;
         }
 
         public float GetEmissionChance()
         {
-            return ArmamentLevel < EmissionLevel ? 0f : 0.15f + (ArmamentLevel - EmissionLevel) * 0.015f;
+            return ArmamentLevel < EmissionLevel ? 0f : (0.15f + (ArmamentLevel - EmissionLevel) * 0.015f) * Restraint;
         }
 
         public int GetEmissionDistance()
@@ -84,7 +84,25 @@ namespace RimPiece.Haki.Components
 
         public float GetRyuoChance()
         {
-            return ArmamentLevel < RyuoLevel ? 0f : 0.20f + (ArmamentLevel - RyuoLevel) * 0.025f;
+            return ArmamentLevel < RyuoLevel ? 0f : (0.20f + (ArmamentLevel - RyuoLevel) * 0.025f) * Restraint;
+        }
+
+        public static bool KnowsRyuo(Pawn pawn)
+        {
+            var haki = pawn?.GetComp<CompHaki>();
+            return haki != null && haki.IsHakiUser && haki.ArmamentLevel >= RyuoLevel;
+        }
+
+        public static bool HasStaminaFor(Pawn pawn, float share)
+        {
+            var stamina = pawn.GetComp<CompHaki>()?.Stamina;
+            return stamina != null && stamina.Current >= stamina.Max * share && !pawn.health.hediffSet.HasHediff(HakiDefOf.RimPieceHakiExhaustion);
+        }
+
+        public static bool SpendStaminaShare(Pawn pawn, float share)
+        {
+            var stamina = pawn.GetComp<CompHaki>()?.Stamina;
+            return stamina != null && stamina.TrySpend(stamina.Max * share);
         }
 
         public float GetClashStrength(CompHaki other)

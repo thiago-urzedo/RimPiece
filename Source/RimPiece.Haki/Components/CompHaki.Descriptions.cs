@@ -43,7 +43,7 @@ namespace RimPiece.Haki.Components
             var awareness = Awareness;
             return "Feels the presence and the intent of others.\n\n"
                    + (awareness <= 0f ? "Senses: off (downed or exhausted)"
-                       : awareness < 1f ? $"Senses: dulled to {awareness:P0} (asleep or mental break)"
+                       : awareness < 1f ? $"Senses: dulled to {awareness:P0} (asleep, mental break or Kairoseki)"
                        : "Senses: always on")
                    + "\n\nEach evaded hit costs stamina."
                    + "\n\nGain XP by fighting enemies, evading their attacks, meditating and hunting.";

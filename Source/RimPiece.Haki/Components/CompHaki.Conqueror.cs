@@ -43,7 +43,7 @@ namespace RimPiece.Haki.Components
 
         public float GetInfusionArmor()
         {
-            return ArmamentLevel * InfusionArmorPerLevel;
+            return ArmamentLevel * InfusionArmorPerLevel * Restraint;
         }
 
         private static float WillOf(Pawn pawn)
@@ -61,7 +61,7 @@ namespace RimPiece.Haki.Components
 
         public void ReleasePressure()
         {
-            ReleasePressure(ConquerorLevel, ConquerorLevel >= ControlLevel);
+            ReleasePressure(ConquerorLevel * Restraint, ConquerorLevel >= ControlLevel);
         }
 
         private void ReleasePressure(float will, bool controlled)
@@ -263,7 +263,7 @@ namespace RimPiece.Haki.Components
             if (p.Dead || !IsConqueror) return;
 
             HakiDefOf.RimPieceSoundConquerorBlast.PlayOneShot(new TargetInfo(p.Position, p.Map));
-            ReleasePressure(PressureLevel, controlled: false);
+            ReleasePressure(PressureLevel * Restraint, controlled: false);
             Messages.Message($"{p.LabelShort}'s will burst out as they fell!", p,
                 p.HostileTo(Faction.OfPlayer) ? MessageTypeDefOf.ThreatSmall : MessageTypeDefOf.PositiveEvent, historical: false);
         }

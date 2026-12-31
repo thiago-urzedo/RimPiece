@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators</xpath>
+        <value>
+            <li Class="RimPiece.Armory.SeaStone.StockGeneratorKairoseki">
+                <chance>0.25</chance>
+                <countRange>40~90</countRange>
+            </li>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+        <value>
+            <li Class="RimPiece.Armory.SeaStone.StockGeneratorKairoseki">
+                <chance>0.15</chance>
+                <countRange>25~50</countRange>
+            </li>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators</xpath>
+        <value>
+            <li Class="RimPiece.Armory.SeaStone.StockGeneratorKairoseki">
+                <chance>0.05</chance>
+                <countRange>20~40</countRange>
+            </li>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[tools and not(apparel) and not(building) and stuffCategories/li="Metallic"]/stuffCategories</xpath>
+        <value>
+            <li>RimPieceKairosekiStuff</li>
+        </value>
+    </Operation>
+</Patch>

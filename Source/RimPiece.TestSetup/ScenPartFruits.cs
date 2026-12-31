@@ -5,8 +5,6 @@ namespace RimPiece.TestSetup
 {
     public class ScenPartFruits : ScenPart
     {
-        private static readonly string[] SpareFruits = { "RimPieceFruitKibiKibi", "RimPieceFruitMeraMera", "RimPieceFruitNekoLeopard" };
-
         public override void PreMapGenerate()
         {
             GiveFruit(1, "RimPieceGeneMeraMera");
@@ -19,19 +17,9 @@ namespace RimPiece.TestSetup
             var pawns = Find.GameInitData.startingAndOptionalPawns;
             if (gene == null || pawns.Count <= index || pawns[index].genes == null) return;
 
-            pawns[index].genes.AddGene(gene, xenogene: true);
+            var fruit = pawns[index].genes.AddGene(gene, xenogene: true);
+            fruit?.GetType().GetMethod("MakeOriginal")?.Invoke(fruit, null);
             Log.Message($"[Rim Piece Test] {pawns[index].LabelShort} starts with {gene.label}.");
-        }
-
-        public override void PostMapGenerate(Map map)
-        {
-            if (Find.GameInitData == null) return;
-
-            foreach (var name in SpareFruits)
-            {
-                var fruit = DefDatabase<ThingDef>.GetNamedSilentFail(name);
-                if (fruit != null) GenPlace.TryPlaceThing(ThingMaker.MakeThing(fruit), MapGenerator.PlayerStartSpot, map, ThingPlaceMode.Near);
-            }
         }
     }
 }

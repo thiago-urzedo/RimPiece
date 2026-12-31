@@ -10,13 +10,18 @@ namespace RimPiece.DevilFruits.Zoan
     public class HediffZoanForm : HediffWithComps
     {
         private const int Second = 60;
+        private const float RisenBloodLoss = 0.3f;
+        private const float RiseHealStep = 5f;
 
-        private static readonly Dictionary<(HediffDef, int), HediffStage> Stages = new Dictionary<(HediffDef, int), HediffStage>();
+        private static readonly Dictionary<(HediffDef, int, bool), HediffStage> Stages = new Dictionary<(HediffDef, int, bool), HediffStage>();
 
         private BodyTypeDef _humanBody;
         private Thing _weapon;
         private bool _over;
         private bool _exhausted;
+        private bool _painless;
+        private bool _justDowned;
+        private int _riseTicks;
 
         public ZoanFormExtension Form => def.GetModExtension<ZoanFormExtension>();
         private GeneDevilFruit Fruit => FruitUtility.FruitOf(pawn);
@@ -28,15 +33,17 @@ namespace RimPiece.DevilFruits.Zoan
             get
             {
                 var level = Fruit?.Level ?? 0;
-                if (!Stages.TryGetValue((def, level), out var stage)) Stages[(def, level)] = stage = BuildStage(Form, level);
+                var key = (def, level, _painless);
+                if (!Stages.TryGetValue(key, out var stage)) Stages[key] = stage = BuildStage(Form, level, _painless);
                 return stage;
             }
         }
 
-        private static HediffStage BuildStage(ZoanFormExtension form, int level)
+        private static HediffStage BuildStage(ZoanFormExtension form, int level, bool painless)
         {
             return new HediffStage
             {
+                painFactor = painless ? 0f : 1f,
                 statFactors = Grow(form.factors, form, level),
                 statOffsets = Grow(form.offsets, form, level)
             };
@@ -82,7 +89,7 @@ namespace RimPiece.DevilFruits.Zoan
         public override void PostTickInterval(int delta)
         {
             base.PostTickInterval(delta);
-            if (pawn.Dead || _over) return;
+            if (pawn.Dead || _over || Rising(delta)) return;
 
             if (!pawn.IsHashIntervalTick(Second, delta)) return;
 
@@ -101,6 +108,58 @@ namespace RimPiece.DevilFruits.Zoan
             }
 
             if (Form.healPerSecond > 0f && Fruit.Level >= Form.healFromLevel) HealWounds(Form.healPerSecond);
+        }
+
+        // The game is going through the hediffs when it calls this, so the rest waits for the next tick
+        public override void Notify_Downed()
+        {
+            base.Notify_Downed();
+            _justDowned = Form.awakened;
+            _riseTicks = 0;
+        }
+
+        private bool Rising(int delta)
+        {
+            if (!pawn.Downed)
+            {
+                _justDowned = false;
+                _riseTicks = 0;
+                return false;
+            }
+
+            if (_justDowned)
+            {
+                _justDowned = false;
+                if (ZoanBerserk.RollRise(pawn)) _riseTicks = ZoanBerserk.RiseTicks;
+            }
+
+            if (_riseTicks <= 0) return false;
+
+            _riseTicks -= delta;
+            if (_riseTicks <= 0) ZoanBerserk.Rise(pawn, this);
+            return true;
+        }
+
+        public bool CloseWoundsToStand()
+        {
+            _painless = true;
+            pawn.health.Notify_HediffChanged(this);
+
+            var bloodLoss = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
+            if (pawn.Downed && bloodLoss != null) bloodLoss.Severity = Mathf.Min(bloodLoss.Severity, RisenBloodLoss);
+
+            while (pawn.Downed && pawn.health.hediffSet.hediffs.OfType<Hediff_Injury>().Any(wound => !wound.IsPermanent())) HealWounds(RiseHealStep);
+
+            if (!pawn.Downed) return true;
+            FeelPainAgain();
+            return false;
+        }
+
+        public void FeelPainAgain()
+        {
+            if (!_painless) return;
+            _painless = false;
+            pawn.health.Notify_HediffChanged(this);
         }
 
         private void HealWounds(float amount)
@@ -170,6 +229,9 @@ namespace RimPiece.DevilFruits.Zoan
             Scribe_References.Look(ref _weapon, "weapon");
             Scribe_Values.Look(ref _over, "over");
             Scribe_Values.Look(ref _exhausted, "exhausted");
+            Scribe_Values.Look(ref _painless, "painless");
+            Scribe_Values.Look(ref _justDowned, "justDowned");
+            Scribe_Values.Look(ref _riseTicks, "riseTicks");
         }
     }
 }

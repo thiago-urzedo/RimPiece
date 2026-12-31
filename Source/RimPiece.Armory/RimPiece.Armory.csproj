@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <ModFolder>Items</ModFolder>
+        <ModFolder>Armory</ModFolder>
     </PropertyGroup>
 
     <ItemGroup>

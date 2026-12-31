@@ -342,6 +342,7 @@
                 <headPath>Things/Zoan/Leopard/AwakenedHead</headPath>
                 <scale>1.45</scale>
                 <bodyType>Male</bodyType>
+                <awakened>true</awakened>
                 <fromLevel>20</fromLevel>
                 <staminaPerSecond>8</staminaPerSecond>
                 <healPerSecond>1.25</healPerSecond>

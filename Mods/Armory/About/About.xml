@@ -1,11 +1,11 @@
 <ModMetaData>
-    <name>Rim Piece - Items</name>
+    <name>Rim Piece - Armory</name>
     <author>Urzedo</author>
-    <packageId>Urzedo.RimPiece.Items</packageId>
+    <packageId>Urzedo.RimPiece.Armory</packageId>
     <supportedVersions>
         <li>1.7</li>
     </supportedVersions>
-    <description>Swords, guns and clothing. This module is a base for now and has no items yet.</description>
+    <description>Weapons, clothing and special materials. Kairoseki, the sea prism stone of Wano, can be made into melee weapons, rounds and handcuffs that weaken Devil Fruit users.</description>
     <modDependencies>
         <li>
             <packageId>Urzedo.RimPiece</packageId>

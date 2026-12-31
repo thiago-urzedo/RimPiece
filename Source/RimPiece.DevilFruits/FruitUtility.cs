@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using RimPiece.Core.Powers;
+using RimPiece.DevilFruits.Defs;
 using RimPiece.DevilFruits.Genes;
 using RimWorld;
 using UnityEngine;
@@ -11,6 +13,8 @@ namespace RimPiece.DevilFruits
     {
         private const float ExplosionRadius = 1.5f;
         private const int ExplosionDamage = 50;
+
+        private static Dictionary<GeneDef, ThingDef> _itemsByGene;
 
         public static List<GeneDevilFruit> FruitsOf(Pawn pawn)
         {
@@ -35,9 +39,26 @@ namespace RimPiece.DevilFruits
             return typeof(GeneDevilFruit).IsAssignableFrom(gene.geneClass);
         }
 
+        public static IEnumerable<ThingDef> AllItems => ItemsByGene.Values;
+
+        public static ThingDef ItemOf(GeneDef gene)
+        {
+            return ItemsByGene.TryGetValue(gene, out var item) ? item : null;
+        }
+
+        private static Dictionary<GeneDef, ThingDef> ItemsByGene => _itemsByGene ??= DefDatabase<ThingDef>.AllDefs
+            .Where(def => def.GetModExtension<FruitItemExtension>()?.gene != null)
+            .ToDictionary(def => def.GetModExtension<FruitItemExtension>().gene);
+
         public static bool InWater(Pawn pawn)
         {
             return pawn.Spawned && !pawn.Flying && pawn.Position.GetTerrain(pawn.Map).IsWater;
+        }
+
+        public static string WhyPowerless(Pawn pawn)
+        {
+            if (InWater(pawn)) return "The sea takes away the fruit's power";
+            return Kairoseki.ShutsOff(pawn) ? "Kairoseki shuts off the fruit's power" : null;
         }
 
         public static bool InDeepWater(Pawn pawn)

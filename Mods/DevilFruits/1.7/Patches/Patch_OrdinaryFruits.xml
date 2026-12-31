@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+    <!-- Names from mods that aren't installed match nothing, so none of them is required -->
+    <Operation Class="PatchOperationAddModExtension">
+        <xpath>Defs/ThingDef[
+            defName="RawBerries" or defName="RawAgave" or defName="Ambrosia"
+            or defName="VCE_Bearberry" or defName="VCE_RawApple" or defName="VCE_RawBanana"
+            or defName="VCE_RawCherry" or defName="VCE_RawOrange" or defName="VCE_RawPeach"
+            or defName="VCE_RawPear" or defName="VCE_RawPlum" or defName="VCE_RawPricklyPear"
+            or defName="VCE_RawPrunes"
+            or defName="VCE_Mangoes" or defName="VCE_RawAvocado" or defName="VCE_RawBlueberries"
+            or defName="VCE_RawCoconut" or defName="VCE_RawMelon" or defName="VCE_RawOlives"
+            or defName="VCE_RawPineapple"
+            or defName="VCE_RawLemon" or defName="VEE_RawDates" or defName="VFEM2_RawGrapes"
+            or defName="DankPyon_GriffonBerry" or defName="DankPyon_RawApples" or defName="DankPyon_RawGrapes"
+            or defName="DankPyon_RawLemons" or defName="DankPyon_RawMulberry"
+            or defName="AB_RawIashiphus" or defName="AB_RawTentacularFruit" or defName="RG_RawBoilberries"
+            or defName="ZWB_Colliberries"
+        ]</xpath>
+        <value>
+            <li Class="RimPiece.DevilFruits.Defs.OrdinaryFruitExtension"/>
+        </value>
+    </Operation>
+</Patch>
