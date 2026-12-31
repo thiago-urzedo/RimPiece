@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using RimPiece.Core.Energy;
 using RimPiece.Core.Powers;
 using RimPiece.DevilFruits.Defs;
+using RimPiece.DevilFruits.Enemies;
 using RimPiece.DevilFruits.UI;
 using RimPiece.DevilFruits.World;
 using RimPiece.DevilFruits.Zoan;
@@ -28,13 +29,16 @@ namespace RimPiece.DevilFruits.Genes
         private float _savedStamina = -1f;
         private bool _exploding;
         private bool _copy = true;
+        private bool _rival;
 
         public int TimesControlled;
         public int NextRiseTick;
+        public int LastFightTick = -999999;
 
         public LevelTrack Track => _track;
         public int Level => _track.Level;
         public bool IsCopy => _copy;
+        public bool IsRival => _rival;
         public ThingDef Item => FruitUtility.ItemOf(def);
         public FruitGeneExtension Fruit => def.GetModExtension<FruitGeneExtension>();
 
@@ -104,10 +108,26 @@ namespace RimPiece.DevilFruits.Genes
             if (ZoanForms.Of(pawn) == null && Kairoseki.GripOn(pawn) <= 0f) Stamina.Refill(RegenPerSecond);
             UpdateCurse();
             UpdateAbilities(announce: true);
+            EnemyFruitUser.Act(pawn, this);
+        }
+
+        public void StartAt(int level)
+        {
+            _track.Set(level, 0f);
+            UpdateAbilities(announce: false);
+            Stamina.Fill();
+        }
+
+        public void BecomeRival(int level)
+        {
+            _rival = true;
+            StartAt(level);
         }
 
         public void GainXp(float amount)
         {
+            if (_rival && EnemyPowers.ActsAlone(pawn)) return;
+
             var gained = _track.Gain(amount);
             if (gained > 0) OnLevelsGained(gained);
         }
@@ -194,6 +214,7 @@ namespace RimPiece.DevilFruits.Genes
             Scribe_Values.Look(ref TimesControlled, "timesControlled");
             Scribe_Values.Look(ref NextRiseTick, "nextRiseTick");
             Scribe_Values.Look(ref _copy, "copy", false);
+            Scribe_Values.Look(ref _rival, "rival", false);
             if (Scribe.mode == LoadSaveMode.LoadingVars) _track.Highest = _copy ? HighestCopyLevel : LevelTrack.MaxLevel;
         }
 

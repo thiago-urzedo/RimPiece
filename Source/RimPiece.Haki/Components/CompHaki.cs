@@ -74,6 +74,7 @@ namespace RimPiece.Haki.Components
 
         public void GainArmamentXp(float rawInput)
         {
+            if (IsEnemyRival) return;
             AnnounceLevels("Armament", _armament, _armament.Gain(rawInput));
         }
 
@@ -84,6 +85,7 @@ namespace RimPiece.Haki.Components
 
         public void GainObservationXp(float rawInput)
         {
+            if (IsEnemyRival) return;
             AnnounceLevels("Observation", _observation, _observation.Gain(rawInput));
         }
 
@@ -318,6 +320,7 @@ namespace RimPiece.Haki.Components
             ExposeStamina();
             ExposeAwakening();
             ExposeConqueror();
+            ExposeRival();
         }
     }
 }

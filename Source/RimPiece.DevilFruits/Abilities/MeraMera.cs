@@ -52,6 +52,21 @@ namespace RimPiece.DevilFruits.Abilities
         {
         }
 
+        protected virtual int LeastFoesForEnemy => 1;
+
+        public override float WorthForEnemy(Pawn foe)
+        {
+            var foes = 0;
+            foreach (var pawn in CellsFor(foe.Position).SelectMany(cell => cell.GetThingList(User.Map)).OfType<Pawn>().Distinct())
+            {
+                if (pawn == User) continue;
+                if (pawn.HostileTo(User)) foes += pawn.Downed ? 0 : 1;
+                else if (pawn.Faction != null) return 0f;
+            }
+
+            return foes < LeastFoesForEnemy ? 0f : foes * FireProps.damage;
+        }
+
         protected override float Use(LocalTargetInfo target)
         {
             var map = User.Map;
@@ -296,6 +311,7 @@ namespace RimPiece.DevilFruits.Abilities
         private static readonly FloatRange RadiusByLevel = new FloatRange(1.5f, 2.9f);
 
         private int Level => Fruit?.Level ?? 0;
+        protected override int LeastFoesForEnemy => 2;
         protected override float TilesPerTick => 0.5f;
         protected override bool HasOwnVisuals => true;
 
@@ -330,6 +346,14 @@ namespace RimPiece.DevilFruits.Abilities
     {
         private const float Radius = 4.9f;
         private const float XpFactor = 0.2f;
+        private const int LeastFoesForEnemy = 2;
+        private const float WorthPerFoe = 15f;
+
+        public override float WorthForEnemy(Pawn foe)
+        {
+            var foes = EnemiesAround(foe.Position).Count(pawn => pawn.HostileTo(User) && HediffFireflies.On(pawn) == null);
+            return foes < LeastFoesForEnemy ? 0f : foes * WorthPerFoe;
+        }
 
         protected override float Use(LocalTargetInfo target)
         {
@@ -385,6 +409,11 @@ namespace RimPiece.DevilFruits.Abilities
     {
         private CompPropertiesAbilityHidaruma HidarumaProps => (CompPropertiesAbilityHidaruma)props;
 
+        public override float WorthForEnemy(Pawn foe)
+        {
+            return Marked().Count * HidarumaProps.damage * HidarumaProps.hits;
+        }
+
         private List<Pawn> Marked()
         {
             return User.Spawned
@@ -433,6 +462,11 @@ namespace RimPiece.DevilFruits.Abilities
 
     public class CompAbilityFireGun : CompAbilityFruit
     {
+        public override float WorthForEnemy(Pawn foe)
+        {
+            return ((CompPropertiesAbilityFireGun)props).projectile.projectile.GetDamageAmount(null);
+        }
+
         protected override float Use(LocalTargetInfo target)
         {
             if (!Fruit.Stamina.TrySpend(Cost)) return 0f;

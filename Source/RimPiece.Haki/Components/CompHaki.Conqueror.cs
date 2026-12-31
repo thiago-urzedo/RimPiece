@@ -19,6 +19,7 @@ namespace RimPiece.Haki.Components
         private const float CombatPowerPerWill = 6f;
 
         private const float MaxFaintChance = 0.9f;
+        private const float MaxFaintChanceFromEnemy = 0.4f;
         private const float FriendFaintFactor = 1f / 3f;
         private const float FriendFaintDurationFactor = 0.5f;
         private const float OutburstChance = 0.2f;
@@ -81,7 +82,7 @@ namespace RimPiece.Haki.Components
                 if (victim.Dead || victim.Downed || !victim.Spawned) continue;
 
                 var gap = will - WillOf(victim);
-                if (IsFriend(user, victim)) PressFriend(victim, gap, controlled);
+                if (IsFriend(user, victim)) PressFriend(user, victim, gap, controlled);
                 else if (victim.GetComp<CompHaki>()?.IsConqueror == true) Clash(user, victim, gap);
                 else if (controlled && gap >= 0f && victim.RaceProps.Animal && victim.InMentalState) Calm(victim);
                 else PressEnemy(user, victim, gap);
@@ -93,7 +94,7 @@ namespace RimPiece.Haki.Components
             return victim.Faction != null && !victim.HostileTo(user);
         }
 
-        private static void PressFriend(Pawn victim, float gap, bool controlled)
+        private static void PressFriend(Pawn user, Pawn victim, float gap, bool controlled)
         {
             var isHakiUser = victim.GetComp<CompHaki>()?.IsHakiUser == true;
             if (isHakiUser && gap <= 0f)
@@ -104,7 +105,7 @@ namespace RimPiece.Haki.Components
 
             if (controlled)
             {
-                if (CanFaint(victim) && Rand.Chance(FaintChance(gap) * FriendFaintFactor))
+                if (CanFaint(victim) && Rand.Chance(FaintChance(user, gap) * FriendFaintFactor))
                 {
                     Faint(victim, FriendFaintDurationFactor);
                     return;
@@ -124,9 +125,10 @@ namespace RimPiece.Haki.Components
                    && victim.GetComp<CompHaki>()?.IsConqueror != true;
         }
 
-        private static float FaintChance(float gap)
+        private static float FaintChance(Pawn user, float gap)
         {
-            return Mathf.Clamp((gap - 4f) * 0.04f, 0f, MaxFaintChance);
+            var limit = user.Faction != null && user.Faction.IsPlayer ? MaxFaintChance : MaxFaintChanceFromEnemy;
+            return Mathf.Clamp((gap - 4f) * 0.04f, 0f, limit);
         }
 
         private static void Faint(Pawn victim, float durationFactor = 1f)
@@ -140,7 +142,7 @@ namespace RimPiece.Haki.Components
 
         private static void PressEnemy(Pawn user, Pawn victim, float gap)
         {
-            if (CanFaint(victim) && Rand.Chance(FaintChance(gap)))
+            if (CanFaint(victim) && Rand.Chance(FaintChance(user, gap)))
             {
                 Faint(victim);
             }
@@ -240,7 +242,7 @@ namespace RimPiece.Haki.Components
             foreach (var victim in victims)
             {
                 var friend = IsFriend(user, victim);
-                var chance = FaintChance(ConquerorLevel - WillOf(victim)) * share * (friend ? FriendFaintFactor : 1f);
+                var chance = FaintChance(user, ConquerorLevel - WillOf(victim)) * share * (friend ? FriendFaintFactor : 1f);
                 if (Rand.Chance(chance)) Faint(victim, friend ? FriendFaintDurationFactor : 1f);
             }
         }

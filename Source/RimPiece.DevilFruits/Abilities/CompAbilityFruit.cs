@@ -15,6 +15,15 @@ namespace RimPiece.DevilFruits.Abilities
         protected GeneDevilFruit Fruit => FruitUtility.FruitOf(parent.pawn);
         protected virtual float Cost => ((CompPropertiesAbilityFruit)props).staminaCost;
 
+        public float StaminaCost => Cost;
+        public bool TargetsSelf => !parent.def.targetRequired;
+
+        // Roughly the damage an enemy can expect from using this now, or 0 if it's a bad idea
+        public virtual float WorthForEnemy(Pawn foe)
+        {
+            return 0f;
+        }
+
         public override bool CanCast => WhyNot() == null;
 
         public override bool GizmoDisabled(out string reason)

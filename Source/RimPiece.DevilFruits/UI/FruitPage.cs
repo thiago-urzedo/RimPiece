@@ -72,7 +72,7 @@ namespace RimPiece.DevilFruits.UI
 
             if (info.fruitType == FruitType.Logia)
             {
-                entries.Add(new Entry { Label = "Logia body", Tooltip = LogiaBody.Describe(fruit), Icon = LogiaBodyIcon, Passive = true });
+                entries.Add(new Entry { Label = "Logia body", Tooltip = LogiaBody.Describe(), Icon = LogiaBodyIcon, Passive = true });
             }
 
             foreach (var ability in info.abilities)

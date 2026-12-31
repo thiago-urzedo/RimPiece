@@ -23,11 +23,14 @@ namespace RimPiece.DevilFruits.Zoan
         {
         }
 
-        private bool IsHuman => Settings.hediff == null;
+        public HediffDef Form => Settings.hediff;
+        public ZoanFormExtension Extension => Form?.GetModExtension<ZoanFormExtension>();
+
+        private bool IsHuman => Form == null;
 
         public override bool Active => IsHuman ? ZoanForms.Of(pawn) == null : base.Active;
 
-        private bool IsAwakened => Settings.hediff?.GetModExtension<ZoanFormExtension>()?.awakened == true;
+        private bool IsAwakened => Extension?.awakened == true;
 
         public override string Tooltip => IsAwakened ? base.Tooltip + "\n\n" + ZoanBerserk.Describe(pawn) : base.Tooltip;
 

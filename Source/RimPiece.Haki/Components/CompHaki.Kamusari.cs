@@ -75,7 +75,7 @@ namespace RimPiece.Haki.Components
 
             var user = (Pawn)parent;
             var gap = ConquerorLevel - WillOf(victim);
-            if (IsFriend(user, victim)) PressFriend(victim, gap, controlled: true);
+            if (IsFriend(user, victim)) PressFriend(user, victim, gap, controlled: true);
             else if (victim.GetComp<CompHaki>()?.IsConqueror != true) PressEnemy(user, victim, gap);
         }
     }

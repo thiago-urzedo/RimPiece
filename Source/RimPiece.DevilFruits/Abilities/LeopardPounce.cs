@@ -18,12 +18,18 @@ namespace RimPiece.DevilFruits.Abilities
     {
         private const float Reach = 2.9f;
         private const float DamagePerLevel = 0.03f;
+        private const float LeastDistanceForEnemy = 3f;
 
         private CompPropertiesAbilityPounce PounceProps => (CompPropertiesAbilityPounce)props;
 
         protected override string WhyNot()
         {
             return base.WhyNot() ?? (ZoanForms.Of(User) == null ? "Not possible in human form" : null);
+        }
+
+        public override float WorthForEnemy(Pawn foe)
+        {
+            return foe.Position.InHorDistOf(User.Position, LeastDistanceForEnemy) || !VerbLeap.CanLand(User, foe, throwMessages: false) ? 0f : Damage();
         }
 
         protected override float Use(LocalTargetInfo target)

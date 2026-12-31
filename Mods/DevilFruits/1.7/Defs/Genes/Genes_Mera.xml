@@ -16,6 +16,7 @@
             <li Class="RimPiece.DevilFruits.Defs.FruitGeneExtension">
                 <fruitType>Logia</fruitType>
                 <fruitName>Mera Mera no Mi</fruitName>
+                <rivalsCanHaveIt>true</rivalsCanHaveIt>
                 <immuneTo>
                     <li>Flame</li>
                     <li>Burn</li>

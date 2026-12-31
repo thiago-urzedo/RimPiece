@@ -4,7 +4,6 @@ using RimPiece.Haki.Abilities;
 using RimWorld;
 using UnityEngine;
 using Verse;
-using Verse.AI;
 
 namespace RimPiece.Haki.Components
 {
@@ -76,13 +75,11 @@ namespace RimPiece.Haki.Components
             }
 
             var ability = p.abilities.GetAbility(SignatureMoveInfo.Of(_signature).Ability);
-            if (ability == null || ability.Casting || !ability.CanCast.Accepted) return;
-            if (!(p.mindState?.enemyTarget is Pawn target) || !target.Spawned || target.Downed || !target.HostileTo(p)) return;
-            if (!ability.verb.ValidateTarget(target, showMessages: false)) return;
-
+            var target = EnemyPowers.TargetOf(p);
+            if (ability == null || target == null || !EnemyPowers.CanCastAt(ability, target)) return;
             if (ability.CompOfType<CompAbilityHaki>()?.IsWorthUsingOn(target) == false) return;
 
-            p.jobs.StartJob(ability.GetJob(target, target), JobCondition.InterruptForced);
+            EnemyPowers.TryCast(p, ability, target);
         }
 
         private static float Withstand(Pawn user, Pawn victim, float damage, out bool rival, out bool foreseen)

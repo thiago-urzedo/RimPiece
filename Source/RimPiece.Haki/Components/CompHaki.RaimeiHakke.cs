@@ -42,7 +42,7 @@ namespace RimPiece.Haki.Components
             if (victim.Dead || victim.Downed) return;
 
             victim.stances?.stunner?.StunFor(RaimeiStunTicks, user);
-            if (!foreseen && CanFaint(victim) && victim.RaceProps.IsFlesh && Rand.Chance(FaintChance(ConquerorLevel - WillOf(victim)))) Faint(victim);
+            if (!foreseen && CanFaint(victim) && victim.RaceProps.IsFlesh && Rand.Chance(FaintChance(user, ConquerorLevel - WillOf(victim)))) Faint(victim);
         }
     }
 }

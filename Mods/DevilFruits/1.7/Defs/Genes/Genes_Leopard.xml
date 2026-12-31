@@ -9,6 +9,7 @@
             <li Class="RimPiece.DevilFruits.Defs.FruitGeneExtension">
                 <fruitType>Zoan</fruitType>
                 <fruitName>Neko Neko no Mi, Model: Leopard</fruitName>
+                <rivalsCanHaveIt>true</rivalsCanHaveIt>
                 <abilities>
                     <li>
                         <ability>RimPieceLeopardHumanAbility</ability>

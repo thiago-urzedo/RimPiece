@@ -9,10 +9,6 @@ namespace RimPiece.DevilFruits
 {
     public static class LogiaBody
     {
-        private const float CostPerDamage = 0.5f;
-        private const float CostLessPerLevel = 0.02f;
-        private const float MinCost = 1f;
-
         private static Pawn _lastPawn;
         private static int _lastTick = -1;
 
@@ -21,12 +17,7 @@ namespace RimPiece.DevilFruits
             return _lastPawn == pawn && _lastTick == Find.TickManager.TicksGame;
         }
 
-        public static float CostFactor(int level)
-        {
-            return CostPerDamage * (1f - level * CostLessPerLevel);
-        }
-
-        public static bool Stops(Pawn victim, ref DamageInfo dinfo)
+        public static bool Stops(Pawn victim, DamageInfo dinfo)
         {
             if (victim.Dead || dinfo.Amount <= 0f || dinfo.Def == null || !dinfo.Def.harmsHealth) return false;
             if (dinfo.Def == DamageDefOf.SurgicalCut || dinfo.Def.execution || !dinfo.Def.ExternalViolenceFor(victim)) return false;
@@ -35,16 +26,8 @@ namespace RimPiece.DevilFruits
             if (fruit == null || FruitUtility.WhyPowerless(victim) != null) return false;
             if (fruit.Fruit.immuneTo.Contains(dinfo.Def)) return true;
 
-            if (fruit.Fruit.fruitType != FruitType.Logia || victim.Downed || fruit.Stamina.Current <= 0f) return false;
+            if (fruit.Fruit.fruitType != FruitType.Logia || victim.Downed) return false;
             if (HakiHits.CarriesHaki(dinfo, victim) || Kairoseki.IsMadeOf(dinfo)) return false;
-
-            var cost = Mathf.Max(MinCost, dinfo.Amount * CostFactor(fruit.Level));
-            if (!fruit.Stamina.TrySpend(cost))
-            {
-                dinfo.SetAmount(dinfo.Amount * (1f - fruit.Stamina.Current / cost));
-                fruit.Stamina.Empty();
-                return false;
-            }
 
             _lastPawn = victim;
             _lastTick = Find.TickManager.TicksGame;
@@ -62,11 +45,10 @@ namespace RimPiece.DevilFruits
             pawn.Map.flecks.CreateFleck(data);
         }
 
-        public static string Describe(GeneDevilFruit fruit)
+        public static string Describe()
         {
-            return "Attacks pass through this body and cost fruit stamina instead.\n\n" +
-                   $"Cost: {CostFactor(fruit.Level):0.00} stamina for each point of damage\n\n" +
-                   "It doesn't work against attacks strengthened by Haki or made with Kairoseki, in water, while downed, or without stamina.";
+            return "Ordinary attacks pass through this body without hurting it.\n\n" +
+                   "It doesn't work against attacks strengthened by Haki or made with Kairoseki, in water, or while downed.";
         }
     }
 }

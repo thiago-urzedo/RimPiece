@@ -44,6 +44,8 @@ namespace RimPiece.DevilFruits.Defs
         public List<DamageDef> immuneTo = new List<DamageDef>();
 
         public FleckDef passThroughFleck;
+
+        public bool rivalsCanHaveIt;
     }
 
     public class OrdinaryFruitExtension : DefModExtension

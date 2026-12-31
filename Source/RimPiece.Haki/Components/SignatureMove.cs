@@ -62,7 +62,12 @@ namespace RimPiece.Haki.Components
 
         public static Tool StrongestTool(Thing weapon)
         {
-            return weapon.def.tools.NullOrEmpty() ? null : weapon.def.tools.MaxBy(tool => tool.power);
+            return StrongestTool(weapon.def);
+        }
+
+        public static Tool StrongestTool(ThingDef weapon)
+        {
+            return weapon.tools.NullOrEmpty() ? null : weapon.tools.MaxBy(tool => tool.power);
         }
 
         public static Tool StrongestCut(Thing weapon)
@@ -83,7 +88,7 @@ namespace RimPiece.Haki.Components
             return weapon != null && weapon.def.IsMeleeWeapon && !IsBlunt(StrongestTool(weapon)) && StrongestCut(weapon) != null;
         }
 
-        private static bool IsBlunt(Tool tool)
+        public static bool IsBlunt(Tool tool)
         {
             return tool != null && tool.VerbsProperties.Any(verb => verb.meleeDamageDef?.armorCategory == DamageDefOf.Blunt.armorCategory);
         }

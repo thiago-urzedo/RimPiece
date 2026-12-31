@@ -24,6 +24,7 @@ namespace RimPiece.DevilFruits.Zoan
         private int _riseTicks;
 
         public ZoanFormExtension Form => def.GetModExtension<ZoanFormExtension>();
+        public Thing StowedWeapon => _weapon;
         private GeneDevilFruit Fruit => FruitUtility.FruitOf(pawn);
 
         public override bool ShouldRemove => _over || base.ShouldRemove;

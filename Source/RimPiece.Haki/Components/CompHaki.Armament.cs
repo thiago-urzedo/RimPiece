@@ -2,6 +2,7 @@ using HarmonyLib;
 using RimWorld;
 using System.Linq;
 using RimPiece.Core.Abilities;
+using RimPiece.Core.Powers;
 using UnityEngine;
 using Verse;
 
@@ -245,7 +246,7 @@ namespace RimPiece.Haki.Components
 
         private void UpdateEnemyPowers(Pawn p)
         {
-            if (p.Faction != null && p.Faction.IsPlayer) return;
+            if (!EnemyPowers.ActsAlone(p)) return;
 
             if (InFight(p)) _lastDangerTick = Find.TickManager.TicksGame;
 
@@ -291,12 +292,7 @@ namespace RimPiece.Haki.Components
             if (p.Downed) return false;
             if (Find.TickManager.TicksGame - _lastEnemyHitTick < 60) return true;
 
-            var aimedAt = p.TargetCurrentlyAimingAt.Thing;
-            if (aimedAt != null && aimedAt.HostileTo(p)) return true;
-
-            var target = p.mindState?.enemyTarget;
-            return target != null && target.Spawned && target.Map == p.Map && target.HostileTo(p)
-                   && target.Position.InHorDistOf(p.Position, HardenRange);
+            return EnemyPowers.IsFighting(p, HardenRange);
         }
 
         private static void ThrowArmamentText(Thing thing, string text)
